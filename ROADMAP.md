@@ -1,0 +1,244 @@
+# Curriculum and coverage
+
+The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detailed subtopics expand that outline. Cases 12–20 are additional designs. Checked items have lesson text. See [validation status](PROGRESS.md) for review gates.
+
+## 01 Foundations
+
+- [x] [Scalability, Availability and Reliability](01-foundations/01.md)
+- [x] [Vertical vs Horizontal Scaling](01-foundations/02.md)
+- [x] [Latency vs Throughput](01-foundations/03.md)
+- [x] [CAP Theorem](01-foundations/04.md)
+- [x] [PACELC Theorem and architectural trade-offs](01-foundations/05.md)
+- [x] [Back-of-the-Envelope Estimation](01-foundations/06.md)
+- [x] [Functional vs Non-Functional Requirements](01-foundations/07.md)
+- [x] [Capacity Planning](01-foundations/08.md)
+- [x] [Availability calculations](01-foundations/09.md)
+- [x] [Single Points of Failure](01-foundations/10.md)
+- [x] [Stateful vs Stateless Systems](01-foundations/11.md)
+
+## 02 Networking & APIs
+
+- [x] [DNS and DNS resolution](02-networking-and-apis/01.md)
+- [x] [TCP vs UDP](02-networking-and-apis/02.md)
+- [x] [HTTP and HTTPS](02-networking-and-apis/03.md)
+- [x] [TLS and certificate fundamentals](02-networking-and-apis/04.md)
+- [ ] HTTP/1.1, HTTP/2 and HTTP/3
+- [ ] REST APIs
+- [ ] GraphQL
+- [ ] gRPC
+- [ ] API Gateway
+- [ ] WebSockets
+- [ ] Server-Sent Events
+- [ ] Long Polling
+- [ ] Authentication vs Authorization
+- [ ] JWT
+- [ ] OAuth 2.0
+- [ ] OpenID Connect
+- [ ] Session-based authentication
+- [ ] API versioning
+- [ ] API pagination
+- [ ] API security
+- [ ] Connection pooling
+
+## 03 Traffic & Delivery
+
+- [ ] Load Balancing
+- [ ] Layer 4 vs Layer 7 Load Balancers
+- [ ] Round Robin
+- [ ] Weighted Round Robin
+- [ ] Least Connections
+- [ ] IP Hashing
+- [ ] Reverse Proxy
+- [ ] Forward Proxy
+- [ ] CDN and Edge Computing
+- [ ] Rate Limiting
+- [ ] Token Bucket
+- [ ] Leaky Bucket
+- [ ] Fixed Window
+- [ ] Sliding Window
+- [ ] Consistent Hashing
+- [ ] Health Checks
+- [ ] Global Traffic Management
+
+## 04 Databases & Storage
+
+- [ ] SQL vs NoSQL
+- [ ] Relational Databases
+- [ ] Document Databases
+- [ ] Key-Value Databases
+- [ ] Graph Databases
+- [ ] Wide-Column Databases
+- [ ] Data Modeling
+- [ ] Indexing
+- [ ] B-Tree and LSM Tree fundamentals
+- [ ] Database Replication
+- [ ] Leader-Follower Replication
+- [ ] Multi-Leader Replication
+- [ ] Sharding
+- [ ] Partitioning
+- [ ] Database Transactions
+- [ ] ACID Properties
+- [ ] BASE Properties
+- [ ] Transaction Isolation Levels
+- [ ] Dirty Reads, Non-Repeatable Reads and Phantom Reads
+- [ ] Optimistic vs Pessimistic Concurrency
+- [ ] Object and Blob Storage
+- [ ] Database connection pooling
+- [ ] Query optimization
+- [ ] Backup and recovery
+
+## 05 Caching
+
+- [ ] Why caching is required
+- [ ] Client-side caching
+- [ ] CDN caching
+- [ ] Application caching
+- [ ] Database caching
+- [ ] Cache-Aside
+- [ ] Read-Through
+- [ ] Write-Through
+- [ ] Write-Around
+- [ ] Write-Back
+- [ ] Cache Eviction
+- [ ] LRU, LFU and FIFO
+- [ ] Time to Live (TTL)
+- [ ] Cache Invalidation
+- [ ] Redis
+- [ ] Memcached
+- [ ] Distributed Caching
+- [ ] Cache Stampede
+- [ ] Cache Penetration
+- [ ] Cache Avalanche
+- [ ] Hot Keys
+- [ ] Cache consistency
+
+## 06 Distributed Systems
+
+- [ ] Distributed Systems Fundamentals
+- [ ] Strong Consistency
+- [ ] Eventual Consistency
+- [ ] Causal Consistency
+- [ ] Read-Your-Writes Consistency
+- [ ] Quorum
+- [ ] Leader Election
+- [ ] Consensus
+- [ ] Raft
+- [ ] Paxos intuition
+- [ ] Distributed Transactions
+- [ ] Two-Phase Commit (2PC)
+- [ ] Saga Pattern
+- [ ] Choreography vs Orchestration
+- [ ] Idempotency
+- [ ] Retries
+- [ ] Exponential Backoff and Jitter
+- [ ] Deduplication
+- [ ] Distributed Locks
+- [ ] Split-Brain Problems
+- [ ] Clock Skew
+- [ ] Logical Clocks
+- [ ] Network Partitions
+- [ ] Transactional Outbox Pattern
+
+## 07 Messaging & Async
+
+- [ ] Synchronous vs Asynchronous Communication
+- [ ] Message Queues
+- [ ] Publish/Subscribe
+- [ ] At-Most-Once Delivery
+- [ ] At-Least-Once Delivery
+- [ ] Exactly-Once Semantics and their scope
+- [ ] Apache Kafka
+- [ ] Kafka Topics, Partitions, Brokers and Consumer Groups
+- [ ] Event Streams
+- [ ] RabbitMQ
+- [ ] Azure Service Bus
+- [ ] Azure Event Hubs
+- [ ] Backpressure
+- [ ] Dead Letter Queues
+- [ ] Message Ordering
+- [ ] Event Replay
+- [ ] Poison Messages
+- [ ] Event-Driven Architecture
+- [ ] Message schema evolution
+- [ ] Consumer idempotency
+
+## 08 Architecture Patterns
+
+- [ ] Monolithic Architecture
+- [ ] Modular Monolith
+- [ ] Microservices Architecture
+- [ ] Service-Oriented Architecture
+- [ ] Service Discovery
+- [ ] Circuit Breaker
+- [ ] Timeout
+- [ ] Bulkhead
+- [ ] Retry Pattern
+- [ ] CQRS
+- [ ] Event Sourcing
+- [ ] Multi-Region Architecture
+- [ ] Active-Active Architecture
+- [ ] Active-Passive Architecture
+- [ ] Clean Architecture
+- [ ] Hexagonal Architecture
+- [ ] Domain-Driven Design fundamentals
+- [ ] Strangler Fig Pattern
+- [ ] Backend for Frontend
+- [ ] Sidecar Pattern
+- [ ] Serverless Architecture
+
+## 09 Reliability & Production
+
+- [ ] Observability
+- [ ] Structured Logging
+- [ ] Metrics
+- [ ] Distributed Tracing
+- [ ] OpenTelemetry
+- [ ] SLIs
+- [ ] SLOs
+- [ ] SLAs
+- [ ] Error Budgets
+- [ ] Failure Modes
+- [ ] Graceful Degradation
+- [ ] Fault Tolerance
+- [ ] Disaster Recovery
+- [ ] RPO and RTO
+- [ ] CI/CD
+- [ ] Rolling Deployments
+- [ ] Blue-Green Deployments
+- [ ] Canary Deployments
+- [ ] Rollbacks
+- [ ] Feature Flags
+- [ ] Security
+- [ ] Secrets Management
+- [ ] Least Privilege
+- [ ] Zero Trust fundamentals
+- [ ] Incident Management
+- [ ] Chaos Engineering
+- [ ] Infrastructure as Code
+- [ ] Cloud Cost Optimization
+
+## 10 Classic System Designs
+
+- [ ] URL Shortener
+- [ ] Distributed Rate Limiter
+- [ ] WhatsApp-like Chat and Messaging System
+- [ ] Social Media News Feed
+- [ ] Notification System
+- [ ] Dropbox-like File Storage System
+- [ ] YouTube-like Video Streaming System
+- [ ] Search Engine
+- [ ] Distributed Web Crawler
+- [ ] Uber-like Ride-Hailing System
+- [ ] Distributed Payment System
+
+### Supplementary cases
+
+- [ ] E-Commerce Platform
+- [ ] Ticket Booking System
+- [ ] Online Banking System
+- [ ] Distributed Job Scheduler
+- [ ] API Gateway
+- [ ] Centralized Logging Platform
+- [ ] Distributed Cache
+- [ ] Feature Flag Management System
+- [ ] AI-powered RAG Application
