@@ -1,6 +1,6 @@
 # Availability calculations
 
-[Previous reading](../01-foundations/08.md) · [Module](README.md)
+[Previous reading](../01-foundations/08-capacity-planning.md) · [Module](README.md)
 
 **Design question** · How much failure can a launch absorb?
 

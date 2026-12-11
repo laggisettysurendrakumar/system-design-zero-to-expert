@@ -1,6 +1,6 @@
 # Authentication and authorization
 
-[Previous lesson](12.md) · [Module index](README.md)
+[Previous lesson](12-long-polling.md) · [Module index](README.md)
 
 **Design question** · Can a signed-in buyer read any hold?
 

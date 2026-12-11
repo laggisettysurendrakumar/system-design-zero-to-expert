@@ -1,6 +1,6 @@
 # PACELC and architectural trade-offs
 
-[Previous reading](../01-foundations/04.md) · [Module](README.md)
+[Previous reading](../01-foundations/04-cap-theorem.md) · [Module](README.md)
 
 **Design question** · What is the price of freshness on an ordinary day?
 

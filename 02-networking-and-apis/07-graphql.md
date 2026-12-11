@@ -1,6 +1,6 @@
 # GraphQL
 
-[Previous lesson](06.md) · [Module index](README.md)
+[Previous lesson](06-rest-apis.md) · [Module index](README.md)
 
 **Design question** · How can a mobile seat map request less data?
 

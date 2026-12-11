@@ -1,6 +1,6 @@
 # CAP theorem
 
-[Previous reading](../01-foundations/03.md) · [Module](README.md)
+[Previous reading](../01-foundations/03-latency-and-throughput.md) · [Module](README.md)
 
 **Design question** · What may two disconnected booking regions promise about one remaining seat?
 

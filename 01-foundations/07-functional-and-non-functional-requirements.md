@@ -1,6 +1,6 @@
 # Functional and non-functional requirements
 
-[Previous reading](../01-foundations/06.md) · [Module](README.md)
+[Previous reading](../01-foundations/06-back-of-the-envelope-estimation.md) · [Module](README.md)
 
 **Design question** · How do we turn “fast and reliable” into a testable agreement?
 

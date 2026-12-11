@@ -1,6 +1,6 @@
 # Session-based authentication
 
-[Previous lesson](16.md) · [Module index](README.md)
+[Previous lesson](16-openid-connect.md) · [Module index](README.md)
 
 **Design question** · How can a signed-in browser survive an application restart?
 

@@ -1,6 +1,6 @@
 # HTTP/1.1, HTTP/2 and HTTP/3
 
-[Previous lesson](04.md) · [Module index](README.md)
+[Previous lesson](04-tls-and-certificate-fundamentals.md) · [Module index](README.md)
 
 **Design question** · Why did a missing image packet delay the seat list?
 

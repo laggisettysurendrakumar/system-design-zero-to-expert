@@ -1,6 +1,6 @@
 # API Gateway
 
-[Previous lesson](08.md) · [Module index](README.md)
+[Previous lesson](08-grpc.md) · [Module index](README.md)
 
 **Design question** · Which decisions belong at the booking service entrance?
 

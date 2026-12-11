@@ -1,6 +1,6 @@
 # Vertical and horizontal scaling
 
-[Previous reading](../01-foundations/01.md) · [Module](README.md)
+[Previous reading](../01-foundations/01-scalability-availability-and-reliability.md) · [Module](README.md)
 
 **Design question** · Which resource should we buy when the queue grows?
 

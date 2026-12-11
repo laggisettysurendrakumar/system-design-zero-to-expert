@@ -1,6 +1,6 @@
 # OAuth 2.0
 
-[Previous lesson](14.md) · [Module index](README.md)
+[Previous lesson](14-json-web-tokens.md) · [Module index](README.md)
 
 **Design question** · How does a ticket app gain limited access to a calendar?
 

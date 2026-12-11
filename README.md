@@ -4,7 +4,7 @@
 
 A concert opens for booking at 10 AM. By 10:01 thousands of people have selected the same seats. Which promises can the system keep when the database slows down? Start with one request, follow its costs and decide where correctness matters.
 
-**First edition in progress.** Basic programming and arithmetic are enough to start. Begin with [the booking service](01-foundations/01.md), then run the [capacity experiment](hands-on-labs/capacity/README.md). Experienced developers can start with [the partition exercise](01-foundations/04.md) and challenge the assumptions.
+**First edition in progress.** Basic programming and arithmetic are enough to start. Begin with [the booking service](01-foundations/01-scalability-availability-and-reliability.md), then run the [capacity experiment](hands-on-labs/capacity/README.md). Experienced developers can start with [the partition exercise](01-foundations/04-cap-theorem.md) and challenge the assumptions.
 
 ## Course map
 

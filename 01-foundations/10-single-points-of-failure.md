@@ -1,6 +1,6 @@
 # Single points of failure
 
-[Previous reading](../01-foundations/09.md) · [Module](README.md)
+[Previous reading](../01-foundations/09-availability-calculations.md) · [Module](README.md)
 
 **Design question** · Which single failure can stop every booking?
 

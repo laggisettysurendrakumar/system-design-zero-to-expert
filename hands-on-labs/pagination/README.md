@@ -11,4 +11,4 @@ The assertions also verify tenant B’s hold stays out of both pages. The strict
 
 Read [the SQL setup](pages.sql) and [the two queries](demo.py). This experiment models the order of committed operations in one connection. Concurrent writers, cursor signing, isolation and database-specific query planning need separate tests. Nothing persists after the process exits. If a modified fixture triggers an assertion, compare the committed order with the expected rows before changing the predicate.
 
-[Pagination lesson](../../02-networking-and-apis/19.md)
+[Pagination lesson](../../02-networking-and-apis/19-api-pagination.md)

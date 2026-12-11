@@ -1,6 +1,6 @@
 # gRPC
 
-[Previous lesson](07.md) · [Module index](README.md)
+[Previous lesson](07-graphql.md) · [Module index](README.md)
 
 **Design question** · How should the hold service call inventory?
 

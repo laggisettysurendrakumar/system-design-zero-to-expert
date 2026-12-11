@@ -1,6 +1,6 @@
 # TLS and certificate fundamentals
 
-[Previous reading](../02-networking-and-apis/03.md) · [Module](README.md)
+[Previous reading](../02-networking-and-apis/03-http-and-https.md) · [Module](README.md)
 
 **Design question** · How does a client know which server it reached?
 

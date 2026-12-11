@@ -1,6 +1,6 @@
 # Size a launch for one lost zone
 
-Use Python 3.9+ in this folder. The [capacity lesson](../../01-foundations/08.md) explains the assumptions.
+Use Python 3.9+ in this folder. The [capacity lesson](../../01-foundations/08-capacity-planning.md) explains the assumptions.
 
 ```mermaid
 flowchart TD

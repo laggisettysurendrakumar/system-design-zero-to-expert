@@ -1,6 +1,6 @@
 # DNS and name resolution
 
-[Previous reading](../01-foundations/11.md) · [Module](README.md)
+[Previous reading](../01-foundations/11-stateful-and-stateless-systems.md) · [Module](README.md)
 
 **Design question** · How does a browser find the booking API before sending a request?
 

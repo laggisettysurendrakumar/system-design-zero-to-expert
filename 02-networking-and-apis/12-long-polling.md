@@ -1,6 +1,6 @@
 # Long Polling
 
-[Previous lesson](11.md) · [Module index](README.md)
+[Previous lesson](11-server-sent-events.md) · [Module index](README.md)
 
 **Design question** · How can a client wait for updates using ordinary requests?
 

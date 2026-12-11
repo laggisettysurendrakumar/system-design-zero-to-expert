@@ -1,6 +1,6 @@
 # Latency and throughput
 
-[Previous reading](../01-foundations/02.md) · [Module](README.md)
+[Previous reading](../01-foundations/02-vertical-and-horizontal-scaling.md) · [Module](README.md)
 
 **Design question** · How can a system finish more requests while making people wait longer?
 

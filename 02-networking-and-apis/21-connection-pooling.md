@@ -1,6 +1,6 @@
 # Connection pooling
 
-[Previous lesson](20.md) · [Module index](README.md)
+[Previous lesson](20-api-security.md) · [Module index](README.md)
 
 **Design question** · Why does a fast database query sometimes take half a second?
 

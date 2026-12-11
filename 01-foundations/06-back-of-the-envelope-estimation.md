@@ -1,6 +1,6 @@
 # Back-of-the-envelope estimation
 
-[Previous reading](../01-foundations/05.md) · [Module](README.md)
+[Previous reading](../01-foundations/05-pacelc-and-architectural-trade-offs.md) · [Module](README.md)
 
 **Design question** · How large is the launch before we select infrastructure?
 

@@ -1,6 +1,6 @@
 # HTTP and HTTPS
 
-[Previous reading](../02-networking-and-apis/02.md) · [Module](README.md)
+[Previous reading](../02-networking-and-apis/02-tcp-and-udp.md) · [Module](README.md)
 
 **Design question** · Where does time go between clicking Reserve and seeing a confirmation?
 

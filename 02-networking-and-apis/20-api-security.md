@@ -1,6 +1,6 @@
 # API security
 
-[Previous lesson](19.md) · [Module index](README.md)
+[Previous lesson](19-api-pagination.md) · [Module index](README.md)
 
 **Design question** · How do you turn a booking threat model into acceptance tests?
 

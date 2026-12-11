@@ -1,6 +1,6 @@
 # Stateful and stateless systems
 
-[Previous reading](../01-foundations/10.md) · [Module](README.md)
+[Previous reading](../01-foundations/10-single-points-of-failure.md) · [Module](README.md)
 
 **Design question** · Can the next request go to any healthy worker?
 

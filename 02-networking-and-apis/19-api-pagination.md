@@ -1,6 +1,6 @@
 # API pagination
 
-[Previous lesson](18.md) · [Module index](README.md)
+[Previous lesson](18-api-versioning.md) · [Module index](README.md)
 
 **Design question** · How can a buyer browse holds while new holds arrive?
 

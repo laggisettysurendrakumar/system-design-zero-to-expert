@@ -1,6 +1,6 @@
 # TCP and UDP
 
-[Previous reading](../02-networking-and-apis/01.md) · [Module](README.md)
+[Previous reading](../02-networking-and-apis/01-dns-and-name-resolution.md) · [Module](README.md)
 
 **Design question** · Which delivery behavior does a booking request need?
 

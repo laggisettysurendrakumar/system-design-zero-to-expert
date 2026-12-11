@@ -1,6 +1,6 @@
 # JSON Web Tokens
 
-[Previous lesson](13.md) · [Module index](README.md)
+[Previous lesson](13-authentication-and-authorization.md) · [Module index](README.md)
 
 **Design question** · What does the booking API need to trust in a token?
 

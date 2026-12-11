@@ -1,6 +1,6 @@
 # WebSockets
 
-[Previous lesson](09.md) · [Module index](README.md)
+[Previous lesson](09-api-gateway.md) · [Module index](README.md)
 
 **Design question** · How can buyers exchange live bid updates with the server?
 

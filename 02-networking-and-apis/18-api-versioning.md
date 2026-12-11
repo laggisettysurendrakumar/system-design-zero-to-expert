@@ -1,6 +1,6 @@
 # API versioning
 
-[Previous lesson](17.md) · [Module index](README.md)
+[Previous lesson](17-session-based-authentication.md) · [Module index](README.md)
 
 **Design question** · How do you ship a new price format while old mobile apps still run?
 

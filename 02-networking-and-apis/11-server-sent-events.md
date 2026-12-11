@@ -1,6 +1,6 @@
 # Server-Sent Events
 
-[Previous lesson](10.md) · [Module index](README.md)
+[Previous lesson](10-websockets.md) · [Module index](README.md)
 
 **Design question** · How can a browser follow a payment status change?
 

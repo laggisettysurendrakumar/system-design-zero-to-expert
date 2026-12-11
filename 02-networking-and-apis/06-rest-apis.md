@@ -1,6 +1,6 @@
 # REST APIs
 
-[Previous lesson](05.md) · [Module index](README.md)
+[Previous lesson](05-http-1-1-http-2-and-http-3.md) · [Module index](README.md)
 
 **Design question** · What resource does a buyer create when selecting a seat?
 

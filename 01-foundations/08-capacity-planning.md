@@ -1,6 +1,6 @@
 # Capacity planning
 
-[Previous reading](../01-foundations/07.md) · [Module](README.md)
+[Previous reading](../01-foundations/07-functional-and-non-functional-requirements.md) · [Module](README.md)
 
 **Design question** · How many workers should be warm before sales begin?
 

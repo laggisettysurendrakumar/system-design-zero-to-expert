@@ -1,6 +1,6 @@
 # OpenID Connect
 
-[Previous lesson](15.md) · [Module index](README.md)
+[Previous lesson](15-oauth-2-0.md) · [Module index](README.md)
 
 **Design question** · How does a web app know who signed in?
 
