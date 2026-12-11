@@ -1,6 +1,6 @@
 # Document Databases
 
-[Previous lesson](02-relational-databases.md) · [Module index](README.md)
+[Previous lesson](02-relational-databases.md) · [Module index](README.md) · [Next lesson](04-key-value-databases.md)
 
 ## What it means
 

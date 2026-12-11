@@ -5,14 +5,14 @@ Keep reservations correct under concurrent updates. Work down the list. Unchecke
 - [x] [SQL vs NoSQL](01-sql-vs-nosql.md)
 - [x] [Relational Databases](02-relational-databases.md)
 - [x] [Document Databases](03-document-databases.md)
-- [ ] Key-Value Databases
-- [ ] Graph Databases
-- [ ] Wide-Column Databases
-- [ ] Data Modeling
-- [ ] Indexing
-- [ ] B-Tree and LSM Tree fundamentals
-- [ ] Database Replication
-- [ ] Leader-Follower Replication
+- [x] [Key-Value Databases](04-key-value-databases.md)
+- [x] [Graph Databases](05-graph-databases.md)
+- [x] [Wide-Column Databases](06-wide-column-databases.md)
+- [x] [Data Modeling](07-data-modeling.md)
+- [x] [Indexing](08-indexing.md)
+- [x] [B-Tree and LSM Tree fundamentals](09-b-tree-and-lsm-tree.md)
+- [x] [Database Replication](10-database-replication.md)
+- [x] [Leader-Follower Replication](11-leader-follower-replication.md)
 - [ ] Multi-Leader Replication
 - [ ] Sharding
 - [ ] Partitioning

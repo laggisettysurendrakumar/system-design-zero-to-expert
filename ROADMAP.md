@@ -65,14 +65,14 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [SQL vs NoSQL](04-databases-and-storage/01-sql-vs-nosql.md)
 - [x] [Relational Databases](04-databases-and-storage/02-relational-databases.md)
 - [x] [Document Databases](04-databases-and-storage/03-document-databases.md)
-- [ ] Key-Value Databases
-- [ ] Graph Databases
-- [ ] Wide-Column Databases
-- [ ] Data Modeling
-- [ ] Indexing
-- [ ] B-Tree and LSM Tree fundamentals
-- [ ] Database Replication
-- [ ] Leader-Follower Replication
+- [x] [Key-Value Databases](04-databases-and-storage/04-key-value-databases.md)
+- [x] [Graph Databases](04-databases-and-storage/05-graph-databases.md)
+- [x] [Wide-Column Databases](04-databases-and-storage/06-wide-column-databases.md)
+- [x] [Data Modeling](04-databases-and-storage/07-data-modeling.md)
+- [x] [Indexing](04-databases-and-storage/08-indexing.md)
+- [x] [B-Tree and LSM Tree fundamentals](04-databases-and-storage/09-b-tree-and-lsm-tree.md)
+- [x] [Database Replication](04-databases-and-storage/10-database-replication.md)
+- [x] [Leader-Follower Replication](04-databases-and-storage/11-leader-follower-replication.md)
 - [ ] Multi-Leader Replication
 - [ ] Sharding
 - [ ] Partitioning
