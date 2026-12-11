@@ -1,6 +1,6 @@
 # Paxos intuition
 
-[Previous lesson](09-raft.md) · [Module index](README.md)
+[Previous lesson](09-raft.md) · [Module index](README.md) · [Next lesson](11-distributed-transactions.md)
 
 ## What it means
 

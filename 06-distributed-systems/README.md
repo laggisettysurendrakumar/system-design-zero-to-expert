@@ -12,14 +12,14 @@ Decide what a disconnected region can safely promise. Work down the list. Unchec
 - [x] [Consensus](08-consensus.md)
 - [x] [Raft](09-raft.md)
 - [x] [Paxos intuition](10-paxos-intuition.md)
-- [ ] Distributed Transactions
-- [ ] Two-Phase Commit (2PC)
-- [ ] Saga Pattern
-- [ ] Choreography vs Orchestration
-- [ ] Idempotency
-- [ ] Retries
-- [ ] Exponential Backoff and Jitter
-- [ ] Deduplication
+- [x] [Distributed Transactions](11-distributed-transactions.md)
+- [x] [Two-Phase Commit (2PC)](12-two-phase-commit.md)
+- [x] [Saga Pattern](13-saga-pattern.md)
+- [x] [Choreography vs Orchestration](14-choreography-vs-orchestration.md)
+- [x] [Idempotency](15-idempotency.md)
+- [x] [Retries](16-retries.md)
+- [x] [Exponential Backoff and Jitter](17-exponential-backoff-and-jitter.md)
+- [x] [Deduplication](18-deduplication.md)
 - [ ] Distributed Locks
 - [ ] Split-Brain Problems
 - [ ] Clock Skew

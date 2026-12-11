@@ -124,14 +124,14 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Consensus](06-distributed-systems/08-consensus.md)
 - [x] [Raft](06-distributed-systems/09-raft.md)
 - [x] [Paxos intuition](06-distributed-systems/10-paxos-intuition.md)
-- [ ] Distributed Transactions
-- [ ] Two-Phase Commit (2PC)
-- [ ] Saga Pattern
-- [ ] Choreography vs Orchestration
-- [ ] Idempotency
-- [ ] Retries
-- [ ] Exponential Backoff and Jitter
-- [ ] Deduplication
+- [x] [Distributed Transactions](06-distributed-systems/11-distributed-transactions.md)
+- [x] [Two-Phase Commit (2PC)](06-distributed-systems/12-two-phase-commit.md)
+- [x] [Saga Pattern](06-distributed-systems/13-saga-pattern.md)
+- [x] [Choreography vs Orchestration](06-distributed-systems/14-choreography-vs-orchestration.md)
+- [x] [Idempotency](06-distributed-systems/15-idempotency.md)
+- [x] [Retries](06-distributed-systems/16-retries.md)
+- [x] [Exponential Backoff and Jitter](06-distributed-systems/17-exponential-backoff-and-jitter.md)
+- [x] [Deduplication](06-distributed-systems/18-deduplication.md)
 - [ ] Distributed Locks
 - [ ] Split-Brain Problems
 - [ ] Clock Skew
