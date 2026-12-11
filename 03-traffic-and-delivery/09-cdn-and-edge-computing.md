@@ -1,6 +1,6 @@
 # CDN and Edge Computing
 
-[Previous lesson](08-forward-proxy.md) · [Module index](README.md)
+[Previous lesson](08-forward-proxy.md) · [Module index](README.md) · [Next lesson](10-rate-limiting.md)
 
 ## What it means
 

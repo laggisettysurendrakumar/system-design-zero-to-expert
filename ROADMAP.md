@@ -51,14 +51,14 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Reverse Proxy](03-traffic-and-delivery/07-reverse-proxy.md)
 - [x] [Forward Proxy](03-traffic-and-delivery/08-forward-proxy.md)
 - [x] [CDN and Edge Computing](03-traffic-and-delivery/09-cdn-and-edge-computing.md)
-- [ ] Rate Limiting
-- [ ] Token Bucket
-- [ ] Leaky Bucket
-- [ ] Fixed Window
-- [ ] Sliding Window
-- [ ] Consistent Hashing
-- [ ] Health Checks
-- [ ] Global Traffic Management
+- [x] [Rate Limiting](03-traffic-and-delivery/10-rate-limiting.md)
+- [x] [Token Bucket](03-traffic-and-delivery/11-token-bucket.md)
+- [x] [Leaky Bucket](03-traffic-and-delivery/12-leaky-bucket.md)
+- [x] [Fixed Window](03-traffic-and-delivery/13-fixed-window.md)
+- [x] [Sliding Window](03-traffic-and-delivery/14-sliding-window.md)
+- [x] [Consistent Hashing](03-traffic-and-delivery/15-consistent-hashing.md)
+- [x] [Health Checks](03-traffic-and-delivery/16-health-checks.md)
+- [x] [Global Traffic Management](03-traffic-and-delivery/17-global-traffic-management.md)
 
 ## 04 Databases & Storage
 

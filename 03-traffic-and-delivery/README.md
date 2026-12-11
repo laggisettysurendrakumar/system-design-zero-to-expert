@@ -11,14 +11,14 @@ Route a flash sale without overwhelming checkout. Begin with what load balancers
 - [x] [Reverse Proxy](07-reverse-proxy.md)
 - [x] [Forward Proxy](08-forward-proxy.md)
 - [x] [CDN and Edge Computing](09-cdn-and-edge-computing.md)
-- [ ] Rate Limiting
-- [ ] Token Bucket
-- [ ] Leaky Bucket
-- [ ] Fixed Window
-- [ ] Sliding Window
-- [ ] Consistent Hashing
-- [ ] Health Checks
-- [ ] Global Traffic Management
+- [x] [Rate Limiting](10-rate-limiting.md)
+- [x] [Token Bucket](11-token-bucket.md)
+- [x] [Leaky Bucket](12-leaky-bucket.md)
+- [x] [Fixed Window](13-fixed-window.md)
+- [x] [Sliding Window](14-sliding-window.md)
+- [x] [Consistent Hashing](15-consistent-hashing.md)
+- [x] [Health Checks](16-health-checks.md)
+- [x] [Global Traffic Management](17-global-traffic-management.md)
 
 ## Exit exercise
 
