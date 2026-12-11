@@ -1,6 +1,6 @@
 # CDN caching
 
-[Previous lesson](02-client-side-caching.md) · [Module index](README.md)
+[Previous lesson](02-client-side-caching.md) · [Module index](README.md) · [Next lesson](04-application-caching.md)
 
 ## What it means
 

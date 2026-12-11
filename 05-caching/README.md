@@ -5,15 +5,15 @@ Reduce catalog reads while bounding stale results. Work down the list. Unchecked
 - [x] [Why caching is required](01-why-caching-is-required.md)
 - [x] [Client-side caching](02-client-side-caching.md)
 - [x] [CDN caching](03-cdn-caching.md)
-- [ ] Application caching
-- [ ] Database caching
-- [ ] Cache-Aside
-- [ ] Read-Through
-- [ ] Write-Through
-- [ ] Write-Around
-- [ ] Write-Back
-- [ ] Cache Eviction
-- [ ] LRU, LFU and FIFO
+- [x] [Application caching](04-application-caching.md)
+- [x] [Database caching](05-database-caching.md)
+- [x] [Cache-Aside](06-cache-aside.md)
+- [x] [Read-Through](07-read-through.md)
+- [x] [Write-Through](08-write-through.md)
+- [x] [Write-Around](09-write-around.md)
+- [x] [Write-Back](10-write-back.md)
+- [x] [Cache Eviction](11-cache-eviction.md)
+- [x] [LRU, LFU and FIFO](12-lru-lfu-and-fifo.md)
 - [ ] Time to Live (TTL)
 - [ ] Cache Invalidation
 - [ ] Redis
