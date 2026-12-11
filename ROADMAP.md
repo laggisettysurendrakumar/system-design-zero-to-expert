@@ -79,13 +79,13 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Database Transactions](04-databases-and-storage/15-database-transactions.md)
 - [x] [ACID Properties](04-databases-and-storage/16-acid-properties.md)
 - [x] [BASE Properties](04-databases-and-storage/17-base-properties.md)
-- [ ] Transaction Isolation Levels
-- [ ] Dirty Reads, Non-Repeatable Reads and Phantom Reads
-- [ ] Optimistic vs Pessimistic Concurrency
-- [ ] Object and Blob Storage
-- [ ] Database connection pooling
-- [ ] Query optimization
-- [ ] Backup and recovery
+- [x] [Transaction Isolation Levels](04-databases-and-storage/18-transaction-isolation-levels.md)
+- [x] [Dirty Reads, Non-Repeatable Reads and Phantom Reads](04-databases-and-storage/19-read-anomalies.md)
+- [x] [Optimistic vs Pessimistic Concurrency](04-databases-and-storage/20-optimistic-and-pessimistic-concurrency.md)
+- [x] [Object and Blob Storage](04-databases-and-storage/21-object-and-blob-storage.md)
+- [x] [Database connection pooling](04-databases-and-storage/22-database-connection-pooling.md)
+- [x] [Query optimization](04-databases-and-storage/23-query-optimization.md)
+- [x] [Backup and recovery](04-databases-and-storage/24-backup-and-recovery.md)
 
 ## 05 Caching
 

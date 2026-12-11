@@ -1,6 +1,6 @@
 # BASE Properties
 
-[Previous lesson](16-acid-properties.md) · [Module index](README.md)
+[Previous lesson](16-acid-properties.md) · [Module index](README.md) · [Next lesson](18-transaction-isolation-levels.md)
 
 ## What it means
 

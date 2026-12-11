@@ -19,13 +19,13 @@ Keep reservations correct under concurrent updates. Work down the list. Unchecke
 - [x] [Database Transactions](15-database-transactions.md)
 - [x] [ACID Properties](16-acid-properties.md)
 - [x] [BASE Properties](17-base-properties.md)
-- [ ] Transaction Isolation Levels
-- [ ] Dirty Reads, Non-Repeatable Reads and Phantom Reads
-- [ ] Optimistic vs Pessimistic Concurrency
-- [ ] Object and Blob Storage
-- [ ] Database connection pooling
-- [ ] Query optimization
-- [ ] Backup and recovery
+- [x] [Transaction Isolation Levels](18-transaction-isolation-levels.md)
+- [x] [Dirty Reads, Non-Repeatable Reads and Phantom Reads](19-read-anomalies.md)
+- [x] [Optimistic vs Pessimistic Concurrency](20-optimistic-and-pessimistic-concurrency.md)
+- [x] [Object and Blob Storage](21-object-and-blob-storage.md)
+- [x] [Database connection pooling](22-database-connection-pooling.md)
+- [x] [Query optimization](23-query-optimization.md)
+- [x] [Backup and recovery](24-backup-and-recovery.md)
 
 ## Exit exercise
 
