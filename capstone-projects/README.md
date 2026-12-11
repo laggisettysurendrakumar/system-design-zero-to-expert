@@ -40,4 +40,4 @@ Design and implement a production-oriented distributed platform demonstrating:
 3. Reject a payment and release inventory exactly once.
 4. Restore an isolated environment from a backup and compare observed recovery against the declared objectives.
 
-These are assignments. Implementations are pending.
+Track runnable implementations in the [C# capstone index](csharp/README.md).

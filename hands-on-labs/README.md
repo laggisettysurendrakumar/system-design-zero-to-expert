@@ -1,8 +1,8 @@
 # Practical sequence
 
-Start with the [capacity lab](capacity/README.md). Then run the [two-page booking experiment](pagination/README.md). The remaining labs are planned in this order.
+Start with the [capacity lab](capacity/README.md). Then run the [two-page booking experiment](pagination/README.md). The [C# implementations](csharp/README.md) follow this order.
 
-- Building a REST API.
+- [Building a REST API in C#](csharp/01-rest-api/README.md).
 - Implementing JWT authentication.
 - Configuring an NGINX load balancer.
 - Implementing a reverse proxy.

@@ -1,0 +1,9 @@
+# C# system design labs
+
+Work through the examples in order. Each released lab has a dedicated guide, runnable source and a check demonstrating the system design property it claims. Use .NET 10 unless a lab states otherwise. Start with synthetic local data; broker or database labs will spell out additional requirements.
+
+| Lab | Build | Verify |
+| --- | --- | --- |
+| 01 | [Booking REST API](01-rest-api/README.md) | A repeated request returns the same hold; only one concurrent caller wins a seat. |
+
+See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

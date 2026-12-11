@@ -8,4 +8,4 @@ Run `python3 checks.py` for internal links, Markdown heading and fence checks, a
 
 ## Planned extensions and review
 
-Two runnable supplemental exercises are available. The 23 specified implementation labs, four capstone implementations, cloud comparisons and at least 168 further interview answers remain separate planned work. Module 02 already has a scenario assessment and 17 interview answers. Independent technical and learner review remains open.
+Two runnable supplemental exercises are available. The [C# REST API lab](hands-on-labs/csharp/01-rest-api/README.md) is the first of 23 implementation labs. The other 22 labs, [four C# capstone implementations](capstone-projects/csharp/README.md), cloud comparisons and at least 168 further interview answers remain separate planned work. Module 02 already has a scenario assessment and 17 interview answers. Independent technical and learner review remains open.
