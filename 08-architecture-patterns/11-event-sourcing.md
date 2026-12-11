@@ -1,6 +1,6 @@
 # Event Sourcing
 
-[Previous lesson](10-cqrs.md) · [Module index](README.md)
+[Previous lesson](10-cqrs.md) · [Module index](README.md) · [Next lesson](12-multi-region-architecture.md)
 
 ## What it means
 

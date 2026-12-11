@@ -175,16 +175,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Retry Pattern](08-architecture-patterns/09-retry-pattern.md)
 - [x] [CQRS](08-architecture-patterns/10-cqrs.md)
 - [x] [Event Sourcing](08-architecture-patterns/11-event-sourcing.md)
-- [ ] Multi-Region Architecture
-- [ ] Active-Active Architecture
-- [ ] Active-Passive Architecture
-- [ ] Clean Architecture
-- [ ] Hexagonal Architecture
-- [ ] Domain-Driven Design fundamentals
-- [ ] Strangler Fig Pattern
-- [ ] Backend for Frontend
-- [ ] Sidecar Pattern
-- [ ] Serverless Architecture
+- [x] [Multi-Region Architecture](08-architecture-patterns/12-multi-region-architecture.md)
+- [x] [Active-Active Architecture](08-architecture-patterns/13-active-active-architecture.md)
+- [x] [Active-Passive Architecture](08-architecture-patterns/14-active-passive-architecture.md)
+- [x] [Clean Architecture](08-architecture-patterns/15-clean-architecture.md)
+- [x] [Hexagonal Architecture](08-architecture-patterns/16-hexagonal-architecture.md)
+- [x] [Domain-Driven Design fundamentals](08-architecture-patterns/17-domain-driven-design.md)
+- [x] [Strangler Fig Pattern](08-architecture-patterns/18-strangler-fig.md)
+- [x] [Backend for Frontend](08-architecture-patterns/19-backend-for-frontend.md)
+- [x] [Sidecar Pattern](08-architecture-patterns/20-sidecar-pattern.md)
+- [x] [Serverless Architecture](08-architecture-patterns/21-serverless-architecture.md)
 
 ## 09 Reliability & Production
 
