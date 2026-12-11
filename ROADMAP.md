@@ -132,12 +132,12 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Retries](06-distributed-systems/16-retries.md)
 - [x] [Exponential Backoff and Jitter](06-distributed-systems/17-exponential-backoff-and-jitter.md)
 - [x] [Deduplication](06-distributed-systems/18-deduplication.md)
-- [ ] Distributed Locks
-- [ ] Split-Brain Problems
-- [ ] Clock Skew
-- [ ] Logical Clocks
-- [ ] Network Partitions
-- [ ] Transactional Outbox Pattern
+- [x] [Distributed Locks](06-distributed-systems/19-distributed-locks.md)
+- [x] [Split-Brain Problems](06-distributed-systems/20-split-brain-problems.md)
+- [x] [Clock Skew](06-distributed-systems/21-clock-skew.md)
+- [x] [Logical Clocks](06-distributed-systems/22-logical-clocks.md)
+- [x] [Network Partitions](06-distributed-systems/23-network-partitions.md)
+- [x] [Transactional Outbox Pattern](06-distributed-systems/24-transactional-outbox.md)
 
 ## 07 Messaging & Async
 

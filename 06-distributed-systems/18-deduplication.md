@@ -1,6 +1,6 @@
 # Deduplication
 
-[Previous lesson](17-exponential-backoff-and-jitter.md) · [Module index](README.md)
+[Previous lesson](17-exponential-backoff-and-jitter.md) · [Module index](README.md) · [Next lesson](19-distributed-locks.md)
 
 ## What it means
 

@@ -20,12 +20,12 @@ Decide what a disconnected region can safely promise. Work down the list. Unchec
 - [x] [Retries](16-retries.md)
 - [x] [Exponential Backoff and Jitter](17-exponential-backoff-and-jitter.md)
 - [x] [Deduplication](18-deduplication.md)
-- [ ] Distributed Locks
-- [ ] Split-Brain Problems
-- [ ] Clock Skew
-- [ ] Logical Clocks
-- [ ] Network Partitions
-- [ ] Transactional Outbox Pattern
+- [x] [Distributed Locks](19-distributed-locks.md)
+- [x] [Split-Brain Problems](20-split-brain-problems.md)
+- [x] [Clock Skew](21-clock-skew.md)
+- [x] [Logical Clocks](22-logical-clocks.md)
+- [x] [Network Partitions](23-network-partitions.md)
+- [x] [Transactional Outbox Pattern](24-transactional-outbox.md)
 
 ## Exit exercise
 
