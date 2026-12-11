@@ -1,6 +1,6 @@
 # IP Hashing
 
-[Previous lesson](05-least-connections.md) · [Module index](README.md)
+[Previous lesson](05-least-connections.md) · [Module index](README.md) · [Next lesson](07-reverse-proxy.md)
 
 ## What it means
 

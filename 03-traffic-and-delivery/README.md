@@ -8,9 +8,9 @@ Route a flash sale without overwhelming checkout. Begin with what load balancers
 - [x] [Weighted Round Robin](04-weighted-round-robin.md)
 - [x] [Least Connections](05-least-connections.md)
 - [x] [IP Hashing](06-ip-hashing.md)
-- [ ] Reverse Proxy
-- [ ] Forward Proxy
-- [ ] CDN and Edge Computing
+- [x] [Reverse Proxy](07-reverse-proxy.md)
+- [x] [Forward Proxy](08-forward-proxy.md)
+- [x] [CDN and Edge Computing](09-cdn-and-edge-computing.md)
 - [ ] Rate Limiting
 - [ ] Token Bucket
 - [ ] Leaky Bucket
