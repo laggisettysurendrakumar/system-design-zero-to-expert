@@ -164,17 +164,17 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 08 Architecture Patterns
 
-- [ ] Monolithic Architecture
-- [ ] Modular Monolith
-- [ ] Microservices Architecture
-- [ ] Service-Oriented Architecture
-- [ ] Service Discovery
-- [ ] Circuit Breaker
-- [ ] Timeout
-- [ ] Bulkhead
-- [ ] Retry Pattern
-- [ ] CQRS
-- [ ] Event Sourcing
+- [x] [Monolithic Architecture](08-architecture-patterns/01-monolithic-architecture.md)
+- [x] [Modular Monolith](08-architecture-patterns/02-modular-monolith.md)
+- [x] [Microservices Architecture](08-architecture-patterns/03-microservices-architecture.md)
+- [x] [Service-Oriented Architecture](08-architecture-patterns/04-service-oriented-architecture.md)
+- [x] [Service Discovery](08-architecture-patterns/05-service-discovery.md)
+- [x] [Circuit Breaker](08-architecture-patterns/06-circuit-breaker.md)
+- [x] [Timeout](08-architecture-patterns/07-timeout.md)
+- [x] [Bulkhead](08-architecture-patterns/08-bulkhead.md)
+- [x] [Retry Pattern](08-architecture-patterns/09-retry-pattern.md)
+- [x] [CQRS](08-architecture-patterns/10-cqrs.md)
+- [x] [Event Sourcing](08-architecture-patterns/11-event-sourcing.md)
 - [ ] Multi-Region Architecture
 - [ ] Active-Active Architecture
 - [ ] Active-Passive Architecture
