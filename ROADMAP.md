@@ -151,16 +151,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Kafka Topics, Partitions, Brokers and Consumer Groups](07-messaging-and-async/08-kafka-topics-partitions-brokers-and-groups.md)
 - [x] [Event Streams](07-messaging-and-async/09-event-streams.md)
 - [x] [RabbitMQ](07-messaging-and-async/10-rabbitmq.md)
-- [ ] Azure Service Bus
-- [ ] Azure Event Hubs
-- [ ] Backpressure
-- [ ] Dead Letter Queues
-- [ ] Message Ordering
-- [ ] Event Replay
-- [ ] Poison Messages
-- [ ] Event-Driven Architecture
-- [ ] Message schema evolution
-- [ ] Consumer idempotency
+- [x] [Azure Service Bus](07-messaging-and-async/11-azure-service-bus.md)
+- [x] [Azure Event Hubs](07-messaging-and-async/12-azure-event-hubs.md)
+- [x] [Backpressure](07-messaging-and-async/13-backpressure.md)
+- [x] [Dead Letter Queues](07-messaging-and-async/14-dead-letter-queues.md)
+- [x] [Message Ordering](07-messaging-and-async/15-message-ordering.md)
+- [x] [Event Replay](07-messaging-and-async/16-event-replay.md)
+- [x] [Poison Messages](07-messaging-and-async/17-poison-messages.md)
+- [x] [Event-Driven Architecture](07-messaging-and-async/18-event-driven-architecture.md)
+- [x] [Message schema evolution](07-messaging-and-async/19-message-schema-evolution.md)
+- [x] [Consumer idempotency](07-messaging-and-async/20-consumer-idempotency.md)
 
 ## 08 Architecture Patterns
 

@@ -1,6 +1,6 @@
 # Delivery checkpoint
 
-129 of 208 curriculum entries have lesson drafts. All four opening modules are written: Foundations (11), Networking & APIs (21), Traffic & Delivery (17), and Databases & Storage (24). All 22 Caching topics and all 24 Distributed Systems lessons are also available, along with the first 10 Messaging & Async lessons. Module 02 adds a scenario assessment, 17 interview answers and an executable pagination exercise. The [roadmap](ROADMAP.md) distinguishes written lessons from planned content. Full module review remains open.
+139 of 208 curriculum entries have lesson drafts. All four opening modules are written: Foundations (11), Networking & APIs (21), Traffic & Delivery (17), and Databases & Storage (24). All 22 Caching topics and all 24 Distributed Systems lessons are also available, along with all 20 Messaging & Async lessons. Module 02 adds a scenario assessment, 17 interview answers and an executable pagination exercise. The [roadmap](ROADMAP.md) distinguishes written lessons from planned content. Full module review remains open.
 
 ## Validate this batch
 
@@ -8,4 +8,4 @@ Run `python3 checks.py` for internal links, heading and fence checks and four ca
 
 ## Resume here
 
-Continue Module 07 with Azure Service Bus, Azure Event Hubs, and messaging failure modes. The Distributed Systems module covers ordering, transactions, retries, partitions, and the transactional outbox. Remaining scope includes modules 07–09, the 20 full cases, the 23 specified implementation labs, four capstone implementations, cloud comparisons and at least 168 further interview answers. The two runnable exercises are supplemental.
+Start Module 08 Architecture Patterns. Messaging & Async covers queues and streams, delivery guarantees, workload protection, and consumer recovery. Remaining scope includes modules 08–09, the 20 full cases, the 23 specified implementation labs, four capstone implementations, cloud comparisons and at least 168 further interview answers. The two runnable exercises are supplemental.

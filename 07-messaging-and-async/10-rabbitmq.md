@@ -1,6 +1,6 @@
 # RabbitMQ
 
-[Previous lesson](09-event-streams.md) · [Module index](README.md)
+[Previous lesson](09-event-streams.md) · [Module index](README.md) · [Next lesson](11-azure-service-bus.md)
 
 ## What it means
 

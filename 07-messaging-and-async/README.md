@@ -12,16 +12,16 @@ Recover from a duplicate delivery without losing work. Work down the list. Unche
 - [x] [Kafka Topics, Partitions, Brokers and Consumer Groups](08-kafka-topics-partitions-brokers-and-groups.md)
 - [x] [Event Streams](09-event-streams.md)
 - [x] [RabbitMQ](10-rabbitmq.md)
-- [ ] Azure Service Bus
-- [ ] Azure Event Hubs
-- [ ] Backpressure
-- [ ] Dead Letter Queues
-- [ ] Message Ordering
-- [ ] Event Replay
-- [ ] Poison Messages
-- [ ] Event-Driven Architecture
-- [ ] Message schema evolution
-- [ ] Consumer idempotency
+- [x] [Azure Service Bus](11-azure-service-bus.md)
+- [x] [Azure Event Hubs](12-azure-event-hubs.md)
+- [x] [Backpressure](13-backpressure.md)
+- [x] [Dead Letter Queues](14-dead-letter-queues.md)
+- [x] [Message Ordering](15-message-ordering.md)
+- [x] [Event Replay](16-event-replay.md)
+- [x] [Poison Messages](17-poison-messages.md)
+- [x] [Event-Driven Architecture](18-event-driven-architecture.md)
+- [x] [Message schema evolution](19-message-schema-evolution.md)
+- [x] [Consumer idempotency](20-consumer-idempotency.md)
 
 ## Exit exercise
 
