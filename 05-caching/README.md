@@ -14,16 +14,16 @@ Reduce catalog reads while bounding stale results. Work down the list. Unchecked
 - [x] [Write-Back](10-write-back.md)
 - [x] [Cache Eviction](11-cache-eviction.md)
 - [x] [LRU, LFU and FIFO](12-lru-lfu-and-fifo.md)
-- [ ] Time to Live (TTL)
-- [ ] Cache Invalidation
-- [ ] Redis
-- [ ] Memcached
-- [ ] Distributed Caching
-- [ ] Cache Stampede
-- [ ] Cache Penetration
-- [ ] Cache Avalanche
-- [ ] Hot Keys
-- [ ] Cache consistency
+- [x] [Time to Live (TTL)](13-time-to-live.md)
+- [x] [Cache Invalidation](14-cache-invalidation.md)
+- [x] [Redis](15-redis.md)
+- [x] [Memcached](16-memcached.md)
+- [x] [Distributed Caching](17-distributed-caching.md)
+- [x] [Cache Stampede](18-cache-stampede.md)
+- [x] [Cache Penetration](19-cache-penetration.md)
+- [x] [Cache Avalanche](20-cache-avalanche.md)
+- [x] [Hot Keys](21-hot-keys.md)
+- [x] [Cache consistency](22-cache-consistency.md)
 
 ## Exit exercise
 

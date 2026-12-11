@@ -1,6 +1,6 @@
 # LRU, LFU and FIFO
 
-[Previous lesson](11-cache-eviction.md) · [Module index](README.md)
+[Previous lesson](11-cache-eviction.md) · [Module index](README.md) · [Next lesson](13-time-to-live.md)
 
 ## What it means
 

@@ -101,16 +101,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Write-Back](05-caching/10-write-back.md)
 - [x] [Cache Eviction](05-caching/11-cache-eviction.md)
 - [x] [LRU, LFU and FIFO](05-caching/12-lru-lfu-and-fifo.md)
-- [ ] Time to Live (TTL)
-- [ ] Cache Invalidation
-- [ ] Redis
-- [ ] Memcached
-- [ ] Distributed Caching
-- [ ] Cache Stampede
-- [ ] Cache Penetration
-- [ ] Cache Avalanche
-- [ ] Hot Keys
-- [ ] Cache consistency
+- [x] [Time to Live (TTL)](05-caching/13-time-to-live.md)
+- [x] [Cache Invalidation](05-caching/14-cache-invalidation.md)
+- [x] [Redis](05-caching/15-redis.md)
+- [x] [Memcached](05-caching/16-memcached.md)
+- [x] [Distributed Caching](05-caching/17-distributed-caching.md)
+- [x] [Cache Stampede](05-caching/18-cache-stampede.md)
+- [x] [Cache Penetration](05-caching/19-cache-penetration.md)
+- [x] [Cache Avalanche](05-caching/20-cache-avalanche.md)
+- [x] [Hot Keys](05-caching/21-hot-keys.md)
+- [x] [Cache consistency](05-caching/22-cache-consistency.md)
 
 ## 06 Distributed Systems
 
