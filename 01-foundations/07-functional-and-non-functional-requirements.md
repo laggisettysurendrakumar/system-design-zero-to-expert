@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/06-back-of-the-envelope-estimation.md) · [Module](README.md)
 
-**Design question** · How do we turn “fast and reliable” into a testable agreement?
+## What it means
 
-A functional requirement states what a user can do. A non-functional requirement constrains how well or under what conditions it happens. Ordering a meal is a function. Serving nine out of ten lunches within ten minutes is a quality target. Software also needs rules for retries and partially completed work.
+A **requirement** is a statement of what a system must deliver or respect. A **functional requirement** defines what action is possible, who can take it and what result follows. A **non-functional requirement** describes a quality or constraint on that behavior, such as response time under load, how much data loss is acceptable or how long records must be kept.
+
+## Why it matters
+
+Two systems can offer the same feature and give users very different experiences. Engineers need the behavior to decide what to build and the quality targets to decide how to test and operate it. Define the conditions and the pass criterion early enough that the team and the user can agree on what counts as success.
+
+## Apply the concept
+
+**How do we turn “fast and reliable” into a testable agreement?**
+
+Ordering a meal is a function. Serving nine out of ten lunches within ten minutes is a quality target. Software also needs rules for retries and partially completed work.
 
 ### Write the contract
 

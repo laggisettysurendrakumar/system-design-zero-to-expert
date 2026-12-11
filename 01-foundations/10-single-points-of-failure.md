@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/09-availability-calculations.md) · [Module](README.md)
 
-**Design question** · Which single failure can stop every booking?
+## What it means
 
-A single point of failure is a dependency whose loss defeats the required operation. A shop may have two registers connected to one payment terminal. Software has less visible shared dependencies such as credentials, routing configuration and storage.
+A **dependency** is something an operation needs in order to finish. A **single point of failure** is one component or shared dependency whose failure alone can stop that operation. The component can be hardware, software or configuration. Always name the user action you are evaluating, because the same dependency can be optional for one action and mandatory for another.
+
+## Why it matters
+
+Buying a second copy of a service helps only when the surviving copy can complete the user’s action. Tracing shared dependencies reveals where one failure could disable both paths. That lets you decide where a real independent backup is worth its cost, where a feature can degrade gracefully and which recovery paths to test.
+
+## Apply the concept
+
+**Which single failure can stop every booking?**
+
+A shop may have two registers connected to one payment terminal. Software has less visible shared dependencies such as credentials, routing configuration and storage.
 
 ### Trace the dependency graph
 

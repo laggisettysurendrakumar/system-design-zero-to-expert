@@ -11,7 +11,7 @@ Imagine opening a ticket counter with one clerk and one seat chart. Two buyers w
 | 06–09 | What should we promise, and can we afford to keep it during a peak? | A capacity estimate with units, assumptions and a failure allowance. |
 | 10–11 | Which failure stops the user, and what has to survive a restart? | A dependency sketch that marks the owner of durable state. |
 
-Read the booking walkthrough, then try the second scenario with the worked answer closed. When you can predict how one changed assumption affects the outcome, move on.
+Start each lesson with the definition and the reason the concept matters. Follow the first worked example, then try the second scenario with the worked answer closed. When you can predict how one changed assumption affects the outcome, move on.
 
 - [x] [Scalability, Availability and Reliability](01-scalability-availability-and-reliability.md)
 - [x] [Vertical vs Horizontal Scaling](02-vertical-and-horizontal-scaling.md)

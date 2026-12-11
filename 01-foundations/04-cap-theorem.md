@@ -2,9 +2,23 @@
 
 [Previous reading](../01-foundations/03-latency-and-throughput.md) · [Module](README.md)
 
-**Design question** · What may two disconnected booking regions promise about one remaining seat?
+## What it means
 
-CAP concerns consistency, availability and partition tolerance. Here consistency means operations appear to occur in a single order respecting real time. Availability in the theorem requires eventual responses from non-failing nodes for operations covered by the service specification. It differs from a monthly uptime percentage.
+The **CAP theorem** describes a limit on systems that keep copies of data on different machines. A copy is a *replica*. The three letters describe precise promises or conditions.
+
+- **Consistency (C)** means operations behave as if there were one up-to-date copy. Once a write has completed, a later read must reflect it or a subsequent write.
+- **Availability (A)** means every request received by a functioning node eventually gets a result permitted by the operation. Simply reporting that the service is unavailable does not fulfill that promise.
+- **Partition tolerance (P)** concerns a network failure that prevents groups of machines from exchanging messages even though the machines themselves can still run.
+
+If the groups can stay disconnected indefinitely, a system cannot guarantee both C and A for every operation. A replica may need information it cannot obtain to answer correctly.
+
+## Why it matters
+
+When a link breaks, the product still needs a rule for what users can do. For each operation, decide whether an older answer is acceptable or whether the service must wait or decline the request. Making that decision in advance keeps an outage from turning into a broken promise to a customer.
+
+## Apply the concept
+
+**What may two disconnected booking regions promise about one remaining seat?**
 
 Two branches share a paper register over a phone line. When the line drops, each can still see yesterday’s balance. In software a delayed message may look identical to a failed link.
 

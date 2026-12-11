@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/02-vertical-and-horizontal-scaling.md) · [Module](README.md)
 
-**Design question** · How can a system finish more requests while making people wait longer?
+## What it means
 
-Latency is elapsed time for one operation. Throughput is completed work per unit time. Watching vehicles pass a toll gate tells you very little about time spent in the queue. Unlike drivers, software clients may retry and add traffic.
+**Latency** is the time one operation takes, measured between two named events. From a user’s perspective it includes waiting in a queue, doing the work and getting the response back. **Throughput** is the amount of work completed in a period, commonly expressed as requests per second. Measure arrivals separately because requests can arrive faster than they finish.
+
+## Why it matters
+
+Users care about their own wait. Operators also need to know whether the system is keeping up with everyone’s work. A service can finish many requests per second while individual requests wait a long time. Measuring both helps distinguish slow processing from a growing queue and shows who benefits from a change.
+
+## Apply the concept
+
+**How can a system finish more requests while making people wait longer?**
+
+Watching vehicles pass a toll gate tells you very little about time spent in the queue. Unlike drivers, software clients may retry and add traffic.
 
 Sort 100 measured durations. Under the nearest-rank convention the 95th entry is the 95th percentile, or p95. If 95 calls take 40 milliseconds and five take two seconds, p95 is 40 milliseconds while p99 is two seconds. The mean is 138 milliseconds.
 

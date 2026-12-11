@@ -2,9 +2,17 @@
 
 [Previous reading](../01-foundations/04-cap-theorem.md) · [Module](README.md)
 
-**Design question** · What is the price of freshness on an ordinary day?
+## What it means
 
-PACELC adds a second question to partition reasoning. During a partition (P) examine availability (A) versus consistency (C). Else (E), examine latency (L) versus consistency (C). It is a framework for describing decisions under a workload.
+**PACELC** is a framework for reasoning about systems with multiple copies of data. Read the name in two parts. **If there is a partition (P)**, how does the operation trade availability (A) against consistency (C)? **Else (E)**, when the network is working, how does it trade latency (L) against consistency (C)? Here latency is waiting time and consistency describes which updates a read is guaranteed to see.
+
+## Why it matters
+
+A healthy network still takes time to carry a message. Before confirming a write or returning a read, a service may need another replica to respond. That coordination can make a stronger promise possible and can add time to the operation. PACELC helps you explain who waits, what guarantee that wait buys and when an older answer would be acceptable.
+
+## Apply the concept
+
+**What is the price of freshness on an ordinary day?**
 
 A librarian can check the local catalog instantly or call the central desk. In a database a local read can also be safe if a valid protocol proves freshness. Distance alone cannot classify the guarantee.
 

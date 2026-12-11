@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/07-functional-and-non-functional-requirements.md) · [Module](README.md)
 
-**Design question** · How many workers should be warm before sales begin?
+## What it means
 
-Capacity planning converts estimated load into resources with a failure allowance. A bus schedule needs spare seats and a plan for a broken bus. Applications also have downstream limits that every worker shares.
+**Capacity** is how much work a resource can handle while meeting a stated target. **Capacity planning** connects expected demand to the resources that must be ready to serve it. It uses a forecast of the busy period, a measurement of what each resource can sustain and a decision about how much spare capacity to keep.
+
+## Why it matters
+
+If work arrives faster than the system can complete it, requests accumulate and people wait. Acquiring or warming extra resources may take longer than the surge itself. Planning helps decide how much to prepare in advance, what happens if a machine fails and when paying for additional capacity will actually improve service.
+
+## Apply the concept
+
+**How many workers should be warm before sales begin?**
+
+A bus schedule needs spare seats and a plan for a broken bus. Applications also have downstream limits that every worker shares.
 
 ### Size from a test
 

@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/08-capacity-planning.md) · [Module](README.md)
 
-**Design question** · How much failure can a launch absorb?
+## What it means
 
-Availability can be measured by good requests divided by eligible requests, or by usable time divided by observed time. A store that closes during its busiest minute loses more customers than one that closes at dawn. Request weighting captures part of that difference.
+An **availability calculation** measures the fraction of a defined observation window in which a service met its usability promise. For a request-based measure, divide good eligible requests by all eligible requests. For a time-based measure, divide usable time by total observed time. Multiply the fraction by 100 to express it as a percentage. Define “good,” the window and the measurement point before doing the arithmetic.
+
+## Why it matters
+
+A percentage lets a team turn “usually works” into a promise it can check. The fraction outside the target is the **error budget**, the amount of failure allowed over that window. The choice of measure matters because one minute at peak traffic can affect more people than an hour overnight.
+
+## Apply the concept
+
+**How much failure can a launch absorb?**
+
+A store that closes during its busiest minute loses more customers than one that closes at dawn. Request weighting captures part of that difference.
 
 ### Compute two budgets
 

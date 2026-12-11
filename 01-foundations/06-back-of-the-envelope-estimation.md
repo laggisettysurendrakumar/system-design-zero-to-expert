@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/05-pacelc-and-architectural-trade-offs.md) · [Module](README.md)
 
-**Design question** · How large is the launch before we select infrastructure?
+## What it means
 
-A rough estimate turns a product description into rates and sizes. Like stocking a restaurant, count visits, orders per visit and ingredients per order. Digital orders also generate logs, indexes and copies.
+**Back-of-the-envelope estimation** means using explicit assumptions and simple arithmetic to predict the approximate size of a workload. Start with a count you can explain, convert it into work over time, then translate that work into quantities such as bytes stored or bytes sent per second. Keep the unit beside each number so you can check what the result means.
+
+## Why it matters
+
+Early in a design you rarely have complete measurements, yet you still need to know which limits deserve investigation. A rough estimate can reveal that a short burst dominates network demand or that retention dominates storage cost. Writing down assumptions also tells you which real measurements would change your decision.
+
+## Apply the concept
+
+**How large is the launch before we select infrastructure?**
+
+Like stocking a restaurant, count visits, orders per visit and ingredients per order. Digital orders also generate logs, indexes and copies.
 
 ### Work from units
 

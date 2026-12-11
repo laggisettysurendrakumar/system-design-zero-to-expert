@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/10-single-points-of-failure.md) · [Module](README.md)
 
-**Design question** · Can the next request go to any healthy worker?
+## What it means
 
-State is information retained across operations. A stateless request handler can process a request without relying on a previous request reaching the same process. The application still has state. Think of a numbered cloakroom ticket. Any attendant can use it because the storage area and claim records are shared. A copied digital ticket also needs an ownership check.
+**State** is information the system remembers and needs later. A **stateful worker** keeps information it needs from an earlier interaction, so a later request may depend on reaching that worker or recovering its state. A **stateless worker** can handle the next request using the request itself and any shared services it can reach. The application can still keep durable records in a database.
+
+## Why it matters
+
+Requests may reach different workers, and any worker may restart. Choosing where state lives determines whether work survives that restart, whether you can add a new worker easily and how two simultaneous changes are reconciled. Classify what can be recreated and what the system has promised to remember before choosing a storage location.
+
+## Apply the concept
+
+**Can the next request go to any healthy worker?**
+
+Think of a numbered cloakroom ticket. Any attendant can use it because the storage area and claim records are shared. A copied digital ticket also needs an ownership check.
 
 ### Move a cart safely
 

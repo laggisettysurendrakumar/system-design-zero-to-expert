@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/01-scalability-availability-and-reliability.md) · [Module](README.md)
 
-**Design question** · Which resource should we buy when the queue grows?
+## What it means
 
-Vertical scaling gives a machine more memory or processors. Horizontal scaling adds machines that share the workload. A larger oven can bake a larger single loaf. More ovens can bake independent batches. Software also pays for coordination between ovens.
+**Scaling** means changing the resources available to handle work. **Vertical scaling** means giving one machine more capacity, such as more memory or a faster processor. **Horizontal scaling** means running more copies of a service and dividing the work among them. A running copy is called an *instance*.
+
+## Why it matters
+
+A machine can reach a limit while demand keeps growing. The choice depends on what has reached that limit. More memory on one machine helps when one job needs more space. More instances help when independent jobs can run at the same time. If every instance waits for the same shared resource, increasing their number may simply move the queue.
+
+## Apply the concept
+
+**Which resource should we buy when the queue grows?**
+
+A larger oven can bake a larger single loaf. More ovens can bake independent batches. Software also pays for coordination between ovens.
 
 Suppose one application instance handles 150 requests per second within its latency target. A database permits 360 writes per second. If every request writes once, three instances offer 450 requests per second but sustainable throughput cannot exceed 360. A fourth may increase contention.
 

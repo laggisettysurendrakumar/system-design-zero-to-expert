@@ -2,9 +2,21 @@
 
 [Previous reading](../README.md) · [Module](README.md)
 
-**Design question** · Can we open ticket sales without breaking our promise to buyers?
+## What it means
 
-A scalable service can handle more work as resources grow while still meeting its targets. Availability measures whether users can get a usable result. Reliability asks whether the system continues performing correctly over time. A site can answer every request quickly while issuing duplicate tickets.
+**Scalability** is a system’s ability to handle a growing amount of work. To describe it precisely, name what is growing (users, requests or stored data), what resources you can add and what level of service must still hold. A system can be fast today and scale poorly as demand grows.
+
+**Availability** describes how often people can use the service when they need it. First define a usable result. You can then count the share of requests that receive one, or the share of time the service is usable.
+
+**Reliability** is the ability to keep performing a promised function correctly over a period of time under stated conditions. The promise includes what happens to work the system has already accepted. A response saying “saved” is only trustworthy if the data survives the failures the service promises to tolerate.
+
+## Why it matters
+
+Each quality answers a different design question. Growth raises “Can we serve more people?” Interruptions raise “Can people use it now?” Incorrect or lost results raise “Can people depend on what it did?” These qualities overlap. A crash can hurt both availability and reliability. Tracking them separately helps you decide whether to add capacity, restore access or fix how results are recorded.
+
+## Apply the concept
+
+**Can we open ticket sales without breaking our promise to buyers?**
 
 Think of a cinema with several cashiers sharing a seat chart. Extra cashiers help until everyone queues for the chart. In software, two cashiers may also have conflicting copies of that chart.
 
