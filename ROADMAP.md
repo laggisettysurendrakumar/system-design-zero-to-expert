@@ -188,20 +188,20 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 09 Reliability & Production
 
-- [ ] Observability
-- [ ] Structured Logging
-- [ ] Metrics
-- [ ] Distributed Tracing
-- [ ] OpenTelemetry
-- [ ] SLIs
-- [ ] SLOs
-- [ ] SLAs
-- [ ] Error Budgets
-- [ ] Failure Modes
-- [ ] Graceful Degradation
-- [ ] Fault Tolerance
-- [ ] Disaster Recovery
-- [ ] RPO and RTO
+- [x] [Observability](09-reliability-and-production/01-observability.md)
+- [x] [Structured Logging](09-reliability-and-production/02-structured-logging.md)
+- [x] [Metrics](09-reliability-and-production/03-metrics.md)
+- [x] [Distributed Tracing](09-reliability-and-production/04-distributed-tracing.md)
+- [x] [OpenTelemetry](09-reliability-and-production/05-opentelemetry.md)
+- [x] [SLIs](09-reliability-and-production/06-slis.md)
+- [x] [SLOs](09-reliability-and-production/07-slos.md)
+- [x] [SLAs](09-reliability-and-production/08-slas.md)
+- [x] [Error Budgets](09-reliability-and-production/09-error-budgets.md)
+- [x] [Failure Modes](09-reliability-and-production/10-failure-modes.md)
+- [x] [Graceful Degradation](09-reliability-and-production/11-graceful-degradation.md)
+- [x] [Fault Tolerance](09-reliability-and-production/12-fault-tolerance.md)
+- [x] [Disaster Recovery](09-reliability-and-production/13-disaster-recovery.md)
+- [x] [RPO and RTO](09-reliability-and-production/14-rpo-and-rto.md)
 - [ ] CI/CD
 - [ ] Rolling Deployments
 - [ ] Blue-Green Deployments
