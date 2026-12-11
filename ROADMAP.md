@@ -42,12 +42,12 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 03 Traffic & Delivery
 
-- [ ] Load Balancing
-- [ ] Layer 4 vs Layer 7 Load Balancers
-- [ ] Round Robin
-- [ ] Weighted Round Robin
-- [ ] Least Connections
-- [ ] IP Hashing
+- [x] [Load Balancing](03-traffic-and-delivery/01-load-balancing.md)
+- [x] [Layer 4 vs Layer 7 Load Balancers](03-traffic-and-delivery/02-layer-4-vs-layer-7.md)
+- [x] [Round Robin](03-traffic-and-delivery/03-round-robin.md)
+- [x] [Weighted Round Robin](03-traffic-and-delivery/04-weighted-round-robin.md)
+- [x] [Least Connections](03-traffic-and-delivery/05-least-connections.md)
+- [x] [IP Hashing](03-traffic-and-delivery/06-ip-hashing.md)
 - [ ] Reverse Proxy
 - [ ] Forward Proxy
 - [ ] CDN and Edge Computing

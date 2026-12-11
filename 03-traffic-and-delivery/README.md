@@ -1,13 +1,13 @@
 # Traffic & Delivery
 
-Route a flash sale without overwhelming checkout. Work down the list. Unchecked entries are planned.
+Route a flash sale without overwhelming checkout. Begin with what load balancers can and cannot fix, then compare how different routing rules behave under uneven work. Checked entries are available lessons; unchecked entries are planned.
 
-- [ ] Load Balancing
-- [ ] Layer 4 vs Layer 7 Load Balancers
-- [ ] Round Robin
-- [ ] Weighted Round Robin
-- [ ] Least Connections
-- [ ] IP Hashing
+- [x] [Load Balancing](01-load-balancing.md)
+- [x] [Layer 4 vs Layer 7 Load Balancers](02-layer-4-vs-layer-7.md)
+- [x] [Round Robin](03-round-robin.md)
+- [x] [Weighted Round Robin](04-weighted-round-robin.md)
+- [x] [Least Connections](05-least-connections.md)
+- [x] [IP Hashing](06-ip-hashing.md)
 - [ ] Reverse Proxy
 - [ ] Forward Proxy
 - [ ] CDN and Edge Computing
