@@ -22,6 +22,21 @@ flowchart LR
     B --> C["Authoritative server"]
 ```
 
+## Move a library website to a new address
+
+Type a name such as library.example into a browser. The application needs an address before it can open a connection. The resolver looks up the name. If a recent answer is still reusable, it can skip asking the servers responsible for that name. DNS finishes its part when it supplies the relevant records. Connecting and downloading the page are separate steps.
+
+Imagine the old address is cached at 09:58 with a five-minute lifetime. The librarian changes the authoritative record at 10:00. A visitor using that cached answer at 10:01 can still be sent to the old host. Another resolver starting fresh can direct a visitor to the new host at the same time.
+
+**Make a prediction.** Both answers resolve successfully, yet only one visitor can load the page. What should you compare?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Record each returned address and test whether each host serves the intended site. A successful name lookup proves little about the web server behind that address. Keep the old host serving during the transition.
+
+</details>
+
 ## Check your reasoning
 
 At noon a resolver caches an address for 300 seconds. At 12:01 you lower the authoritative TTL to 30 seconds. When might the original answer expire?

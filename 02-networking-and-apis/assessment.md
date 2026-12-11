@@ -19,4 +19,30 @@ A mobile buyer reconnects on a train. The seat map loads, the hold request times
 
 </details>
 
+## Follow one reservation through a lost response
+
+The table is a trace of one synthetic operation. Times are measured from a common origin for this exercise. A span measures the elapsed time of one named operation.
+
+| Time | Observation |
+| --- | --- |
+| 0–20 ms | Name lookup completes. |
+| 20–80 ms | Transport and TLS setup complete. |
+| 85 ms | The gateway accepts the authenticated request with operation ID K. |
+| 95 ms | The booking service authorizes the buyer for this show. |
+| 100–170 ms | The service waits to borrow a database connection. |
+| 170–180 ms | The database records the claim and the outcome for K in one transaction. |
+| 185 ms | The client connection closes before a response reaches the phone. |
+| 230 ms | The phone reconnects and submits the same operation. |
+
+Write down what the phone knows at 185 ms, what the database knows, and which two intervals would be worth measuring separately. Sketch the next response if the repeated request has the same buyer, key and payload. Then change the buyer and repeat your analysis.
+
+<details>
+<summary>Walk through the evidence</summary>
+
+The phone has an uncertain outcome. The committed transaction is evidence that the service accepted the claim. The 70 ms pool wait and 10 ms transaction duration call for different investigations. A faster query cannot by itself recover all the time spent waiting for a connection.
+
+Authenticate and authorize the repeated request. For the same buyer and payload, use the persisted outcome for K and return the original reservation according to the retry contract. A separate user must never learn the original buyer’s reservation merely by supplying K. Scope operation keys to the correct principal and enforce the seat constraint for every new claim. If the original response was lost, an event on the live status stream may update the screen, but the durable record still settles the dispute.
+
+</details>
+
 [Networking lessons](README.md)

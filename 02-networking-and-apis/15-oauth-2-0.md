@@ -22,6 +22,26 @@ sequenceDiagram
     App->>API: Request with access token
 ```
 
+## Let a photo printer access one album
+
+A customer wants a print shop to read photos from an online album. Four roles make the exchange easier to follow. The customer owns the resource, the print app is the client, the photo API serves the protected photos and the provider’s authorization server issues credentials.
+
+1. The print app starts consent for a limited permission and records the pending transaction.
+2. The customer signs in with the provider and approves the requested access.
+3. The provider redirects back with a short-lived code. With PKCE, the print app must also present its original verifier when redeeming the code.
+4. The print app sends its access token to the photo API. The API checks the recipient and permission. Enforce album boundaries through the provider’s supported resource restrictions and application policy.
+
+A broad “read photos” scope might cover every album. The product must communicate the actual granted range.
+
+**Make a prediction.** The customer approves access for printing, then closes the tab. Is that the same as revocation?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Closing the tab ends a browser interaction. Existing token validity follows the provider’s expiration and revocation policy. Design a clear disconnect action and explain when it takes effect.
+
+</details>
+
 ## Practice
 
 Sketch which credential appears on the callback and which goes to the calendar.

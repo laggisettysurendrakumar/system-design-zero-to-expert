@@ -10,6 +10,21 @@ A client asks for events after a cursor. If none are available, the server holds
 
 Set a server wait of 20 seconds below an assumed 30-second proxy timeout. Return an empty page with the same cursor when no event arrives. Bind cursors to the caller’s authorized stream. A server must atomically coordinate subscription and backlog checks, or recheck after subscribing, to avoid missing an event in between.
 
+## A package status screen on a quiet afternoon
+
+The app asks for updates after position 52 and permits the server to wait up to 20 seconds. If the parcel moves at second 6, return the new event immediately. If nothing changes, return an empty page after 20 seconds. The app repeats the request with the last applied position. Short polling every 20 seconds would delay a change at second 6 until the next scheduled poll.
+
+Suppose 600 idle phones renew immediately and their waits are evenly spread. About 30 requests finish per second, with roughly 600 outstanding. During a delivery surge a new event can complete every poll early. Estimate bandwidth and request rate separately for that busy case.
+
+**Make a prediction.** A parcel moves at second 21 while a phone is between requests. Does the server need to keep that socket open?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+A retained event after cursor 52 is enough. The next request can retrieve it. Without retained state, a change occurring between polls can be missed.
+
+</details>
+
 ## Practice
 
 Ten thousand idle clients poll for 20 seconds. Estimate the request rate and in-flight count.

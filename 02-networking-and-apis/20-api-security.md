@@ -10,6 +10,21 @@ Start with the assets and trust boundaries. A buyer may read their own hold, a p
 
 At checkout the server calculates price from the authoritative catalog, accepts a seat reference and applies the ownership condition in the transaction. Enforce bounded page sizes and request budgets to keep expensive reads from exhausting shared capacity. Log the outcome, operation ID and a safe reason code. Limit who can read logs and avoid credentials or full payment details.
 
+## A leave-request API that accepts only employee input
+
+An employee submits a start date, end date and reason. The server derives the employee identity from the authenticated request and computes approval state from its own workflow. Define separate input and response types. A response may legitimately display approvedBy, while only the supervisor action may set it.
+
+Work through three transitions. A new request becomes pending after date and entitlement checks. A supervisor can approve only a pending request within their assigned team. An employee viewing the result sees the approved dates and status. Store the approval decision and audit entry consistently so a retry cannot create two conflicting outcomes.
+
+**Make a prediction.** Which automated test would catch a permissions regression when HR adds a new payroll field?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Assert the allowed field set for each caller’s response and accepted input. Include an ordinary employee, a team supervisor and an unrelated team. Test with synthetic records and check that application logs omit private reasons.
+
+</details>
+
 ## Practice
 
 Design three release checks for a private hold API.

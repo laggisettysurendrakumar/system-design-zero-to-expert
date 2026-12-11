@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Acceptance tests"]
 ```
 
+## Turn a vague file-upload request into acceptance tests
+
+“Staff can submit expense receipts quickly” contains several decisions. Ask who may submit, which file types are accepted, how large one receipt may be and when it counts as received. A possible function is to accept a PDF of up to 5 MB and give the employee a receipt ID. A possible quality target is that 95% of valid uploads finish within three seconds on a specified office connection under a stated load.
+
+Run three tests. Submit a small valid PDF and retrieve it by ID. Submit a 6 MB file and verify a comprehensible rejection. Cut the connection after storage succeeds but before the response arrives, then retry. The last test forces a decision about whether the two attempts should represent one expense. Clarify that rule with the expense owner.
+
+**Make a prediction.** Why is “p95 under three seconds” incomplete as written?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Define the start and end events, traffic mix, file sizes, network boundary and handling of failed attempts. A server timer that starts after the body arrives excludes the employee’s upload time.
+
+</details>
+
 ## Check your reasoning
 
 Write tests for the five-minute boundary, two simultaneous buyers and a lost response.

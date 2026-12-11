@@ -10,6 +10,21 @@ A server-side session stores login state behind a random opaque identifier in a 
 
 Rotate the identifier after login and privilege changes. Use HTTPS, Secure, HttpOnly and a suitable SameSite policy. Protect state-changing requests against cross-site request forgery using the application’s framework protections. Apply idle and absolute expiry. On logout invalidate the server record and expire the cookie.
 
+## Trace a library kiosk session
+
+A librarian signs in. The server creates a session record containing the user ID and expiry, then sends a random session identifier in a cookie. On the next request the browser includes the cookie and the server retrieves that record. The session store can hold permissions or link to current policy. Decide which values may be cached and how quickly a role change must take effect.
+
+A shared workstation makes logout concrete. Expire the cookie and invalidate the server record. If another open tab submits a request with the old identifier, the server should require login. A screen already showing a borrowed-book list may still contain private data. Clear the client view and choose appropriate caching rules for private pages.
+
+**Make a prediction.** Would a short idle timeout alone sign out a kiosk that keeps polling every ten seconds?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Only if the idle policy distinguishes meaningful user activity from background requests. Specify what counts as activity and impose an absolute session lifetime.
+
+</details>
+
 ## Practice
 
 A worker restarts, then the user logs out from another tab. State the expected results.

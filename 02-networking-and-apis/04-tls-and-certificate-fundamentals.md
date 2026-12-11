@@ -22,6 +22,21 @@ flowchart LR
     B --> C["Protected HTTP exchange"]
 ```
 
+## The parcel locker and its public name
+
+Suppose the mobile app connects to parcels.example. A certificate associates a name with a public key. The client checks that name and the chain of signatures leading to a trusted root. During the handshake the server demonstrates control of the matching private key. The peers derive traffic keys for the encrypted conversation. A copy of the public certificate alone cannot complete the proof.
+
+Follow the data one hop farther. If a gateway decrypts the request so it can route it, the gateway sees the parcel address. When it opens a second TLS connection to the sorting service, that second client-server pair establishes a new trust relationship. Draw a boundary around every place that can read the plaintext before deciding where sensitive fields may be logged.
+
+**Make a prediction.** A certificate covers parcels.example, while a test app requests sorting.example at the same IP. Why can validation fail?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+The expected identity comes from the requested name. Sharing a machine or IP does not grant authority for every name on it. Check the configured hostname and the certificate’s covered names.
+
+</details>
+
 ## Check your reasoning
 
 A valid certificate covers api.example.org. A test client connects by IP and fails validation. What should change?

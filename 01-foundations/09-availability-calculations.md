@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Required database"]
 ```
 
+## Count a partial outage
+
+A search app serves two cities. In a ten-minute window City A sends 9,000 eligible searches and all succeed. City B sends 1,000 and 200 fail. Fleet request availability is 9,800 / 10,000 = 98%. The local experience in City B is 800 / 1,000 = 80%. A simple average of the two city percentages gives 90%, which answers a different question by assigning equal weight to cities.
+
+A 99.9% request objective for these 10,000 searches allows ten failures. Observing 200 failures consumes twenty times that window’s allowance. For a monthly objective, calculate the monthly budget separately. Ten bad minutes alone do not determine how many monthly requests failed.
+
+**Make a prediction.** Which two charts should the incident lead see?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Show the overall count of good and eligible requests plus the same ratio split by city. Keep denominators visible so a tiny sample does not look as decisive as thousands of failures.
+
+</details>
+
 ## Check your reasoning
 
 A release causes 800 bad requests out of the monthly allowance above. What fraction remains?

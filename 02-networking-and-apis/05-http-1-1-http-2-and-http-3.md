@@ -10,6 +10,21 @@ HTTP keeps the same request semantics across these versions. HTTP/1.1 ordinarily
 
 At 0 ms the server sends image bytes, then seat-list bytes. At 10 ms the client receives the seat-list packet but the earlier image packet is missing. With HTTP/2, TCP waits for the gap before delivering the later bytes. With HTTP/3, a complete seat-list stream may progress while QUIC recovers the image. Shared congestion limits, control streams and header decoding dependencies can still delay it.
 
+## A timetable, a route map and a slow link
+
+One screen needs a small timetable and a much larger route map. HTTP/1.1 can reuse a connection for sequential requests. A browser may open another connection for parallel work. HTTP/2 labels pieces of each response so it can interleave them on one TCP connection. HTTP/3 carries independent request streams over QUIC.
+
+Imagine the timetable bytes are fully available and one packet containing only map bytes is lost. Whether the timetable can finish depends on what its transport is waiting for. Under HTTP/2 a gap in the underlying TCP byte stream can hold back later frames. Under HTTP/3 the timetable stream can finish if it has every dependency it needs. A full network link can still slow both transfers.
+
+**Make a prediction.** Design a fair comparison between two protocol versions on this screen.
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Keep the resources, cache state, server, connection reuse and network profile comparable. Record the protocol actually negotiated and repeat trials with and without packet loss. Compare time until the timetable renders as well as completion of the map.
+
+</details>
+
 ## Practice
 
 Draw both timelines assuming recovery at 45 ms. Which wait can HTTP/3 remove?

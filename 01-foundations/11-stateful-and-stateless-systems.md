@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Versioned cart store"]
 ```
 
+## A quiz that survives a refresh
+
+A quiz app keeps the current question in worker A’s memory. After a refresh the load balancer sends the student to worker B. B has no record of the previous answers. Pinning the student to A works until A restarts. Instead, persist answers under an attempt ID and let any worker load them after checking the student’s identity.
+
+Suppose two tabs both read revision 4. The first writes answer C and advances to revision 5. The other tries to replace revision 4 with answer B. A conditional write succeeds only when the stored revision is still 4. On conflict, send the current answer back and ask which edit to keep. Each request handler can be replaceable even though the quiz has durable state.
+
+**Make a prediction.** What can safely disappear on a worker restart?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+A cached question explanation that can be reloaded. An answer already acknowledged as saved needs the durability promised to the student. Specify the acknowledgement point before choosing where state lives.
+
+</details>
+
 ## Check your reasoning
 
 Stop worker A after adding an item. Retry through B and then submit two concurrent changes to the same version.

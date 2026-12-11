@@ -10,6 +10,21 @@ Opening a connection costs time and resources. A pool reuses established connect
 
 Eight workers each allow 30 database connections. The service could open 240 against a database limit of 200 before other services connect. Reserve 40 connections for other work. An initial cap of 20 per worker fits the remaining 160. Measure pool wait and transaction duration before raising limits. Release connections promptly, including on exceptions. Avoid holding one while awaiting a remote payment.
 
+## Find the missing time in an invoice service
+
+A pool is a set of connections that can be borrowed, used and returned. Suppose it has two connections. Requests A and B each borrow one at time 0. A finishes its query at 10 ms but keeps its connection while generating a PDF until 110 ms. B returns its connection at 80 ms. Request C arrives at 20 ms and takes the next available connection at 80 ms. C spent 60 ms waiting before executing any SQL.
+
+If A releases its connection just after reading its data at 10 ms, C can borrow one immediately at 20 ms. This change helps only if PDF generation needs no further reads in the same transaction. First decide whether the invoice needs a consistent snapshot and materialize the required data before releasing the connection.
+
+**Make a prediction.** The SQL dashboard reports 5 ms for C and the API trace reports 65 ms. Are the instruments inconsistent?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Both can be correct. Mark the pool-acquisition interval separately from command execution. Measure connection hold time too, since it can exceed SQL time by a wide margin.
+
+</details>
+
 ## Practice
 
 At 400 database operations per second, mean checkout-to-return time grows from 50 to 400 ms. Estimate occupied connections.

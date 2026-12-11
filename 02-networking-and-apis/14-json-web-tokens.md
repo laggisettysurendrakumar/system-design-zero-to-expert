@@ -10,6 +10,21 @@ A JSON Web Token (JWT) is a compact claims representation. A typical signed acce
 
 Configure the expected issuer, API audience and allowed algorithms. Select verification keys from the trusted issuer configuration. Verify the signature and applicable lifetime claims with bounded clock tolerance, then evaluate required scopes and resource permissions. An unfamiliar key ID can reflect rotation. Refresh trusted key metadata using bounded, cached retrieval and fail closed for unverifiable tokens.
 
+## Read the claims on a sample pass
+
+Imagine a signed pass for a document service. Its issuer (iss) identifies the organization making the assertion. Its audience (aud) identifies the intended recipient. Its subject (sub) identifies an entity in the issuer’s namespace. Its expiry (exp) limits the time for acceptance. These are claims. A service must validate the token under its own trust rules before relying on them.
+
+Suppose a token was issued by the expected identity provider and expires at noon. At 11:50 a calendar API receives it, but the audience is the document service. Even with a valid signature and time window, the calendar must reject it. At 12:10 the document service must also reject an expired token beyond its configured clock tolerance. An unexpired, valid token still requires a permission check on the specific document.
+
+**Make a prediction.** A user’s display name changes one minute after issuance. Will the token text change?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+No. A signed token is a snapshot. Decide which information can be stale until expiry and which decisions require a current lookup. Avoid storing sensitive profile details in a readable token.
+
+</details>
+
 ## Practice
 
 The signature verifies but the audience is the reporting API. Should checkout accept it?

@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Workers"]
 ```
 
+## Two stopwatches at a takeaway counter
+
+Four cooks each need two minutes to prepare a meal. If four orders arrive together and each cook starts immediately, all four people wait two minutes. The kitchen completes four meals in two minutes, averaging two meals per minute over that interval. **Latency** belongs to an individual customer. **Throughput** counts completions over an interval.
+
+Now eight orders arrive together. The first four finish after two minutes. The next four wait two minutes to start and two more to cook. Mean customer latency is (4 × 2 + 4 × 4) / 8 = 3 minutes. The kitchen still completes eight meals in four minutes, or two per minute. Mark arrival, start and finish in a request trace to separate queuing from actual work.
+
+**Make a prediction.** If a dashboard measures only time from start to finish, what will it say about the second batch?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+It reports two minutes for every order and hides the extra two minutes experienced by the second group. Start the customer-facing measurement when the request arrives.
+
+</details>
+
 ## Check your reasoning
 
 A batch worker flushes every second instead of every 100 milliseconds. Predict the extra mean wait for uniformly timed arrivals.

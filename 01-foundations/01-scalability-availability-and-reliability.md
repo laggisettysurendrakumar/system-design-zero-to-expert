@@ -22,6 +22,25 @@ flowchart LR
     B --> C["Seat ledger"]
 ```
 
+## Three questions about a school results portal
+
+Imagine releasing exam results at noon. Start with three separate observations. **How many students can it serve?** Compare 100 and 1,000 simultaneous visitors under the same response-time target. **Can a student get a result now?** Count successful lookups among eligible attempts. **Can the student trust what comes back?** Compare each returned mark with the approved record. Answering the wrong student’s query with a fast 200 response fails the service promise.
+
+| Trial | Observation | What you can conclude |
+| --- | --- | --- |
+| 100 visitors | 99 receive the correct result within one second | The observed success fraction is 99/100 for this trial. |
+| 1,000 visitors | 700 do so and the queue keeps growing | This configuration fails the target at the higher load. |
+| Two workers, 1,000 visitors | 990 receive the approved result in time, but five marks change after refresh | Capacity improved. Investigate consistency before declaring the release reliable. |
+
+**Make a prediction.** Would you report the 99% timely-result figure from the last row as the only launch metric?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Report the latency-and-success fraction alongside a correctness check across repeated reads. Define the expected mark version first. A legitimate correction and an inconsistent replica can look identical to a student.
+
+</details>
+
 ## Check your reasoning
 
 At 500 attempts per second, 490 complete correctly in time. Doubling servers yields 980 good results out of 1,000. Did availability improve?

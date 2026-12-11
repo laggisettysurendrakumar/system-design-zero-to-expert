@@ -10,6 +10,32 @@ Server-Sent Events (SSE) use an HTTP response with media type text/event-stream.
 
 For a payment notification send an id field and a data field containing status, then finish with a blank line and flush. On reconnect the browser can supply Last-Event-ID. The server needs a retained history keyed by that ID to replay missed events. A proxy that buffers responses can make every layer appear healthy while users see updates only in batches.
 
+## Watch an export job complete
+
+A report may take a minute to generate. The user starts it with a POST. The browser then subscribes to a read-only progress stream. A server can send the following text in an HTTP response with media type text/event-stream. A blank line ends the event.
+
+```text
+id: 17
+event: progress
+data: {"rowsWritten":800}
+
+id: 18
+event: ready
+data: {"reportId":"r41"}
+
+```
+
+A client listening for the named ready event may now enable the download button. If it reconnects after event 17, the server can replay event 18 from its history. Sending an ID labels an event. Retaining a durable mapping from the ID to that event makes replay possible.
+
+**Make a prediction.** The browser opens the stream after the job already finished. What should it show?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Read the durable job state or replay retained completion from a known position. Arrange the handover from snapshot to live events so completion cannot fall between them.
+
+</details>
+
 ## Practice
 
 A heartbeat arrives every 15 seconds but business updates appear every minute. What would you measure?

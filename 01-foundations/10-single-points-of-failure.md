@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Primary database"]
 ```
 
+## Find the dependency hidden behind the spare
+
+A pharmacy has two checkout terminals, two card readers and one network switch. Both terminal health screens are green. When the switch loses power, neither terminal can authorize a card. Draw each path from a customer action to a completed sale, including cables, DNS, identity and payment authorization. Mark the first shared dependency on both paths.
+
+Now consider two failures separately. If an optional loyalty lookup fails, the shop might complete a sale and add points later. If mandatory payment authorization fails, releasing goods may violate the business rule. Engineering can offer alternatives only after the business defines which delayed actions it accepts.
+
+**Make a prediction.** Would adding another switch guarantee checkout survives maintenance?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Only if each necessary path can actually use the spare, its power and uplink survive independently, and clients fail over within the required time. Test a purchase during an isolated failover rehearsal and time it from the customer’s side.
+
+</details>
+
 ## Check your reasoning
 
 Draw a deployment with two zones that still fails after a single configuration change. Describe the smallest useful test.

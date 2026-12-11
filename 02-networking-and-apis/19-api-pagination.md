@@ -10,6 +10,27 @@ Offset pagination skips a count of rows. Inserts before the offset can repeat or
 
 Order by created_at DESC, id DESC. For the next page select rows whose timestamp is older, or whose timestamp matches and ID is smaller. Filter by tenant on every query and index tenant, created_at and id in compatible order. Encode the boundary into an opaque cursor and bind it to filters. Treat cursor validity and caller authorization as separate checks.
 
+## Page through messages that share a timestamp
+
+A chat export shows newest messages first. At 10:05 three messages arrived, with IDs 23, 22 and 21. At 10:04 there is ID 20. A page size of two means page one contains 23 and 22. To resume, the server needs both the time and the ID of the last item.
+
+| Next-page rule | Result on these rows | Consequence |
+| --- | --- | --- |
+| Earlier than 10:05 | 20 | Skips 21 |
+| At or before 10:05 with no ID boundary | 23, 22 | Repeats page one |
+| Earlier time, or same time and ID below 22 | 21, 20 | Continues after the last visible item |
+
+The ordering fields must form a deterministic order. Put tenant and conversation restrictions in the next-page query too. A cursor is a position within an authorized view.
+
+**Make a prediction.** If a moderator deletes message 22 between pages, can the composite boundary still work?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Yes, if the cursor carries the ordering values themselves. Compare remaining rows with (10:05,22). An implementation that must look up the deleted row first needs an explicit recovery strategy.
+
+</details>
+
 ## Practice
 
 Rows at time 10 have IDs 9, 8 and 7. Time 9 has ID 6. Page size is two. A new ID 10 arrives at time 10 after page one. Predict page two.

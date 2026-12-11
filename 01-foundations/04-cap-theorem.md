@@ -18,10 +18,35 @@ Two branches share a paper register over a phone line. When the line drops, each
 Use an authoritative writer for confirmation. Let the browsing screen show an explicitly provisional view. A majority protocol can keep a majority side serving while the minority loses write availability. The theorem does not prescribe what happens to every endpoint during healthy operation.
 
 ```mermaid
-flowchart LR
-    A["West buyer"] --> B["Isolated replica"]
-    B --> C["Last known seat map"]
+sequenceDiagram
+    participant E as East replica
+    participant B as Buyer
+    participant W as West replica
+    B->>E: Reserve seat A
+    E-->>B: Confirmed
+    Note over E,W: Link is down before the update reaches West
+    B->>W: Read seat A
+    alt Read local copy
+        W-->>B: Free
+    else Require current ownership
+        W-->>B: Unable to confirm current state
+    end
 ```
+
+## An offline shared shopping list
+
+A **replica** is another copy of the same logical data. A **partition** means copies cannot exchange the messages they need. Suppose two phones show a shared list containing only rice. Phone A adds milk and receives confirmation. Phone B then opens the list while the phones still cannot communicate.
+
+From B’s perspective two histories are possible. In one, A added milk. In the other, nobody edited the list. B’s local evidence is identical in both histories. If B must always return the latest confirmed contents, it cannot know which answer to return. An offline-first list can instead promise to show B’s last synchronized version, label pending changes and merge additions later. A booking confirmation makes a stronger promise because two customers cannot use the same seat.
+
+**Make a prediction.** Would synchronizing the phone clocks make B’s answer knowable during the partition?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+No. A clock can date information that arrived. It cannot tell B that milk was added. The missing evidence is the update itself. Ask what an offline read actually promises before applying a CAP label to the whole app.
+
+</details>
 
 ## Check your reasoning
 

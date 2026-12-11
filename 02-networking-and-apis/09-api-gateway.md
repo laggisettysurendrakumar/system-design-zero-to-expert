@@ -10,6 +10,21 @@ A gateway accepts an external request, matches a route and forwards it to a serv
 
 Suppose the gateway aggregates seat availability and optional recommendations. If it waits two seconds for recommendations, a healthy booking service looks unavailable. Assign independent deadlines and omit suggestions on timeout. Keep the gateway stateless where practical and test route configuration with a canary.
 
+## One mobile screen, three services
+
+A travel app needs an itinerary, a weather forecast and a receipt link. A gateway can give the phone one endpoint, route internally and return a combined response. Suppose the three downstream reads take 80, 120 and 40 ms on a warm connection. Sequential calls take about 240 ms. Independent parallel calls take about 120 ms plus gateway and network overhead.
+
+Now let weather take two seconds. A gateway that waits for all three delays the itinerary. Agree that the itinerary is required, weather is optional and a receipt link is visible only to its owner. Give optional work a bounded wait and preserve separate success measurements for required and optional fields.
+
+**Make a prediction.** The combined endpoint returns quickly but weather is missing on every trip. Has the gateway met the product goal?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+It may meet the itinerary latency goal while failing weather freshness or coverage. Measure omitted optional fields and upstream timeout rates so graceful degradation stays observable.
+
+</details>
+
 ## Practice
 
 An external deadline is 500 ms. The gateway already used 90 ms and needs 40 ms for its reply. How much remains?

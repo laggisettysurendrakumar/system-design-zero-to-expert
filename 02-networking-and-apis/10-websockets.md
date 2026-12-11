@@ -20,6 +20,21 @@ flowchart TD
     F --> E
 ```
 
+## A shared whiteboard after a train enters a tunnel
+
+Alice draws a line. Her browser sends a drawing command over an open WebSocket. The whiteboard service checks membership, records the stroke and sends an event to Bob. Bob adds the event to his canvas. A socket can carry messages both ways without creating a fresh HTTP request for every stroke.
+
+Alice disconnects after sending a stroke but before seeing acknowledgement. Give her command a stable client ID. When she reconnects, the service can recognize a repeated command, return its accepted event position and replay later events. Keep transient pointer movements separate from stored strokes. Missing a pointer sample usually matters less than losing a committed line.
+
+**Make a prediction.** Bob is ten thousand pointer events behind. Which queued work can be reduced safely?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Keep the newest pointer position per user if the product only displays current positions. Preserve durable drawing operations or recover them from a snapshot and log. Queue policy follows event meaning.
+
+</details>
+
 ## Practice
 
 A client reconnects to another worker and receives 105 again. How should it apply the event?

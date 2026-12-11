@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Failure reserve"]
 ```
 
+## Plan for a morning queue at a clinic
+
+Suppose a clinic expects 72 check-ins during the busiest hour. At a measured three minutes per check-in, one desk can serve 20 per hour if continuously busy. Four desks offer 80 per hour, or 90% utilization at the forecast rate. That arithmetic says little about waiting when 20 people arrive on the same bus.
+
+Now require the clinic to handle 72 per hour at a planned maximum of 75% utilization even after one desk closes. Each surviving desk contributes 20 × 0.75 = 15 planned check-ins per hour. Round 72 / 15 = 4.8 up to five surviving desks. Schedule six total. For servers, substitute measurements from a representative workload for the desk service time.
+
+**Make a prediction.** Six desks are ready, but one shared printer handles only 60 required labels per hour. Where does the plan fail?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+At steady demand the printer backlog grows by 12 labels each hour. Extra desks cannot fix that constraint. Measure the dependency and decide whether printing can happen later or needs more capacity.
+
+</details>
+
 ## Check your reasoning
 
 A new endpoint lowers measured worker throughput to 90 requests per second. Keep the same factor and size three zones for one lost zone.

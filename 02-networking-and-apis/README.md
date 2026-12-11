@@ -1,6 +1,18 @@
 # Networking & APIs
 
-Trace a browser request and isolate a slow hop. Work down the list. Unchecked entries are planned.
+Start with a question a customer might ask: “I pressed Reserve and nothing happened. Is my seat booked?” The browser can know that it sent a request while the database already knows that a seat was reserved. These lessons explain what each participant can observe and how to close the gap.
+
+A **client** asks for an operation. A **server** handles it. A **protocol** defines how the participants exchange messages. An **API contract** defines what a particular service promises, including the meaning of success and failure.
+
+| Read | Follow one part of the journey | Show that you understand it |
+| --- | --- | --- |
+| 01–05 | Find an address, connect, negotiate protection and exchange HTTP messages. | Mark the earliest step that can prove a booking committed. |
+| 06–09 | Give the operation a contract and route it to its owner. | Sketch one request and one conflict response. |
+| 10–12 | Deliver changes after the first response. | Draw a disconnect and explain how one missed event is recovered. |
+| 13–17 | Establish identity, delegate access and enforce permissions. | Label who issued each credential and who may accept it. |
+| 18–21 | Evolve the API, list results and operate under load. | Diagnose a duplicate page item and a slow request using different evidence. |
+
+Each lesson includes a booking example, a second application and a prediction to make before opening the answer.
 
 - [x] [DNS and DNS resolution](01-dns-and-name-resolution.md)
 - [x] [TCP vs UDP](02-tcp-and-udp.md)

@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Shared write limit"]
 ```
 
+## A thumbnail service with one very large photo
+
+A **worker** is a process that takes a job and performs it. Suppose each thumbnail uses one CPU core for two seconds and the jobs are independent. On two cores, two jobs can run together, so the ideal upper bound is one completion per second. Moving to a four-core machine or adding a second two-core machine gives the same ideal bound of two per second. The second machine can also survive the first machine going offline, if both can reach the input files and job queue.
+
+Now change one assumption. A single panorama requires 6 GB of memory and each machine has 4 GB. Adding more 4 GB machines leaves every worker unable to process that job with the current algorithm. A larger machine can fit it. Tiling the image is another design, but now the application must split and combine work.
+
+**Make a prediction.** You have 100 ordinary photos and one panorama. Which measurements would tell you where to spend money?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Record peak memory per job, queue age by job size and time spent reading images. A separate large-memory worker might handle the outlier cheaply. If storage reads dominate all jobs, buying cores misses the limiting resource.
+
+</details>
+
 ## Check your reasoning
 
 Only one in four requests now writes. Can four workers sustain 550 requests per second after one fails?

@@ -22,6 +22,29 @@ flowchart LR
     B --> C["Resource demand"]
 ```
 
+## Estimate a photo service on a sheet of paper
+
+Suppose 20,000 people use the app each day. One in four uploads two photos. Each uploaded photo averages 3 MB. Cancel the units as you multiply.
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Uploads per day | 20,000 people/day × 0.25 uploaders/person × 2 photos/uploader | 10,000 photos/day |
+| New payload | 10,000 photos/day × 3 MB/photo | 30 GB/day, using decimal units |
+| Retained for 30 days | 30 GB/day × 30 days | 900 GB before copies and thumbnails |
+| Busiest ten minutes | 20% of 10,000 uploads ÷ 600 seconds | About 3.33 uploads/s |
+| Peak ingress | 3.33 uploads/s × 3 MB/upload × 8 bits/byte | About 80 Mb/s of incoming payload |
+
+A daily average spreads uploads across quiet hours. The ten-minute figure answers a different question about the upload link. Both estimates omit protocol overhead and multiple uploads arriving in the same second.
+
+**Make a prediction.** If average image size doubles but people behave the same way, which numbers move?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Upload count and requests per second stay fixed. Incoming payload rate, new bytes per day and retained payload double. Track item count and byte volume separately.
+
+</details>
+
 ## Check your reasoning
 
 Half the daily reads arrive in ten minutes. Estimate the read rate and outbound payload rate for that interval.

@@ -20,6 +20,26 @@ flowchart LR
     B --> C["Selected replica"]
 ```
 
+## Two reads in a delivery app
+
+A customer reads a courier’s last recorded location. Suppose a nearby copy answers in 5 ms and may trail the tracking service by three seconds. “Updated 3 seconds ago” can still help someone meet a courier. The same customer then changes the delivery address. Showing the previous address immediately after confirming that edit may cause them to submit it twice.
+
+| Condition | Location screen | Address confirmation |
+| --- | --- | --- |
+| Regions connected | Serve a timestamped nearby reading. | Return the committed address and version. Route a follow-up read to a copy that has reached that version. |
+| Regions disconnected | Display the last known position with its age. | If the authoritative region is unreachable, show a pending edit only if the product supports later reconciliation. |
+
+Following one user’s own edit is called **read-your-writes**. Other users may still see older copies. This intermediate guarantee often explains a design more precisely than a single label for the database.
+
+**Make a prediction.** Could returning the new address directly from the write response solve all freshness problems?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+It fixes the immediate confirmation screen. A refresh or a second device may read another copy. Carry forward the required version or specify the weaker behavior to the user.
+
+</details>
+
 ## Check your reasoning
 
 At 1,000 reads per second, route 5% through the authoritative path. Compute the mean under the fixed timings and identify the slow group.

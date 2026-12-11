@@ -20,6 +20,21 @@ flowchart LR
     B --> C["Application parser"]
 ```
 
+## Send a voice sample and a bank statement
+
+A live call captures a short slice of audio every 20 ms. Suppose slice 12 disappears while slices 13 and 14 arrive on time. After its playback deadline, slice 12 has little value. A voice application can use a jitter buffer, tolerate a short gap and play the later slices. It still needs congestion control so it shares the network responsibly.
+
+A statement download has a different contract. Losing the bytes containing a decimal point changes the amount. An ordered reliable stream lets the application wait for missing bytes. It still needs to know where one statement ends. For example, a length field of five followed by HELLO describes one complete message even if the receiver reads HE and LLO separately.
+
+**Make a prediction.** If a TCP read returns the bytes for two complete statements, how should a parser react?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+Consume one length-delimited statement at a time and keep any remainder for the next parse. Test splitting the length field itself across reads as well as combining messages in one read.
+
+</details>
+
 ## Check your reasoning
 
 A live position feed receives updates 41, 43, 42. A ledger receives entries with the same sequence. Should both discard 42?

@@ -25,6 +25,37 @@ flowchart LR
     B --> C["Database pool"]
 ```
 
+## Read one HTTP exchange like a conversation
+
+An expense app sends a request. The method says what operation is requested, the path names the resource, headers describe the message and the body supplies data. This abbreviated exchange omits transport framing so you can focus on meaning.
+
+```http
+POST /receipts HTTP/1.1
+Host: expenses.example
+Content-Type: application/json
+
+{"expenseId":47,"amountMinor":12500,"currency":"INR"}
+```
+
+```http
+HTTP/1.1 201 Created
+Location: /receipts/91
+Content-Type: application/json
+
+{"receiptId":91}
+```
+
+The client now has an address for a new receipt. HTTPS protects those messages in transit. The service still needs to decide whether this employee can submit against expense 47. If a screen is slow, separate the time spent sending the request, waiting for the first response byte and receiving the rest.
+
+**Make a prediction.** The response body is lost after the server created receipt 91. What does a client retry risk?
+
+<details>
+<summary>Compare your reasoning</summary>
+
+A second receipt if each POST creates a new one. Let the client use a stable operation identifier, document its lifetime and reconcile the original result after an uncertain response.
+
+</details>
+
 ## Check your reasoning
 
 The pool wait rises to 215 ms while query execution stays at 25 ms. Compute cold first-byte time and propose a measurement.
