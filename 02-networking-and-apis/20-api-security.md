@@ -2,11 +2,19 @@
 
 [Previous lesson](19-api-pagination.md) · [Module index](README.md)
 
-**Design question** · How do you turn a booking threat model into acceptance tests?
+## What it means
 
-Start with the assets and trust boundaries. A buyer may read their own hold, a payment worker may confirm a verified payment and an operator may investigate a failure. Each needs different actions and data. Protect transport, validate input shape and size, authorize each resource and project only approved response fields.
+**API security** is the set of controls that lets intended callers perform permitted operations on the right data while protecting the service’s capacity. It covers identity, permissions, valid input, what information is returned and how requests are recorded. A **trust boundary** is a point where data or instructions arrive from a party whose claims the service must check.
 
-## Follow the request
+## Why it matters
+
+An API can be called independently of the screen a team built for it. A service therefore needs to enforce its own rules every time it reads or changes data. Writing those rules as testable decisions helps protect both private records and shared resources as the API evolves.
+
+## Apply the concept
+
+**How do you turn a booking threat model into acceptance tests?**
+
+A buyer may read their own hold, a payment worker may confirm a verified payment and an operator may investigate a failure. Each needs different actions and data. Protect transport, validate input shape and size, authorize each resource and project only approved response fields.
 
 At checkout the server calculates price from the authoritative catalog, accepts a seat reference and applies the ownership condition in the transaction. Enforce bounded page sizes and request budgets to keep expensive reads from exhausting shared capacity. Log the outcome, operation ID and a safe reason code. Limit who can read logs and avoid credentials or full payment details.
 

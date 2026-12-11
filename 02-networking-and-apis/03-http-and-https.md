@@ -2,9 +2,19 @@
 
 [Previous reading](../02-networking-and-apis/02-tcp-and-udp.md) · [Module](README.md)
 
-**Design question** · Where does time go between clicking Reserve and seeing a confirmation?
+## What it means
 
-Hypertext Transfer Protocol (HTTP) defines requests and responses. HTTPS protects HTTP traffic using Transport Layer Security (TLS). Think of a signed delivery envelope. Protecting the trip cannot guarantee that the recipient approves the order.
+**HTTP** (Hypertext Transfer Protocol) defines how a client asks a server to do something and how the server reports the outcome. A request contains a method and a target. A response carries a status code and can include data. **HTTPS** uses HTTP over a connection protected by Transport Layer Security (TLS).
+
+## Why it matters
+
+A common message format lets independently written clients and servers communicate. Protecting those messages in transit gives the client a way to verify the server’s identity and keeps intermediaries along the network path from reading or silently changing the exchange.
+
+## Apply the concept
+
+**Where does time go between clicking Reserve and seeing a confirmation?**
+
+Think of a signed delivery envelope. Protecting the trip cannot guarantee that the recipient approves the order.
 
 ### Follow a first visit over HTTP/2
 

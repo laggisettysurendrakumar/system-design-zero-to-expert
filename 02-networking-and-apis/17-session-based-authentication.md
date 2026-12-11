@@ -2,11 +2,17 @@
 
 [Previous lesson](16-openid-connect.md) · [Module index](README.md)
 
-**Design question** · How can a signed-in browser survive an application restart?
+## What it means
 
-A server-side session stores login state behind a random opaque identifier in a browser cookie. Each request presents the cookie and the server retrieves the associated record. Shared storage allows another worker to handle the next request. The lookup adds a dependency to authenticated traffic.
+**Session-based authentication** lets a server remember a successful sign-in across requests. It keeps a **session**, a record linking an identifier to a user and an expiry. A browser typically stores the random identifier in a cookie and sends it on subsequent requests. The server looks up the record before treating the caller as signed in.
 
-## Follow the request
+## Why it matters
+
+Individual HTTP requests do not carry a memory of earlier exchanges. A session provides continuity so the user can move between pages without entering credentials each time. Keeping the record on the server also allows logout to invalidate it, provided every worker consults the same session state.
+
+## Apply the concept
+
+**How can a signed-in browser survive an application restart?**
 
 Rotate the identifier after login and privilege changes. Use HTTPS, Secure, HttpOnly and a suitable SameSite policy. Protect state-changing requests against cross-site request forgery using the application’s framework protections. Apply idle and absolute expiry. On logout invalidate the server record and expire the cookie.
 

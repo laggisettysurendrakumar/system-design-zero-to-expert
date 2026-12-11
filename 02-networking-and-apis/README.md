@@ -12,7 +12,7 @@ A **client** asks for an operation. A **server** handles it. A **protocol** defi
 | 13–17 | Establish identity, delegate access and enforce permissions. | Label who issued each credential and who may accept it. |
 | 18–21 | Evolve the API, list results and operate under load. | Diagnose a duplicate page item and a slow request using different evidence. |
 
-Each lesson includes a booking example, a second application and a prediction to make before opening the answer.
+Start each lesson with **What it means** and **Why it matters**. Then follow the booking walkthrough under **Apply the concept** and use the second scenario to make a prediction before opening the answer.
 
 - [x] [DNS and DNS resolution](01-dns-and-name-resolution.md)
 - [x] [TCP vs UDP](02-tcp-and-udp.md)

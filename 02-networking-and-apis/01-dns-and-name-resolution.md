@@ -2,9 +2,19 @@
 
 [Previous reading](../01-foundations/11-stateful-and-stateless-systems.md) · [Module](README.md)
 
-**Design question** · How does a browser find the booking API before sending a request?
+## What it means
 
-The Domain Name System (DNS) maps names to records. An address book is a useful analogy, although DNS distributes responsibility across many authorities and caches old answers.
+The **Domain Name System (DNS)** is the distributed directory that publishes information about names on the internet. **Name resolution** is the process of looking up that information. When an app needs to connect to a host, its **resolver** looks for a usable address, first checking whether it already has a recent answer.
+
+## Why it matters
+
+People and applications can keep using a familiar name even when the machines behind it move. Saving lookup results also reduces repeated work. The trade-off is that different clients may temporarily use different addresses after a change.
+
+## Apply the concept
+
+**How does a browser find the booking API before sending a request?**
+
+An address book is a useful analogy, although DNS distributes responsibility across many authorities and caches old answers.
 
 ### Trace a cold lookup
 

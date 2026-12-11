@@ -2,11 +2,19 @@
 
 [Previous lesson](10-websockets.md) · [Module index](README.md)
 
-**Design question** · How can a browser follow a payment status change?
+## What it means
 
-Server-Sent Events (SSE) use an HTTP response with media type text/event-stream. The server emits text fields followed by a blank line. EventSource dispatches complete events and can reconnect. A client can send ordinary HTTP requests on a separate path.
+**Server-Sent Events (SSE)** let a server deliver a sequence of text events to a client in one HTTP response that stays open. The server sends the response with the media type `text/event-stream`. In a browser, **EventSource** reads the stream, delivers complete events to the application and can reconnect after an interruption.
 
-## Follow the request
+## Why it matters
+
+When changes originate at the server, a client otherwise has to keep asking whether anything happened. A stream lets the server send each update when it is ready. The client can continue using ordinary HTTP requests for actions in the other direction.
+
+## Apply the concept
+
+**How can a browser follow a payment status change?**
+
+In the event stream, a blank line ends each event. The browser can deliver that event to the page while the response stays open for later updates.
 
 For a payment notification send an id field and a data field containing status, then finish with a blank line and flush. On reconnect the browser can supply Last-Event-ID. The server needs a retained history keyed by that ID to replay missed events. A proxy that buffers responses can make every layer appear healthy while users see updates only in batches.
 

@@ -2,11 +2,19 @@
 
 [Previous lesson](06-rest-apis.md) · [Module index](README.md)
 
-**Design question** · How can a mobile seat map request less data?
+## What it means
 
-A GraphQL schema describes types and the fields clients may select. A query selecting event title and seat price can avoid downloading descriptions and images. A resolver is the server function that supplies a field. One client request can still cause many database calls.
+**GraphQL** is a language for requesting data from an API and a set of rules for executing those requests. The server publishes a **schema** describing types, fields and relationships. A client names the fields it wants in a **query**. The server obtains their values through functions called **resolvers** and returns data shaped like the selection.
 
-## Follow the request
+## Why it matters
+
+Different screens often need different parts of the same data. Field selection lets them share a contract and request only the details they use. It also gives the server a responsibility to bound how much work a selection can cause behind the scenes.
+
+## Apply the concept
+
+**How can a mobile seat map request less data?**
+
+A query selecting event title and seat price can avoid downloading descriptions and images. One client request can still cause many database calls.
 
 Suppose one resolver loads 50 seats and each seat resolver loads its section. A naive implementation performs 51 queries, even if there are only three sections. Collect distinct section IDs within this request, load them in a batch and map results back in field order. Keep authorization checks on fields and objects even when several root queries reach them.
 

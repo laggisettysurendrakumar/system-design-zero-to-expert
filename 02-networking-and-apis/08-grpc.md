@@ -2,11 +2,19 @@
 
 [Previous lesson](07-graphql.md) · [Module index](README.md)
 
-**Design question** · How should the hold service call inventory?
+## What it means
 
-Define a service and message types in a protocol buffer schema. Generated clients encode messages and invoke named methods. A unary call returns one response. Streaming methods permit sequences in one or both directions. A channel can carry many calls, making reuse valuable for repeated internal traffic.
+**gRPC** is a framework for making remote procedure calls. A program calls a named method implemented by a service across the network. Both sides share a formal description of the methods and message types, commonly written using Protocol Buffers. A **unary** method has one request and one reply. A **streaming** method can exchange a sequence of messages in either or both directions.
 
-## Follow the request
+## Why it matters
+
+Services written in different languages need to agree on what they can send and receive. A shared contract can generate matching client and server code. Because a remote call crosses a network, its contract also needs rules for how long to wait, how to cancel and what a caller can infer from a missing reply.
+
+## Apply the concept
+
+**How should the hold service call inventory?**
+
+A gRPC channel can carry many calls. Reusing a channel lets the booking service issue repeated inventory requests through the same client setup.
 
 The checkout request has 300 ms left. Reserve 50 ms to finish its own response and give inventory at most 250 ms, accounting for elapsed time before dispatch. Propagate cancellation. A deadline can expire after inventory commits. Record a durable operation identifier so retries can reconcile that outcome.
 

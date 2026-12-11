@@ -2,11 +2,17 @@
 
 [Previous lesson](04-tls-and-certificate-fundamentals.md) · [Module index](README.md)
 
-**Design question** · Why did a missing image packet delay the seat list?
+## What it means
 
-HTTP keeps the same request semantics across these versions. HTTP/1.1 ordinarily sends one outstanding request per connection in browsers. A client can use several connections for parallel work. HTTP/2 interleaves frames tagged with stream identifiers over one TCP connection. HTTP/3 maps requests onto QUIC streams over UDP. QUIC provides reliability, congestion control and encryption.
+**HTTP/1.1, HTTP/2 and HTTP/3** are versions of the same request-and-response protocol. Their main difference here is how messages travel. Browsers commonly use one outstanding request at a time per HTTP/1.1 connection. HTTP/2 splits messages into small frames and interleaves several logical streams on one TCP connection. HTTP/3 uses QUIC, a secure transport built on UDP that delivers data independently across streams.
 
-## Follow the request
+## Why it matters
+
+A page often needs many responses before it is usable. How those responses share a connection determines whether a slow transfer or a lost packet delays unrelated work. Knowing the negotiated version helps explain time spent waiting even when the server processed each request quickly.
+
+## Apply the concept
+
+**Why did a missing image packet delay the seat list?**
 
 At 0 ms the server sends image bytes, then seat-list bytes. At 10 ms the client receives the seat-list packet but the earlier image packet is missing. With HTTP/2, TCP waits for the gap before delivering the later bytes. With HTTP/3, a complete seat-list stream may progress while QUIC recovers the image. Shared congestion limits, control streams and header decoding dependencies can still delay it.
 

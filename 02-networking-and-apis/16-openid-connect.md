@@ -2,11 +2,17 @@
 
 [Previous lesson](15-oauth-2-0.md) · [Module index](README.md)
 
-**Design question** · How does a web app know who signed in?
+## What it means
 
-OpenID Connect adds authentication to OAuth. A client requests the openid scope. An ID token describes an authentication event for that client. An access token authorizes calls to a protected resource. The two have different recipients and validation rules.
+**OpenID Connect (OIDC)** is a sign-in protocol built on OAuth 2.0. An application requests the `openid` scope. The identity provider authenticates the user and issues an **ID token** describing the sign-in to that application. The application validates the token and uses the provider and its user identifier to recognize the account.
 
-## Follow the request
+## Why it matters
+
+An application can rely on a trusted provider to authenticate users while keeping responsibility for its own accounts and permissions. OIDC gives the application a defined way to learn who signed in. Calling a protected API is a separate action that uses an access token intended for that API.
+
+## Apply the concept
+
+**How does a web app know who signed in?**
 
 The app starts a sign-in transaction and can bind it with a nonce. On return it checks the response belongs to the initiating session, exchanges the code using the configured flow and validates the ID token against the provider metadata, signature, issuer, audience, expiry and applicable nonce and authorized-party rules. Identify local accounts by the pair of issuer and subject.
 

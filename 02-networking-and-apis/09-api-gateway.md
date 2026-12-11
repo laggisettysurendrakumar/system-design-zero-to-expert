@@ -2,11 +2,19 @@
 
 [Previous lesson](08-grpc.md) · [Module index](README.md)
 
-**Design question** · Which decisions belong at the booking service entrance?
+## What it means
 
-A gateway accepts an external request, matches a route and forwards it to a service. It can terminate TLS, validate a token, apply quotas and propagate a trace identifier. The booking service still checks seat ownership and the allowed state transition against its own data.
+An **API gateway** is a service that receives client requests at a common entry point and forwards each one to the backend responsible for it. The rule that selects a backend is a *route*. A gateway may also check credentials, limit traffic or combine responses from several services.
 
-## Follow the request
+## Why it matters
+
+Clients can keep a stable entry point while teams change the internal service layout. Applying common policies in one place can simplify operations. The gateway also becomes a shared dependency, so its own delays or routing mistakes can affect many otherwise healthy services.
+
+## Apply the concept
+
+**Which decisions belong at the booking service entrance?**
+
+The booking service still checks seat ownership and the allowed state transition against its own data.
 
 Suppose the gateway aggregates seat availability and optional recommendations. If it waits two seconds for recommendations, a healthy booking service looks unavailable. Assign independent deadlines and omit suggestions on timeout. Keep the gateway stateless where practical and test route configuration with a canary.
 

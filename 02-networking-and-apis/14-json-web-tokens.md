@@ -2,11 +2,17 @@
 
 [Previous lesson](13-authentication-and-authorization.md) · [Module index](README.md)
 
-**Design question** · What does the booking API need to trust in a token?
+## What it means
 
-A JSON Web Token (JWT) is a compact claims representation. A typical signed access token has a header, payload and signature. Its encoded payload is readable. A signature lets a verifier check integrity and issuer authenticity under its configured trust policy.
+A **JSON Web Token (JWT)** is a standard format for carrying **claims**, statements made by an issuer. A commonly used signed JWT has a header describing how it is protected, a payload containing the claims and a signature. Encoding makes the token portable. In a signed-only token, the payload remains readable.
 
-## Follow the request
+## Why it matters
+
+Several services may need to verify a statement made by the same trusted issuer. A signed token allows them to verify its origin and integrity using trusted keys. Each recipient must still check that the statement was intended for it, is current enough and allows the requested operation.
+
+## Apply the concept
+
+**What does the booking API need to trust in a token?**
 
 Configure the expected issuer, API audience and allowed algorithms. Select verification keys from the trusted issuer configuration. Verify the signature and applicable lifetime claims with bounded clock tolerance, then evaluate required scopes and resource permissions. An unfamiliar key ID can reflect rotation. Refresh trusted key metadata using bounded, cached retrieval and fail closed for unverifiable tokens.
 

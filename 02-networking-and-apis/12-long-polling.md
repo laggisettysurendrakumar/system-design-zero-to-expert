@@ -2,11 +2,17 @@
 
 [Previous lesson](11-server-sent-events.md) · [Module index](README.md)
 
-**Design question** · How can a client wait for updates using ordinary requests?
+## What it means
 
-A client asks for events after a cursor. If none are available, the server holds the response until a change or timeout. The client opens another request after each response. This works with conventional HTTP infrastructure but idle connections still consume memory and edge capacity.
+**Long polling** is a way to wait for updates using ordinary HTTP. The client opens a request. If a change is ready, the server answers immediately. Otherwise it waits for a change or a time limit, then finishes the response. The client starts the next request and can include a **cursor**, a marker for the last update it processed.
 
-## Follow the request
+## Why it matters
+
+Checking at fixed intervals forces a choice between many empty requests and delayed updates. Holding one request open can reduce both when changes are infrequent. Each waiting client still occupies resources, and the application needs a way to retrieve events between requests.
+
+## Apply the concept
+
+**How can a client wait for updates using ordinary requests?**
 
 Set a server wait of 20 seconds below an assumed 30-second proxy timeout. Return an empty page with the same cursor when no event arrives. Bind cursors to the caller’s authorized stream. A server must atomically coordinate subscription and backlog checks, or recheck after subscribing, to avoid missing an event in between.
 

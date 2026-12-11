@@ -2,11 +2,19 @@
 
 [Previous lesson](05-http-1-1-http-2-and-http-3.md) · [Module index](README.md)
 
-**Design question** · What resource does a buyer create when selecting a seat?
+## What it means
+
+**REST** (Representational State Transfer) is an architectural style for networked applications. A **resource** is something the service gives an identity. A **representation** is the data describing its state. In a REST-style HTTP API, a client addresses resources using URLs and uses standard HTTP methods to express its intent. Each request carries the context the server needs to understand it.
+
+## Why it matters
+
+A stable resource identity lets several clients refer to the same thing across its lifetime. Standard method meanings help clients reason about reading, changing and retrying operations. The API still has to define its business rules and what a caller should do when two changes compete.
+
+## Apply the concept
+
+**What resource does a buyer create when selecting a seat?**
 
 Represent a hold as a resource with an identity, expiry and owner. POST /holds asks the service to create it. A successful response can return 201 Created, a Location header and the representation. GET /holds/123 retrieves its current state. Stable resource names allow clients to follow a hold through payment and expiry.
-
-## Follow the request
 
 Two requests for the same seat may both pass a preliminary availability check. Commit the claim atomically and map the losing claim to a documented conflict response. To support retries, store the caller, operation key, request fingerprint and outcome in the same transaction. A timeout after commit can then be resolved without issuing a second hold.
 

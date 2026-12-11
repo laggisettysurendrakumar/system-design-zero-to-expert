@@ -2,11 +2,19 @@
 
 [Previous lesson](12-long-polling.md) · [Module index](README.md)
 
-**Design question** · Can a signed-in buyer read any hold?
+## What it means
 
-Authentication establishes the caller’s identity. Authorization evaluates an action on a particular resource. A ticket identifies its holder while a seating assignment limits where the holder may sit. A backend may need tenant, ownership, role and resource state to make its decision.
+**Authentication** establishes who is making a request by checking evidence of identity. **Authorization** decides whether that caller is allowed to perform a particular action on a particular resource. A service may need the caller’s role, the resource’s owner and its current state to make that decision.
 
-## Follow the request
+## Why it matters
+
+Knowing a caller’s identity is only the beginning of a permission decision. Different people can sign in successfully and still have different rights over the same record. Keeping the two decisions explicit helps teams handle expired logins, denied actions and changes of ownership correctly.
+
+## Apply the concept
+
+**Can a signed-in buyer read any hold?**
+
+A ticket identifies its holder while a seating assignment limits where the holder may sit. A backend may need tenant, ownership, role and resource state to make its decision.
 
 Authenticate the request, validate the requested action and query the hold within the caller’s tenant and ownership scope. Recheck write conditions during the state change. A check performed before a separate unconditional update can become stale. Use a documented policy for absent or inaccessible resources and avoid disclosing another tenant’s identifiers in errors.
 

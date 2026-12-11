@@ -2,11 +2,19 @@
 
 [Previous lesson](17-session-based-authentication.md) · [Module index](README.md)
 
-**Design question** · How do you ship a new price format while old mobile apps still run?
+## What it means
 
-An API contract includes field shape, meaning, errors, defaults and ordering. Adding a field can be compatible for tolerant readers. Changing an amount from rupees to paise in the same numeric field silently changes behavior. A version can live in a path or negotiated media type. Document which clients you support.
+**API versioning** gives clients a way to select a particular API contract while the service evolves. The contract covers field names and types, the meaning of values, default behavior and errors. A service can expose versions through separate paths or through the representation requested by the client.
 
-## Follow the request
+## Why it matters
+
+Client applications and servers often ship on different schedules. A breaking change can cause an older client to misread a valid response even when the network works perfectly. Versioning gives consumers time to migrate while the provider maintains a clearly defined old contract.
+
+## Apply the concept
+
+**How do you ship a new price format while old mobile apps still run?**
+
+Changing an amount from rupees to paise in the same numeric field silently changes behavior. A version can live in a path or negotiated media type. Document which clients you support.
 
 Introduce an explicit amount-in-minor-units and currency representation. Keep the old representation on the old contract. Run both through one domain calculation so tax rounding stays consistent. Use contract tests for representative clients and track version usage before deprecation. Store enough precision to satisfy both contracts during migration.
 

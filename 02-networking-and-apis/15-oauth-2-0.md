@@ -2,13 +2,21 @@
 
 [Previous lesson](14-json-web-tokens.md) · [Module index](README.md)
 
-**Design question** · How does a ticket app gain limited access to a calendar?
+## What it means
 
-OAuth delegates authorization. The resource owner approves a client’s requested access at an authorization server. The client presents an access token to the resource server. Restrict scopes to the operation, such as adding a calendar event, and limit the audience.
+**OAuth 2.0** is a framework for granting an application limited access to a protected service. An **authorization server** issues an access token to the client application. The client presents it to the **resource server**, the API holding the protected data or action. A **scope** describes a range of access the client is requesting or has received.
 
-## Follow the request
+## Why it matters
 
-In authorization code flow with PKCE, the client creates a random verifier and sends its derived challenge during authorization. After the redirect, the client exchanges the short-lived code and original verifier at the token endpoint. The server checks the binding before issuing a token. Bind the redirect to the initiating session, validate state when used and register exact redirect URIs. Public clients cannot protect a shared client secret.
+A user may want one application to perform a limited task at another service while keeping their sign-in credentials private. Delegation lets the provider control what access is granted and for how long. The resource server still enforces the grant for each operation.
+
+## Apply the concept
+
+**How does a ticket app gain limited access to a calendar?**
+
+Restrict scopes to the operation, such as adding a calendar event, and limit the audience.
+
+In authorization code flow with Proof Key for Code Exchange (PKCE), the client creates a random verifier and sends its derived challenge during authorization. After the redirect, the client exchanges the short-lived code and original verifier at the token endpoint. The server checks the binding before issuing a token. Bind the redirect to the initiating session, validate state when used and register exact redirect URIs. Public clients cannot protect a shared client secret.
 
 ```mermaid
 sequenceDiagram

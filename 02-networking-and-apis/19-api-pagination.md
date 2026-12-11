@@ -2,11 +2,17 @@
 
 [Previous lesson](18-api-versioning.md) · [Module index](README.md)
 
-**Design question** · How can a buyer browse holds while new holds arrive?
+## What it means
 
-Offset pagination skips a count of rows. Inserts before the offset can repeat or skip entries. Keyset pagination continues after the ordering values of the last returned row. A unique tiebreaker gives equal timestamps a deterministic order.
+**Pagination** divides an ordered collection into bounded pages. The client requests one page and uses information about its position to request another. **Offset pagination** skips a number of rows. **Keyset pagination** resumes after the last item’s ordering values. A **cursor** is a continuation marker supplied to the client and can carry those values.
 
-## Follow the request
+## Why it matters
+
+Large collections take time and memory to produce, transfer and display. Pages bound the work per request and let users stop when they have enough data. Choosing a stable order and continuation rule matters because records may arrive or disappear while someone is browsing.
+
+## Apply the concept
+
+**How can a buyer browse holds while new holds arrive?**
 
 Order by created_at DESC, id DESC. For the next page select rows whose timestamp is older, or whose timestamp matches and ID is smaller. Filter by tenant on every query and index tenant, created_at and id in compatible order. Encode the boundary into an opaque cursor and bind it to filters. Treat cursor validity and caller authorization as separate checks.
 

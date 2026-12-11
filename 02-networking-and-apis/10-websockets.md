@@ -2,11 +2,19 @@
 
 [Previous lesson](09-api-gateway.md) · [Module index](README.md)
 
-**Design question** · How can buyers exchange live bid updates with the server?
+## What it means
 
-After a successful handshake a WebSocket permits either peer to send messages over a persistent connection. The server keeps connection state and typically routes events from a shared publisher to the process holding the socket. A new connection needs authentication and authorized subscription checks.
+A **WebSocket** is a protocol for exchanging messages in both directions over a connection that remains open. After the opening handshake, either endpoint can send a message as soon as it has something to say. The connection lasts until it closes or fails.
 
-## Follow the request
+## Why it matters
+
+Some interactions require both parties to send frequent, unpredictable updates. A persistent channel avoids starting a new request for each update. Applications must still decide what happens to messages sent while a client is offline and how a returning client catches up.
+
+## Apply the concept
+
+**How can buyers exchange live bid updates with the server?**
+
+The server keeps connection state and typically routes events from a shared publisher to the process holding the socket. A new connection needs authentication and authorized subscription checks.
 
 A client applies event 105 and loses connectivity. While it reconnects, another worker sends events 106–109. Supply a last-applied position during reconnect. Replay retained events, then join live delivery without a gap. If history expired, fetch a consistent snapshot and resume from its position. Bound each subscriber buffer so one slow phone cannot exhaust worker memory.
 

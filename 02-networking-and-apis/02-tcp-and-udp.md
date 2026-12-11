@@ -2,9 +2,19 @@
 
 [Previous reading](../02-networking-and-apis/01-dns-and-name-resolution.md) · [Module](README.md)
 
-**Design question** · Which delivery behavior does a booking request need?
+## What it means
 
-Transmission Control Protocol (TCP) provides an ordered byte stream. User Datagram Protocol (UDP) carries individual datagrams without built-in delivery or ordering guarantees. Compare numbered pages in a book with independent postcards. A network can lose, duplicate or reorder packets.
+**TCP** (Transmission Control Protocol) and **UDP** (User Datagram Protocol) are two ways to carry data between programs. TCP delivers an ordered stream of bytes over a connection or reports that the connection failed. UDP sends individual messages, called *datagrams*. It preserves their boundaries but leaves handling loss, duplication and reordering to the application or a protocol above it.
+
+## Why it matters
+
+Networks sometimes drop or delay pieces of a transmission. Choosing a transport decides who handles that disruption and whether later data must wait for missing data. Even a successfully delivered message still needs an application response if the sender wants to know whether the requested work finished.
+
+## Apply the concept
+
+**Which delivery behavior does a booking request need?**
+
+Compare numbered pages in a book with independent postcards. A network can lose, duplicate or reorder packets.
 
 ### Follow a missing packet
 

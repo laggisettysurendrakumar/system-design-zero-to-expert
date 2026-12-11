@@ -2,11 +2,17 @@
 
 [Previous lesson](20-api-security.md) · [Module index](README.md)
 
-**Design question** · Why does a fast database query sometimes take half a second?
+## What it means
 
-Opening a connection costs time and resources. A pool reuses established connections and queues borrowers when all are occupied. HTTP connection pools and database pools have separate limits and lifetimes. A queue waiting for a connection can be invisible in query execution timings.
+**Connection pooling** means keeping a reusable set of network connections. Instead of opening and closing a physical connection for every operation, a caller borrows one and returns it when finished. A pool can limit concurrent use. If all usable connections are occupied, another caller may wait until one becomes available or a deadline expires.
 
-## Follow the request
+## Why it matters
+
+Creating connections costs time and consumes resources at both ends. Reuse avoids repeated setup, and a sensible limit helps protect the downstream service. Separating time spent waiting for a connection from time spent using it helps explain why an operation can feel slow even when the work itself is quick.
+
+## Apply the concept
+
+**Why does a fast database query sometimes take half a second?**
 
 Eight workers each allow 30 database connections. The service could open 240 against a database limit of 200 before other services connect. Reserve 40 connections for other work. An initial cap of 20 per worker fits the remaining 160. Measure pool wait and transaction duration before raising limits. Release connections promptly, including on exceptions. Avoid holding one while awaiting a remote payment.
 

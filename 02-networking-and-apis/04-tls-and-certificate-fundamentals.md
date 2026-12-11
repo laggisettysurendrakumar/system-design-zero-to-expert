@@ -2,9 +2,19 @@
 
 [Previous reading](../02-networking-and-apis/03-http-and-https.md) · [Module](README.md)
 
-**Design question** · How does a client know which server it reached?
+## What it means
 
-TLS protects confidentiality and integrity in transit and normally authenticates the server. A certificate binds public key information to an identity. Like checking an identity card, the verifier must recognize the issuer and check the name. Unlike a printed card, the server also proves possession of the corresponding private key.
+**Transport Layer Security (TLS)** is a protocol that establishes protected communication between two endpoints. During the opening exchange, called the *handshake*, the peers agree on keys for encrypting data and detecting changes. In a typical website connection the server presents a **certificate**, a signed statement linking a public key to names, and proves it controls the corresponding private key.
+
+## Why it matters
+
+A client needs confidence about who receives its data as well as privacy while sending it. Checking the certificate’s name, validity and chain of trust ties the encrypted connection to the server the client intended to reach.
+
+## Apply the concept
+
+**How does a client know which server it reached?**
+
+Like checking an identity card, the verifier must recognize the issuer and check the name. Unlike a printed card, the server also proves possession of the corresponding private key.
 
 ### A typical fresh TLS 1.3 handshake
 
