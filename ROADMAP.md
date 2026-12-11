@@ -141,16 +141,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 07 Messaging & Async
 
-- [ ] Synchronous vs Asynchronous Communication
-- [ ] Message Queues
-- [ ] Publish/Subscribe
-- [ ] At-Most-Once Delivery
-- [ ] At-Least-Once Delivery
-- [ ] Exactly-Once Semantics and their scope
-- [ ] Apache Kafka
-- [ ] Kafka Topics, Partitions, Brokers and Consumer Groups
-- [ ] Event Streams
-- [ ] RabbitMQ
+- [x] [Synchronous vs Asynchronous Communication](07-messaging-and-async/01-synchronous-vs-asynchronous.md)
+- [x] [Message Queues](07-messaging-and-async/02-message-queues.md)
+- [x] [Publish/Subscribe](07-messaging-and-async/03-publish-subscribe.md)
+- [x] [At-Most-Once Delivery](07-messaging-and-async/04-at-most-once-delivery.md)
+- [x] [At-Least-Once Delivery](07-messaging-and-async/05-at-least-once-delivery.md)
+- [x] [Exactly-Once Semantics and their scope](07-messaging-and-async/06-exactly-once-semantics.md)
+- [x] [Apache Kafka](07-messaging-and-async/07-apache-kafka.md)
+- [x] [Kafka Topics, Partitions, Brokers and Consumer Groups](07-messaging-and-async/08-kafka-topics-partitions-brokers-and-groups.md)
+- [x] [Event Streams](07-messaging-and-async/09-event-streams.md)
+- [x] [RabbitMQ](07-messaging-and-async/10-rabbitmq.md)
 - [ ] Azure Service Bus
 - [ ] Azure Event Hubs
 - [ ] Backpressure
