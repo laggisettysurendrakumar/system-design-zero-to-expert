@@ -2,9 +2,9 @@
 
 Reduce catalog reads while bounding stale results. Work down the list. Unchecked entries are planned.
 
-- [ ] Why caching is required
-- [ ] Client-side caching
-- [ ] CDN caching
+- [x] [Why caching is required](01-why-caching-is-required.md)
+- [x] [Client-side caching](02-client-side-caching.md)
+- [x] [CDN caching](03-cdn-caching.md)
 - [ ] Application caching
 - [ ] Database caching
 - [ ] Cache-Aside

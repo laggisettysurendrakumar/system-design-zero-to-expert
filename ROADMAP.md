@@ -89,9 +89,9 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 05 Caching
 
-- [ ] Why caching is required
-- [ ] Client-side caching
-- [ ] CDN caching
+- [x] [Why caching is required](05-caching/01-why-caching-is-required.md)
+- [x] [Client-side caching](05-caching/02-client-side-caching.md)
+- [x] [CDN caching](05-caching/03-cdn-caching.md)
 - [ ] Application caching
 - [ ] Database caching
 - [ ] Cache-Aside
