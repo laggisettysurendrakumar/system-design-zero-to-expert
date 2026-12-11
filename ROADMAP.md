@@ -202,20 +202,20 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Fault Tolerance](09-reliability-and-production/12-fault-tolerance.md)
 - [x] [Disaster Recovery](09-reliability-and-production/13-disaster-recovery.md)
 - [x] [RPO and RTO](09-reliability-and-production/14-rpo-and-rto.md)
-- [ ] CI/CD
-- [ ] Rolling Deployments
-- [ ] Blue-Green Deployments
-- [ ] Canary Deployments
-- [ ] Rollbacks
-- [ ] Feature Flags
-- [ ] Security
-- [ ] Secrets Management
-- [ ] Least Privilege
-- [ ] Zero Trust fundamentals
-- [ ] Incident Management
-- [ ] Chaos Engineering
-- [ ] Infrastructure as Code
-- [ ] Cloud Cost Optimization
+- [x] [CI/CD](09-reliability-and-production/15-ci-cd.md)
+- [x] [Rolling Deployments](09-reliability-and-production/16-rolling-deployments.md)
+- [x] [Blue-Green Deployments](09-reliability-and-production/17-blue-green-deployments.md)
+- [x] [Canary Deployments](09-reliability-and-production/18-canary-deployments.md)
+- [x] [Rollbacks](09-reliability-and-production/19-rollbacks.md)
+- [x] [Feature Flags](09-reliability-and-production/20-feature-flags.md)
+- [x] [Security](09-reliability-and-production/21-security.md)
+- [x] [Secrets Management](09-reliability-and-production/22-secrets-management.md)
+- [x] [Least Privilege](09-reliability-and-production/23-least-privilege.md)
+- [x] [Zero Trust fundamentals](09-reliability-and-production/24-zero-trust-fundamentals.md)
+- [x] [Incident Management](09-reliability-and-production/25-incident-management.md)
+- [x] [Chaos Engineering](09-reliability-and-production/26-chaos-engineering.md)
+- [x] [Infrastructure as Code](09-reliability-and-production/27-infrastructure-as-code.md)
+- [x] [Cloud Cost Optimization](09-reliability-and-production/28-cloud-cost-optimization.md)
 
 ## 10 Classic System Designs
 

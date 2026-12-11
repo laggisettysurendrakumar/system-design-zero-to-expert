@@ -16,20 +16,20 @@ Detect a bad release and demonstrate recovery. Work down the list. Unchecked ent
 - [x] [Fault Tolerance](12-fault-tolerance.md)
 - [x] [Disaster Recovery](13-disaster-recovery.md)
 - [x] [RPO and RTO](14-rpo-and-rto.md)
-- [ ] CI/CD
-- [ ] Rolling Deployments
-- [ ] Blue-Green Deployments
-- [ ] Canary Deployments
-- [ ] Rollbacks
-- [ ] Feature Flags
-- [ ] Security
-- [ ] Secrets Management
-- [ ] Least Privilege
-- [ ] Zero Trust fundamentals
-- [ ] Incident Management
-- [ ] Chaos Engineering
-- [ ] Infrastructure as Code
-- [ ] Cloud Cost Optimization
+- [x] [CI/CD](15-ci-cd.md)
+- [x] [Rolling Deployments](16-rolling-deployments.md)
+- [x] [Blue-Green Deployments](17-blue-green-deployments.md)
+- [x] [Canary Deployments](18-canary-deployments.md)
+- [x] [Rollbacks](19-rollbacks.md)
+- [x] [Feature Flags](20-feature-flags.md)
+- [x] [Security](21-security.md)
+- [x] [Secrets Management](22-secrets-management.md)
+- [x] [Least Privilege](23-least-privilege.md)
+- [x] [Zero Trust fundamentals](24-zero-trust-fundamentals.md)
+- [x] [Incident Management](25-incident-management.md)
+- [x] [Chaos Engineering](26-chaos-engineering.md)
+- [x] [Infrastructure as Code](27-infrastructure-as-code.md)
+- [x] [Cloud Cost Optimization](28-cloud-cost-optimization.md)
 
 ## Exit exercise
 
