@@ -219,16 +219,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 10 Classic System Designs
 
-- [ ] URL Shortener
-- [ ] Distributed Rate Limiter
-- [ ] WhatsApp-like Chat and Messaging System
-- [ ] Social Media News Feed
-- [ ] Notification System
-- [ ] Dropbox-like File Storage System
-- [ ] YouTube-like Video Streaming System
-- [ ] Search Engine
-- [ ] Distributed Web Crawler
-- [ ] Uber-like Ride-Hailing System
+- [x] [URL Shortener](10-classic-system-designs/01-url-shortener.md)
+- [x] [Distributed Rate Limiter](10-classic-system-designs/02-distributed-rate-limiter.md)
+- [x] [WhatsApp-like Chat and Messaging System](10-classic-system-designs/03-chat-and-messaging.md)
+- [x] [Social Media News Feed](10-classic-system-designs/04-social-media-news-feed.md)
+- [x] [Notification System](10-classic-system-designs/05-notification-system.md)
+- [x] [Dropbox-like File Storage System](10-classic-system-designs/06-file-storage-system.md)
+- [x] [YouTube-like Video Streaming System](10-classic-system-designs/07-video-streaming-system.md)
+- [x] [Search Engine](10-classic-system-designs/08-search-engine.md)
+- [x] [Distributed Web Crawler](10-classic-system-designs/09-distributed-web-crawler.md)
+- [x] [Uber-like Ride-Hailing System](10-classic-system-designs/10-ride-hailing-system.md)
 - [ ] Distributed Payment System
 
 ### Supplementary cases

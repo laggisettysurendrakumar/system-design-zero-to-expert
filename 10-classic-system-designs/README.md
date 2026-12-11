@@ -1,17 +1,17 @@
 # Classic System Designs
 
-Defend an end-to-end design under changing constraints. Work down the list. Unchecked entries are planned.
+Work through original hypothetical systems. Each case starts with the problem and a measured baseline, then follows one request through state, dependencies, failure and recovery. Try the question before opening its worked answer. Company-inspired titles are not descriptions of their private architecture. Unchecked entries are planned.
 
-- [ ] URL Shortener
-- [ ] Distributed Rate Limiter
-- [ ] WhatsApp-like Chat and Messaging System
-- [ ] Social Media News Feed
-- [ ] Notification System
-- [ ] Dropbox-like File Storage System
-- [ ] YouTube-like Video Streaming System
-- [ ] Search Engine
-- [ ] Distributed Web Crawler
-- [ ] Uber-like Ride-Hailing System
+- [x] [URL Shortener](01-url-shortener.md)
+- [x] [Distributed Rate Limiter](02-distributed-rate-limiter.md)
+- [x] [WhatsApp-like Chat and Messaging System](03-chat-and-messaging.md)
+- [x] [Social Media News Feed](04-social-media-news-feed.md)
+- [x] [Notification System](05-notification-system.md)
+- [x] [Dropbox-like File Storage System](06-file-storage-system.md)
+- [x] [YouTube-like Video Streaming System](07-video-streaming-system.md)
+- [x] [Search Engine](08-search-engine.md)
+- [x] [Distributed Web Crawler](09-distributed-web-crawler.md)
+- [x] [Uber-like Ride-Hailing System](10-ride-hailing-system.md)
 - [ ] Distributed Payment System
 
 ### Supplementary cases
