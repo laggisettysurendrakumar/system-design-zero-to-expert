@@ -2,9 +2,9 @@
 
 Keep reservations correct under concurrent updates. Work down the list. Unchecked entries are planned.
 
-- [ ] SQL vs NoSQL
-- [ ] Relational Databases
-- [ ] Document Databases
+- [x] [SQL vs NoSQL](01-sql-vs-nosql.md)
+- [x] [Relational Databases](02-relational-databases.md)
+- [x] [Document Databases](03-document-databases.md)
 - [ ] Key-Value Databases
 - [ ] Graph Databases
 - [ ] Wide-Column Databases

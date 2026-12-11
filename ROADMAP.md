@@ -62,9 +62,9 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 04 Databases & Storage
 
-- [ ] SQL vs NoSQL
-- [ ] Relational Databases
-- [ ] Document Databases
+- [x] [SQL vs NoSQL](04-databases-and-storage/01-sql-vs-nosql.md)
+- [x] [Relational Databases](04-databases-and-storage/02-relational-databases.md)
+- [x] [Document Databases](04-databases-and-storage/03-document-databases.md)
 - [ ] Key-Value Databases
 - [ ] Graph Databases
 - [ ] Wide-Column Databases

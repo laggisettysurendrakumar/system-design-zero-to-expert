@@ -1,6 +1,6 @@
 # Delivery checkpoint
 
-49 of 208 curriculum entries have lesson drafts, including all 11 Foundations and 21 Networking & APIs topics, plus all 17 Traffic & Delivery topics. Module 02 adds a scenario assessment, 17 interview answers and an executable pagination exercise. The [roadmap](ROADMAP.md) distinguishes written lessons from planned content. Full module review remains open.
+52 of 208 curriculum entries have lesson drafts, including all 11 Foundations and 21 Networking & APIs topics, plus all 17 Traffic & Delivery topics, and the first three Databases & Storage lessons. Module 02 adds a scenario assessment, 17 interview answers and an executable pagination exercise. The [roadmap](ROADMAP.md) distinguishes written lessons from planned content. Full module review remains open.
 
 ## Validate this batch
 
@@ -8,4 +8,4 @@ Run `python3 checks.py` for internal links, heading and fence checks and four ca
 
 ## Resume here
 
-Start Module 04 Databases & Storage with SQL vs NoSQL. All Traffic & Delivery lessons are drafted, including the rate-limiting algorithms, consistent hashing, health checks, and global traffic management. Remaining scope includes modules 04–09, the 20 full cases, the 23 specified implementation labs, four capstone implementations, cloud comparisons and at least 168 further interview answers. The two runnable exercises are supplemental.
+Continue Module 04 with Key-Value Databases, Graph Databases, and Wide-Column Databases. All Traffic & Delivery lessons are drafted, including the rate-limiting algorithms, consistent hashing, health checks, and global traffic management. Remaining scope includes modules 04–09, the 20 full cases, the 23 specified implementation labs, four capstone implementations, cloud comparisons and at least 168 further interview answers. The two runnable exercises are supplemental.
