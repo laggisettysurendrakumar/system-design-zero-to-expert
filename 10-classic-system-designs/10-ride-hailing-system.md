@@ -1,6 +1,6 @@
 # Uber-like Ride-Hailing System
 
-[Previous case](09-distributed-web-crawler.md) · [Case index](README.md)
+[Previous case](09-distributed-web-crawler.md) · [Case index](README.md) · [Next case](11-distributed-payment-system.md)
 
 ## What we are building
 

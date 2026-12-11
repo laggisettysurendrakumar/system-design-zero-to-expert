@@ -4,7 +4,7 @@
 
 A concert opens for booking at 10 AM. By 10:01 thousands of people have selected the same seats. Which promises can the system keep when the database slows down? Start with one request, follow its costs and decide where correctness matters.
 
-**First edition in progress.** Basic programming and arithmetic are enough to start. Begin with [the booking service](01-foundations/01-scalability-availability-and-reliability.md), then run the [capacity experiment](hands-on-labs/capacity/README.md). Experienced developers can start with [the partition exercise](01-foundations/04-cap-theorem.md) and challenge the assumptions.
+**All 208 roadmap topics have first-edition material.** Supplemental labs and capstones are still in progress. Basic programming and arithmetic are enough to start. Begin with [the booking service](01-foundations/01-scalability-availability-and-reliability.md), then run the [capacity experiment](hands-on-labs/capacity/README.md). Experienced developers can start with [the partition exercise](01-foundations/04-cap-theorem.md) and challenge the assumptions.
 
 ## Course map
 
@@ -23,7 +23,7 @@ A concert opens for booking at 10 AM. By 10:01 thousands of people have selected
 
 - **Builder** · Model load, trace a request and implement a small API. The planned implementation track uses C#, ASP.NET Core, Entity Framework Core, PostgreSQL, SQL Server, Redis, messaging and Docker Compose.
 - **Operator** · Reproduce a slowdown, instrument it and rehearse recovery. Later labs add Kubernetes, Terraform and Azure.
-- **Interview candidate** · Use the [design review](interview-preparation/README.md) and [case worksheet](templates/design.md). The final module lists 11 roadmap designs and nine extensions. All company-inspired designs are hypothetical.
+- **Interview candidate** · Use the [design review](interview-preparation/README.md) and [case worksheet](templates/design.md). The final module contains 11 roadmap designs and nine extensions. All company-inspired designs are hypothetical.
 
 [Lab sequence](hands-on-labs/README.md) · [Capstone briefs](capstone-projects/README.md) · [Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md)
 

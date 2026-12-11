@@ -229,16 +229,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [Search Engine](10-classic-system-designs/08-search-engine.md)
 - [x] [Distributed Web Crawler](10-classic-system-designs/09-distributed-web-crawler.md)
 - [x] [Uber-like Ride-Hailing System](10-classic-system-designs/10-ride-hailing-system.md)
-- [ ] Distributed Payment System
+- [x] [Distributed Payment System](10-classic-system-designs/11-distributed-payment-system.md)
 
 ### Supplementary cases
 
-- [ ] E-Commerce Platform
-- [ ] Ticket Booking System
-- [ ] Online Banking System
-- [ ] Distributed Job Scheduler
-- [ ] API Gateway
-- [ ] Centralized Logging Platform
-- [ ] Distributed Cache
-- [ ] Feature Flag Management System
-- [ ] AI-powered RAG Application
+- [x] [E-Commerce Platform](10-classic-system-designs/12-e-commerce-platform.md)
+- [x] [Ticket Booking System](10-classic-system-designs/13-ticket-booking-system.md)
+- [x] [Online Banking System](10-classic-system-designs/14-online-banking-system.md)
+- [x] [Distributed Job Scheduler](10-classic-system-designs/15-distributed-job-scheduler.md)
+- [x] [API Gateway](10-classic-system-designs/16-api-gateway.md)
+- [x] [Centralized Logging Platform](10-classic-system-designs/17-centralized-logging-platform.md)
+- [x] [Distributed Cache](10-classic-system-designs/18-distributed-cache.md)
+- [x] [Feature Flag Management System](10-classic-system-designs/19-feature-flag-management.md)
+- [x] [AI-powered RAG Application](10-classic-system-designs/20-rag-application.md)

@@ -1,6 +1,6 @@
 # Classic System Designs
 
-Work through original hypothetical systems. Each case starts with the problem and a measured baseline, then follows one request through state, dependencies, failure and recovery. Try the question before opening its worked answer. Company-inspired titles are not descriptions of their private architecture. Unchecked entries are planned.
+Work through original hypothetical systems. Each case starts with the problem and a measured baseline, then follows one request through state, dependencies, failure and recovery. Try the question before opening its worked answer. Company-inspired titles are not descriptions of their private architecture.
 
 - [x] [URL Shortener](01-url-shortener.md)
 - [x] [Distributed Rate Limiter](02-distributed-rate-limiter.md)
@@ -12,19 +12,19 @@ Work through original hypothetical systems. Each case starts with the problem an
 - [x] [Search Engine](08-search-engine.md)
 - [x] [Distributed Web Crawler](09-distributed-web-crawler.md)
 - [x] [Uber-like Ride-Hailing System](10-ride-hailing-system.md)
-- [ ] Distributed Payment System
+- [x] [Distributed Payment System](11-distributed-payment-system.md)
 
 ### Supplementary cases
 
-- [ ] E-Commerce Platform
-- [ ] Ticket Booking System
-- [ ] Online Banking System
-- [ ] Distributed Job Scheduler
-- [ ] API Gateway
-- [ ] Centralized Logging Platform
-- [ ] Distributed Cache
-- [ ] Feature Flag Management System
-- [ ] AI-powered RAG Application
+- [x] [E-Commerce Platform](12-e-commerce-platform.md)
+- [x] [Ticket Booking System](13-ticket-booking-system.md)
+- [x] [Online Banking System](14-online-banking-system.md)
+- [x] [Distributed Job Scheduler](15-distributed-job-scheduler.md)
+- [x] [API Gateway](16-api-gateway.md)
+- [x] [Centralized Logging Platform](17-centralized-logging-platform.md)
+- [x] [Distributed Cache](18-distributed-cache.md)
+- [x] [Feature Flag Management System](19-feature-flag-management.md)
+- [x] [AI-powered RAG Application](20-rag-application.md)
 
 ## Exit exercise
 
