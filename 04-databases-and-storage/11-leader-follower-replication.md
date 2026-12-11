@@ -1,6 +1,6 @@
 # Leader-Follower Replication
 
-[Previous lesson](10-database-replication.md) · [Module index](README.md)
+[Previous lesson](10-database-replication.md) · [Module index](README.md) · [Next lesson](12-multi-leader-replication.md)
 
 ## What it means
 

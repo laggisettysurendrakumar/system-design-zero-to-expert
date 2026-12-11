@@ -13,12 +13,12 @@ Keep reservations correct under concurrent updates. Work down the list. Unchecke
 - [x] [B-Tree and LSM Tree fundamentals](09-b-tree-and-lsm-tree.md)
 - [x] [Database Replication](10-database-replication.md)
 - [x] [Leader-Follower Replication](11-leader-follower-replication.md)
-- [ ] Multi-Leader Replication
-- [ ] Sharding
-- [ ] Partitioning
-- [ ] Database Transactions
-- [ ] ACID Properties
-- [ ] BASE Properties
+- [x] [Multi-Leader Replication](12-multi-leader-replication.md)
+- [x] [Sharding](13-sharding.md)
+- [x] [Partitioning](14-partitioning.md)
+- [x] [Database Transactions](15-database-transactions.md)
+- [x] [ACID Properties](16-acid-properties.md)
+- [x] [BASE Properties](17-base-properties.md)
 - [ ] Transaction Isolation Levels
 - [ ] Dirty Reads, Non-Repeatable Reads and Phantom Reads
 - [ ] Optimistic vs Pessimistic Concurrency

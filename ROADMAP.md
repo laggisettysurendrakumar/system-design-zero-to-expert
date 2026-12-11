@@ -73,12 +73,12 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [B-Tree and LSM Tree fundamentals](04-databases-and-storage/09-b-tree-and-lsm-tree.md)
 - [x] [Database Replication](04-databases-and-storage/10-database-replication.md)
 - [x] [Leader-Follower Replication](04-databases-and-storage/11-leader-follower-replication.md)
-- [ ] Multi-Leader Replication
-- [ ] Sharding
-- [ ] Partitioning
-- [ ] Database Transactions
-- [ ] ACID Properties
-- [ ] BASE Properties
+- [x] [Multi-Leader Replication](04-databases-and-storage/12-multi-leader-replication.md)
+- [x] [Sharding](04-databases-and-storage/13-sharding.md)
+- [x] [Partitioning](04-databases-and-storage/14-partitioning.md)
+- [x] [Database Transactions](04-databases-and-storage/15-database-transactions.md)
+- [x] [ACID Properties](04-databases-and-storage/16-acid-properties.md)
+- [x] [BASE Properties](04-databases-and-storage/17-base-properties.md)
 - [ ] Transaction Isolation Levels
 - [ ] Dirty Reads, Non-Repeatable Reads and Phantom Reads
 - [ ] Optimistic vs Pessimistic Concurrency
