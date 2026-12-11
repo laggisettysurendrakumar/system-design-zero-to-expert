@@ -114,16 +114,16 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 
 ## 06 Distributed Systems
 
-- [ ] Distributed Systems Fundamentals
-- [ ] Strong Consistency
-- [ ] Eventual Consistency
-- [ ] Causal Consistency
-- [ ] Read-Your-Writes Consistency
-- [ ] Quorum
-- [ ] Leader Election
-- [ ] Consensus
-- [ ] Raft
-- [ ] Paxos intuition
+- [x] [Distributed Systems Fundamentals](06-distributed-systems/01-distributed-systems-fundamentals.md)
+- [x] [Strong Consistency](06-distributed-systems/02-strong-consistency.md)
+- [x] [Eventual Consistency](06-distributed-systems/03-eventual-consistency.md)
+- [x] [Causal Consistency](06-distributed-systems/04-causal-consistency.md)
+- [x] [Read-Your-Writes Consistency](06-distributed-systems/05-read-your-writes.md)
+- [x] [Quorum](06-distributed-systems/06-quorum.md)
+- [x] [Leader Election](06-distributed-systems/07-leader-election.md)
+- [x] [Consensus](06-distributed-systems/08-consensus.md)
+- [x] [Raft](06-distributed-systems/09-raft.md)
+- [x] [Paxos intuition](06-distributed-systems/10-paxos-intuition.md)
 - [ ] Distributed Transactions
 - [ ] Two-Phase Commit (2PC)
 - [ ] Saga Pattern

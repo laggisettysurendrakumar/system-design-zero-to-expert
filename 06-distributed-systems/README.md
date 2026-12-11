@@ -2,16 +2,16 @@
 
 Decide what a disconnected region can safely promise. Work down the list. Unchecked entries are planned.
 
-- [ ] Distributed Systems Fundamentals
-- [ ] Strong Consistency
-- [ ] Eventual Consistency
-- [ ] Causal Consistency
-- [ ] Read-Your-Writes Consistency
-- [ ] Quorum
-- [ ] Leader Election
-- [ ] Consensus
-- [ ] Raft
-- [ ] Paxos intuition
+- [x] [Distributed Systems Fundamentals](01-distributed-systems-fundamentals.md)
+- [x] [Strong Consistency](02-strong-consistency.md)
+- [x] [Eventual Consistency](03-eventual-consistency.md)
+- [x] [Causal Consistency](04-causal-consistency.md)
+- [x] [Read-Your-Writes Consistency](05-read-your-writes.md)
+- [x] [Quorum](06-quorum.md)
+- [x] [Leader Election](07-leader-election.md)
+- [x] [Consensus](08-consensus.md)
+- [x] [Raft](09-raft.md)
+- [x] [Paxos intuition](10-paxos-intuition.md)
 - [ ] Distributed Transactions
 - [ ] Two-Phase Commit (2PC)
 - [ ] Saga Pattern
