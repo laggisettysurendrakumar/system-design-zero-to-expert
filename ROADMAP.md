@@ -22,23 +22,23 @@ The ten themes follow Neo Kim’s System Design — Ultimate Roadmap. The detail
 - [x] [TCP vs UDP](02-networking-and-apis/02.md)
 - [x] [HTTP and HTTPS](02-networking-and-apis/03.md)
 - [x] [TLS and certificate fundamentals](02-networking-and-apis/04.md)
-- [ ] HTTP/1.1, HTTP/2 and HTTP/3
-- [ ] REST APIs
-- [ ] GraphQL
-- [ ] gRPC
-- [ ] API Gateway
-- [ ] WebSockets
-- [ ] Server-Sent Events
-- [ ] Long Polling
-- [ ] Authentication vs Authorization
-- [ ] JWT
-- [ ] OAuth 2.0
-- [ ] OpenID Connect
-- [ ] Session-based authentication
-- [ ] API versioning
-- [ ] API pagination
-- [ ] API security
-- [ ] Connection pooling
+- [x] [HTTP/1.1, HTTP/2 and HTTP/3](02-networking-and-apis/05.md)
+- [x] [REST APIs](02-networking-and-apis/06.md)
+- [x] [GraphQL](02-networking-and-apis/07.md)
+- [x] [gRPC](02-networking-and-apis/08.md)
+- [x] [API Gateway](02-networking-and-apis/09.md)
+- [x] [WebSockets](02-networking-and-apis/10.md)
+- [x] [Server-Sent Events](02-networking-and-apis/11.md)
+- [x] [Long Polling](02-networking-and-apis/12.md)
+- [x] [Authentication vs Authorization](02-networking-and-apis/13.md)
+- [x] [JWT](02-networking-and-apis/14.md)
+- [x] [OAuth 2.0](02-networking-and-apis/15.md)
+- [x] [OpenID Connect](02-networking-and-apis/16.md)
+- [x] [Session-based authentication](02-networking-and-apis/17.md)
+- [x] [API versioning](02-networking-and-apis/18.md)
+- [x] [API pagination](02-networking-and-apis/19.md)
+- [x] [API security](02-networking-and-apis/20.md)
+- [x] [Connection pooling](02-networking-and-apis/21.md)
 
 ## 03 Traffic & Delivery
 

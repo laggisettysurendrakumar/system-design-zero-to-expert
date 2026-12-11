@@ -8,3 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 checks.py
+      - run: python3 hands-on-labs/pagination/demo.py

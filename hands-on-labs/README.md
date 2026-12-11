@@ -1,6 +1,6 @@
 # Practical sequence
 
-Start with the [capacity lab](capacity/README.md). The remaining labs are planned in this order.
+Start with the [capacity lab](capacity/README.md). Then run the [two-page booking experiment](pagination/README.md). The remaining labs are planned in this order.
 
 - Building a REST API.
 - Implementing JWT authentication.

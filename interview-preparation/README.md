@@ -39,3 +39,23 @@ Follow each answer link after attempting the question.
 - Can a 504 gateway timeout prove that a hold failed? [Answer](../02-networking-and-apis/03.md)
 
 - Why can early data be risky for a booking? [Answer](../02-networking-and-apis/04.md)
+
+## Networking and API decisions
+
+- Would upgrading the gateway change its upstream database latency? [Answer](../02-networking-and-apis/05.md)
+- When is PUT a sensible alternative? [Answer](../02-networking-and-apis/06.md)
+- How would you budget query cost? [Answer](../02-networking-and-apis/07.md)
+- How do you evolve a message safely? [Answer](../02-networking-and-apis/08.md)
+- Why is gateway-only authorization insufficient? [Answer](../02-networking-and-apis/09.md)
+- How do you detect a healthy TCP connection with an unusably slow reader? [Answer](../02-networking-and-apis/10.md)
+- When should the client fetch a snapshot? [Answer](../02-networking-and-apis/11.md)
+- An event arrives after the old response closes. How does the client recover? [Answer](../02-networking-and-apis/12.md)
+- What does a valid login establish after a support role was removed? [Answer](../02-networking-and-apis/13.md)
+- How can key rotation avoid a burst of failures? [Answer](../02-networking-and-apis/14.md)
+- Why request a narrower scope than the user’s full permissions? [Answer](../02-networking-and-apis/15.md)
+- Can the frontend send its ID token to authorize a booking API call? [Answer](../02-networking-and-apis/16.md)
+- What if the session store is unavailable during checkout? [Answer](../02-networking-and-apis/17.md)
+- What evidence supports retiring version one? [Answer](../02-networking-and-apis/18.md)
+- Does this guarantee a stable snapshot? [Answer](../02-networking-and-apis/19.md)
+- What is the difference between a quota and an authorization decision? [Answer](../02-networking-and-apis/20.md)
+- How does .NET HTTP client lifetime affect routing after a DNS change? [Answer](../02-networking-and-apis/21.md)
