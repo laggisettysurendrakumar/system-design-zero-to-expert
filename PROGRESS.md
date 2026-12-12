@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-61 of 207 follow-up chapters upgraded, 146 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/14 Partitioning](04-databases-and-storage/14-partitioning.md).
+66 of 207 follow-up chapters upgraded, 141 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/19 Read anomalies](04-databases-and-storage/19-read-anomalies.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -67,8 +67,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [11-leader-follower-replication](04-databases-and-storage/11-leader-follower-replication.md)
 - [x] [12-multi-leader-replication](04-databases-and-storage/12-multi-leader-replication.md)
 - [x] [13-sharding](04-databases-and-storage/13-sharding.md)
+- [x] [14-partitioning](04-databases-and-storage/14-partitioning.md)
+- [x] [15-database-transactions](04-databases-and-storage/15-database-transactions.md)
+- [x] [16-acid-properties](04-databases-and-storage/16-acid-properties.md)
+- [x] [17-base-properties](04-databases-and-storage/17-base-properties.md)
+- [x] [18-transaction-isolation-levels](04-databases-and-storage/18-transaction-isolation-levels.md)
 
-Databases & Storage 01–13 include ten Python models and three in-memory SQLite exercises checked against expected output.
+Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
 Traffic & Delivery 01–17 include seventeen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
 
