@@ -1,0 +1,22 @@
+{
+  "feature_management": {
+    "feature_flags": [
+      {
+        "id": "FarePreview",
+        "enabled": true,
+        "conditions": {
+          "client_filters": [{
+            "name": "Microsoft.Targeting",
+            "parameters": {
+              "Audience": {
+                "Groups": [{ "Name": "Preview", "RolloutPercentage": 100 }],
+                "DefaultRolloutPercentage": 0,
+                "Exclusion": { "Users": ["paused"] }
+              }
+            }
+          }]
+        }
+      }
+    ]
+  }
+}

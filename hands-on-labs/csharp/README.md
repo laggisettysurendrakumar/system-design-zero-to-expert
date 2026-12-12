@@ -25,5 +25,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 19 | [OpenTelemetry tracing](19-opentelemetry-tracing/README.md) | Reconstruct the HTTP parent chain from spans exported by two processes. |
 | 20 | [Docker microservices](20-docker-microservices/README.md) | Two non-root containers; a private catalog and an observed outage and recovery. |
 | 21 | [Kubernetes deployment](21-kubernetes-deployment/README.md) | Real local cluster: two ready pods, replacement, rollout and rollback. |
+| 22 | [Feature flags](22-feature-flags/README.md) | Cohort and exclusion rules; disable and restore a preview without restarting. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

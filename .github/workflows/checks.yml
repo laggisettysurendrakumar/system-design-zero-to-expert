@@ -147,3 +147,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: kind version && kubectl version --client
       - run: bash hands-on-labs/csharp/21-kubernetes-deployment/check-local.sh
+  csharp-feature-flags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: bash hands-on-labs/csharp/22-feature-flags/check-local.sh
