@@ -12,7 +12,7 @@ Install the .NET 10 SDK. From the repository root:
 dotnet run -c Release --project hands-on-labs/csharp/16-polly-circuit-breaker/CircuitBreakerLab.csproj
 ```
 
-The console prints the open, half-open, and closed callbacks, then confirms that the open circuit blocked a call without increasing the synthetic origin's call counter.
+The console observes an open circuit, a failed half-open trial that reopens it, and a later successful trial that closes it. It also asserts that short-circuited requests do not increase the origin call count.
 
 ## 2. Trace the policy
 

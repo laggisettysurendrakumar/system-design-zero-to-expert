@@ -29,12 +29,18 @@ clock.Advance(TimeSpan.FromMilliseconds(1999));
 await Expect<BrokenCircuitException>(Call);
 Check(origin.Calls == 2, "open circuit did not call the dependency");
 
-origin.Fails = false;
 clock.Advance(TimeSpan.FromMilliseconds(2));
-Check(await Call() == "Example concert", "the half-open trial succeeded");
-Check(origin.Calls == 3 && state.CircuitState == CircuitState.Closed, "successful probe closes the breaker");
-Check(transitions.SequenceEqual(new[] { "open", "half-open", "closed" }), "expected Polly transition callbacks");
-Check(await Call() == "Example concert" && origin.Calls == 4, "closed circuit serves later callers");
+await Expect<HttpRequestException>(Call);
+Check(origin.Calls == 3 && state.CircuitState == CircuitState.Open, "failed trial reopens the circuit");
+await Expect<BrokenCircuitException>(Call);
+Check(origin.Calls == 3, "reopened circuit skips the dependency");
+
+origin.Fails = false;
+clock.Advance(TimeSpan.FromMilliseconds(2001));
+Check(await Call() == "Example concert", "the later half-open trial succeeded");
+Check(origin.Calls == 4 && state.CircuitState == CircuitState.Closed, "successful probe closes the breaker");
+Check(transitions.SequenceEqual(new[] { "open", "half-open", "open", "half-open", "closed" }), "expected Polly transition callbacks");
+Check(await Call() == "Example concert" && origin.Calls == 5, "closed circuit serves later callers");
 Console.WriteLine("Polly checks passed: open, short-circuit, half-open probe, and recovery.");
 
 ValueTask Record(string item)
