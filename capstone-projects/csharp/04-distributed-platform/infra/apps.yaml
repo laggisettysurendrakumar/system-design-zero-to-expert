@@ -1,0 +1,184 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: course/expert-commerce:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: ROLE, value: "orders"}
+            - {name: RABBIT_HOST, value: "rabbit"}
+            - {name: REDIS_ENDPOINT, value: "redis:6379"}
+            - name: RABBIT_USER
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_USER}
+            - name: RABBIT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_PASS}
+            - name: PG_CONNECTION
+              valueFrom:
+                secretKeyRef: {name: app-postgres, key: orders}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 600m, memory: 320Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders}
+spec:
+  selector: {app: orders}
+  ports:
+    - {name: app, port: 8080, targetPort: 8080}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: inventory}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: inventory}}
+  template:
+    metadata: {labels: {app: inventory}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: course/expert-commerce:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: ROLE, value: "inventory"}
+            - {name: RABBIT_HOST, value: "rabbit"}
+            - {name: REDIS_ENDPOINT, value: "redis:6379"}
+            - name: RABBIT_USER
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_USER}
+            - name: RABBIT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_PASS}
+            - name: PG_CONNECTION
+              valueFrom:
+                secretKeyRef: {name: app-postgres, key: inventory}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 600m, memory: 320Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: inventory}
+spec:
+  selector: {app: inventory}
+  ports:
+    - {name: app, port: 8080, targetPort: 8080}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payments}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: payments}}
+  template:
+    metadata: {labels: {app: payments}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: course/expert-commerce:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: ROLE, value: "payments"}
+            - {name: RABBIT_HOST, value: "rabbit"}
+            - {name: REDIS_ENDPOINT, value: "redis:6379"}
+            - name: RABBIT_USER
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_USER}
+            - name: RABBIT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: broker-credentials, key: RABBITMQ_DEFAULT_PASS}
+            - name: PG_CONNECTION
+              valueFrom:
+                secretKeyRef: {name: app-postgres, key: payments}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 600m, memory: 320Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payments}
+spec:
+  selector: {app: payments}
+  ports:
+    - {name: app, port: 8080, targetPort: 8080}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gateway}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: gateway}}
+  template:
+    metadata: {labels: {app: gateway}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: course/expert-gateway:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - name: GATEWAY_KEY
+              valueFrom:
+                secretKeyRef: {name: gateway-key, key: key}
+            - {name: ORDERS_URL, value: "http://orders:8080"}
+            - {name: INVENTORY_URL, value: "http://inventory:8080"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 600m, memory: 320Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: gateway}
+spec:
+  selector: {app: gateway}
+  ports:
+    - {name: app, port: 8080, targetPort: 8080}
