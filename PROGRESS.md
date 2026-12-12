@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-94 of 207 follow-up chapters upgraded, 113 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/01 Distributed Systems Fundamentals](06-distributed-systems/01-distributed-systems-fundamentals.md).
+100 of 207 follow-up chapters upgraded, 107 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/07 Leader Election](06-distributed-systems/07-leader-election.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -100,6 +100,12 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [20-cache-avalanche](05-caching/20-cache-avalanche.md)
 - [x] [21-hot-keys](05-caching/21-hot-keys.md)
 - [x] [22-cache-consistency](05-caching/22-cache-consistency.md)
+- [x] [01-distributed-systems-fundamentals](06-distributed-systems/01-distributed-systems-fundamentals.md)
+- [x] [02-strong-consistency](06-distributed-systems/02-strong-consistency.md)
+- [x] [03-eventual-consistency](06-distributed-systems/03-eventual-consistency.md)
+- [x] [04-causal-consistency](06-distributed-systems/04-causal-consistency.md)
+- [x] [05-read-your-writes](06-distributed-systems/05-read-your-writes.md)
+- [x] [06-quorum](06-distributed-systems/06-quorum.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -108,6 +114,8 @@ Topics 73–82 include Python experiments verified against expected output.
 Topics 83–88 include Python experiments verified against expected output.
 
 Topics 89–94 include Python experiments verified against expected output.
+
+Topics 95–100 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
