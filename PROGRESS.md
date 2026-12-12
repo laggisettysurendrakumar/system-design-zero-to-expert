@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-20 of 207 follow-up chapters upgraded, 187 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/11 Server-Sent Events](02-networking-and-apis/11-server-sent-events.md).
+25 of 207 follow-up chapters upgraded, 182 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/16 OpenID Connect](02-networking-and-apis/16-openid-connect.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -26,8 +26,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [08-grpc](02-networking-and-apis/08-grpc.md)
 - [x] [09-api-gateway](02-networking-and-apis/09-api-gateway.md)
 - [x] [10-websockets](02-networking-and-apis/10-websockets.md)
+- [x] [11-server-sent-events](02-networking-and-apis/11-server-sent-events.md)
+- [x] [12-long-polling](02-networking-and-apis/12-long-polling.md)
+- [x] [13-authentication-and-authorization](02-networking-and-apis/13-authentication-and-authorization.md)
+- [x] [14-json-web-tokens](02-networking-and-apis/14-json-web-tokens.md)
+- [x] [15-oauth-2-0](02-networking-and-apis/15-oauth-2-0.md)
 
-Networking 01–10 include ten offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
+Networking 01–15 include fifteen offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
 ## Repeatable checks
 
