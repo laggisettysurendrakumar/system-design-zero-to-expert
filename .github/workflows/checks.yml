@@ -109,3 +109,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/15-saga-pattern/check-local.sh
+  csharp-polly-breaker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run -c Release --project hands-on-labs/csharp/16-polly-circuit-breaker/CircuitBreakerLab.csproj

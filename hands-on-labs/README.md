@@ -17,7 +17,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Idempotent message consumer with RabbitMQ and PostgreSQL](csharp/13-idempotent-consumer/README.md).
 - [Transactional Outbox Pattern in C#](csharp/14-transactional-outbox/README.md).
 - [Recoverable Saga Pattern in C#](csharp/15-saga-pattern/README.md).
-- Circuit Breaker using Polly.
+- [Circuit Breaker using Polly v8](csharp/16-polly-circuit-breaker/README.md).
 - CQRS implementation.
 - Event Sourcing implementation.
 - OpenTelemetry distributed tracing.
