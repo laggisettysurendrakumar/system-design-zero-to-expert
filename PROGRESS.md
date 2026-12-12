@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-88 of 207 follow-up chapters upgraded, 119 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/17 Distributed Caching](05-caching/17-distributed-caching.md).
+94 of 207 follow-up chapters upgraded, 113 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/01 Distributed Systems Fundamentals](06-distributed-systems/01-distributed-systems-fundamentals.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -94,12 +94,20 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [14-cache-invalidation](05-caching/14-cache-invalidation.md)
 - [x] [15-redis](05-caching/15-redis.md)
 - [x] [16-memcached](05-caching/16-memcached.md)
+- [x] [17-distributed-caching](05-caching/17-distributed-caching.md)
+- [x] [18-cache-stampede](05-caching/18-cache-stampede.md)
+- [x] [19-cache-penetration](05-caching/19-cache-penetration.md)
+- [x] [20-cache-avalanche](05-caching/20-cache-avalanche.md)
+- [x] [21-hot-keys](05-caching/21-hot-keys.md)
+- [x] [22-cache-consistency](05-caching/22-cache-consistency.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
 Topics 73–82 include Python experiments verified against expected output.
 
 Topics 83–88 include Python experiments verified against expected output.
+
+Topics 89–94 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
