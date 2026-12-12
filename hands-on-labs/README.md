@@ -3,7 +3,7 @@
 Start with the [capacity lab](capacity/README.md). Then run the [two-page booking experiment](pagination/README.md). The [C# implementations](csharp/README.md) follow this order.
 
 - [Building a REST API in C#](csharp/01-rest-api/README.md).
-- Implementing JWT authentication.
+- [Implementing JWT authentication in C#](csharp/02-jwt-auth/README.md).
 - Configuring an NGINX load balancer.
 - Implementing a reverse proxy.
 - Implementing a distributed rate limiter.

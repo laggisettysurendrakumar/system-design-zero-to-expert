@@ -30,3 +30,11 @@ jobs:
             cat /tmp/booking-lab.log
             exit 1
           fi
+  csharp-jwt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: bash hands-on-labs/csharp/02-jwt-auth/check-local.sh

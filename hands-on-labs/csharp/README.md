@@ -5,5 +5,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | Lab | Build | Verify |
 | --- | --- | --- |
 | 01 | [Booking REST API](01-rest-api/README.md) | A repeated request returns the same hold; only one concurrent caller wins a seat. |
+| 02 | [JWT authentication web app](02-jwt-auth/README.md) | A valid token still requires scope and booking ownership. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).
