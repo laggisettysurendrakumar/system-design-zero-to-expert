@@ -34,9 +34,12 @@ if sys.argv[1] == "down":
 
 for _ in range(60):
     try:
-        if [call(port, "/healthz")[1]["backend"] for port in ports] == ["a", "b"]:
-            break
-    except (urllib.error.URLError, TimeoutError):
+        status = [call(port, "/healthz") for port in ports]
+        if all(result[0] == 200 and result[1] for result in status):
+            assert [result[1]["backend"] for result in status] == ["a", "b"]
+            if all(admit(port, "warm-" + uuid.uuid4().hex)[0] == 200 for port in ports):
+                break
+    except (urllib.error.URLError, OSError):
         pass
     time.sleep(0.25)
 else:
