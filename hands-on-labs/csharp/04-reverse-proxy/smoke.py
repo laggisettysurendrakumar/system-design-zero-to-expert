@@ -33,7 +33,7 @@ if sys.argv[1] == "routes":
 
 catalog = request("/catalog/items?item=evt-10", headers={"Authorization": "Bearer lab-only", "Cookie": "fixture=demo"})
 assert catalog == (200, {"service": "catalog", "item": "evt-10", "name": "Example concert", "receivedCredentials": False}), catalog
-assert request("/catalog/items?item=missing")[0] == 404
+assert request("/catalog/items?item=missing") == (404, {"service": "catalog", "error": "Unknown item."})
 assert request("/items")[0] == 404
 assert request("/catalog/items", "POST")[0] == 405
 inventory = request("/inventory/availability")

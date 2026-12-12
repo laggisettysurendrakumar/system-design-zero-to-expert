@@ -20,6 +20,13 @@ dotnet "$dll" proxy > "$log_dir/proxy.log" 2>&1 &
 pids+=("$!")
 
 if ! python3 smoke.py routes; then cat "$log_dir"/*.log; exit 1; fi
+for pid in "${pids[@]}"; do
+  if ! kill -0 "$pid" 2>/dev/null; then
+    echo "A lab process exited; ensure ports 5084–5086 aren't already in use." >&2
+    cat "$log_dir"/*.log
+    exit 1
+  fi
+done
 kill "$inventory_pid"
 wait "$inventory_pid" || true
 if ! python3 smoke.py offline; then cat "$log_dir"/*.log; exit 1; fi

@@ -10,7 +10,7 @@ Install the .NET 10 SDK. To run the automated exercise also install Bash and Pyt
 bash hands-on-labs/csharp/04-reverse-proxy/check-local.sh
 ```
 
-The script builds once, starts three real HTTP processes, runs [the assertions](smoke.py), stops inventory, repeats relevant checks and cleans up. It needs ports 5084–5086.
+The script builds once, starts three real HTTP processes, runs [the assertions](smoke.py), stops inventory, repeats relevant checks and cleans up. It needs ports 5084–5086; stop any older copy of this lab before starting the test.
 
 ## 2. Run manually
 
