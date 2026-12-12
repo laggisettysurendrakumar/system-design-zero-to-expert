@@ -2,6 +2,10 @@
 
 [Previous lesson](21-object-and-blob-storage.md) · [Module index](README.md) · [Next lesson](23-query-optimization.md)
 
+**Before you start.** Convert milliseconds to seconds.
+
+**Learning objective.** Estimate occupied connections and distinguish pool delay from query time.
+
 ## What it means
 
 A **database connection pool** keeps connections open so applications can borrow, use, and return them instead of starting a new network session for every query. A pool also limits how many database connections a process can use at once.
@@ -25,6 +29,40 @@ A library has a limited number of study rooms. Reserving an empty room is quick,
 
 A database permits 200 sessions. Reserve 40 for administration and other services. Eight identical API processes can each budget up to 20 from the remaining 160, assuming no other borrowers use that budget. During a rolling deployment with twelve processes, 20 each would demand 240. Set a smaller per-process cap, coordinate rollout overlap, or enforce a separate shared budget.
 
+## Decision walkthrough — Borrow connection
+
+At 400 cinema requests per second with one connection held for 50 ms each, steady demand averages 20 connections. Waiting for an external service for another 200 ms while borrowing raises that to 100. Release the connection before unrelated work. If checkout slows, measure time waiting for a connection separately from execution. A larger pool can overload an already busy database.
+
+```mermaid
+flowchart TD
+  A["Borrow connection"] --> B{"Available immediately?"}
+  B -->|Yes| C["Execute and return"]
+  B -->|No| D["Wait within deadline"]
+  D --> E{"Slot released in time?"}
+  E -->|Yes| C
+  E -->|No| F["Decline excess work"]
+```
+
+**A second domain.** A reporting service runs four long exports. With six shared connections only two remain for interactive requests. Limit exports independently and cancel abandoned work before accepting more.
+
+## Try it yourself
+
+Predict the result before running this small model. Save it as `demo.py` and run `python3 demo.py`.
+
+```python
+rate = 400
+for ms in [50,250]:
+    print(rate * ms // 1000, end=" ")
+```
+
+Expected output
+
+```text
+20 100
+```
+
+The numbers estimate averages under steady load. They are not safe pool maxima. In the load lab, compare latency during a burst with the same average rate spread evenly.
+
 ## Design tradeoffs and production signals
 
 Size against the full deployment including replicas, workers, rolling updates, and administrative access. Track pool wait, leased duration, waiting count, idle sessions, database saturation, and query execution separately. Increasing the pool can make a saturated database slower. Use bounded wait and backpressure instead of letting an unlimited queue hide overload.
@@ -41,5 +79,24 @@ No. Find why connections stay leased or why demand exceeds the safe budget. Inde
 </details>
 
 [Networking & APIs: connection pooling](../02-networking-and-apis/21-connection-pooling.md)
+
+## Interview scenario
+
+Eight API replicas each permit 30 connections. The database allows 200 including 40 reserved. What changes?
+
+<details>
+<summary>Worked answer</summary>
+
+The applications could open 240 against a budget of 160. Twenty per replica fits exactly at eight replicas. Leave room for rolling deployments and monitor queue time.
+
+</details>
+
+## What to remember
+
+Budget connections across processes and measure how long each borrower keeps one.
+
+## Further reading and practice
+
+[C# lab — k6 load testing](../hands-on-labs/csharp/23-k6-load-testing/README.md)
 
 [Primary reading](https://www.postgresql.org/docs/current/runtime-config-connection.html)

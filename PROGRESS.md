@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-66 of 207 follow-up chapters upgraded, 141 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/19 Read anomalies](04-databases-and-storage/19-read-anomalies.md).
+72 of 207 follow-up chapters upgraded, 135 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/01 Why caching is required](05-caching/01-why-caching-is-required.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -72,6 +72,14 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [16-acid-properties](04-databases-and-storage/16-acid-properties.md)
 - [x] [17-base-properties](04-databases-and-storage/17-base-properties.md)
 - [x] [18-transaction-isolation-levels](04-databases-and-storage/18-transaction-isolation-levels.md)
+- [x] [19-read-anomalies](04-databases-and-storage/19-read-anomalies.md)
+- [x] [20-optimistic-and-pessimistic-concurrency](04-databases-and-storage/20-optimistic-and-pessimistic-concurrency.md)
+- [x] [21-object-and-blob-storage](04-databases-and-storage/21-object-and-blob-storage.md)
+- [x] [22-database-connection-pooling](04-databases-and-storage/22-database-connection-pooling.md)
+- [x] [23-query-optimization](04-databases-and-storage/23-query-optimization.md)
+- [x] [24-backup-and-recovery](04-databases-and-storage/24-backup-and-recovery.md)
+
+Topics 67–72 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
