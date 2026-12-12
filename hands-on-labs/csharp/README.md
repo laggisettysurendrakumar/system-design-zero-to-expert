@@ -24,5 +24,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 18 | [Event sourcing](18-event-sourcing/README.md) | Guard competing appends and compare full replay with snapshot plus tail. |
 | 19 | [OpenTelemetry tracing](19-opentelemetry-tracing/README.md) | Reconstruct the HTTP parent chain from spans exported by two processes. |
 | 20 | [Docker microservices](20-docker-microservices/README.md) | Two non-root containers; a private catalog and an observed outage and recovery. |
+| 21 | [Kubernetes deployment](21-kubernetes-deployment/README.md) | Real local cluster: two ready pods, replacement, rollout and rollback. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

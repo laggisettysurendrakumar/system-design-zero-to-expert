@@ -140,3 +140,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/20-docker-microservices/check-local.sh
+  csharp-kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/21-kubernetes-deployment/check-local.sh

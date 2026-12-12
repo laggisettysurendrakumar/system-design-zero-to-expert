@@ -22,6 +22,6 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Event Sourcing in C#](csharp/18-event-sourcing/README.md).
 - [OpenTelemetry distributed tracing](csharp/19-opentelemetry-tracing/README.md).
 - [Dockerizing microservices](csharp/20-docker-microservices/README.md).
-- Kubernetes deployment.
+- [Kubernetes deployment](csharp/21-kubernetes-deployment/README.md).
 - Feature flag management.
 - Load testing using k6.
