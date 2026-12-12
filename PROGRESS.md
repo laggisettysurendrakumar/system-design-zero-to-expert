@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-187 of 207 follow-up chapters upgraded, 20 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/01 URL Shortener](10-classic-system-designs/01-url-shortener.md).
+194 of 207 follow-up chapters upgraded, 13 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/08 Search Engine](10-classic-system-designs/08-search-engine.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -193,6 +193,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [26-chaos-engineering](09-reliability-and-production/26-chaos-engineering.md)
 - [x] [27-infrastructure-as-code](09-reliability-and-production/27-infrastructure-as-code.md)
 - [x] [28-cloud-cost-optimization](09-reliability-and-production/28-cloud-cost-optimization.md)
+- [x] [01-url-shortener](10-classic-system-designs/01-url-shortener.md)
+- [x] [02-distributed-rate-limiter](10-classic-system-designs/02-distributed-rate-limiter.md)
+- [x] [03-chat-and-messaging](10-classic-system-designs/03-chat-and-messaging.md)
+- [x] [04-social-media-news-feed](10-classic-system-designs/04-social-media-news-feed.md)
+- [x] [05-notification-system](10-classic-system-designs/05-notification-system.md)
+- [x] [06-file-storage-system](10-classic-system-designs/06-file-storage-system.md)
+- [x] [07-video-streaming-system](10-classic-system-designs/07-video-streaming-system.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -204,25 +211,7 @@ Topics 89–94 include Python experiments verified against expected output.
 
 Topics 95–100 include Python experiments verified against expected output.
 
-Topics 101–109 include Python experiments verified against expected output.
-
-Topics 110–118 include Python experiments verified against expected output.
-
-Topics 119–128 include Python experiments verified against expected output.
-
-Topics 129–138 include Python experiments verified against expected output.
-
-Topics 139–145 include Python experiments verified against expected output.
-
-Topics 146–152 include Python experiments verified against expected output.
-
-Topics 153–159 include Python experiments verified against expected output.
-
-Topics 160–168 include Python experiments verified against expected output.
-
-Topics 169–178 include Python experiments verified against expected output.
-
-Topics 179–187 include Python experiments verified against expected output.
+Topics 101–194 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
