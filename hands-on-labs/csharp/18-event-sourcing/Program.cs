@@ -30,8 +30,9 @@ try
 
     Check(await events.Append(id, 2, BookingEvent.Cancelled), "append cancellation");
     var full = await events.Replay(id, useSnapshot: false);
-    var tail = await events.Replay(id, useSnapshot: true);
-    Check(full == tail && tail == new BookingState(3, BookingStage.Cancelled), "snapshot+tail must equal full replay");
+    var tail = await events.ReplayDetails(id, useSnapshot: true);
+    Check(tail.SnapshotVersion == 2 && tail.TailEntries == 1, "the path must really load snapshot 2 and its one tail event");
+    Check(full == tail.State && tail.State == new BookingState(3, BookingStage.Cancelled), "snapshot+tail must equal full replay");
     Check(await events.Count(id) == 3, "stale/invalid/repeated attempts must not append extra entries");
     Console.WriteLine("Event sourcing verified: guarded append, authoritative replay, and snapshot plus tail.");
 }
@@ -65,6 +66,7 @@ sealed record BookingState(int Version, BookingStage Stage)
     }
 }
 sealed class InvalidTransition : Exception { }
+sealed record ReplayResult(BookingState State, int SnapshotVersion, int TailEntries);
 
 sealed class BookingStore(NpgsqlDataSource db, string schema)
 {
@@ -92,7 +94,10 @@ sealed class BookingStore(NpgsqlDataSource db, string schema)
         return true;
     }
 
-    internal async Task<BookingState> Replay(string id, bool useSnapshot)
+    internal async Task<BookingState> Replay(string id, bool useSnapshot) =>
+        (await ReplayDetails(id, useSnapshot)).State;
+
+    internal async Task<ReplayResult> ReplayDetails(string id, bool useSnapshot)
     {
         var state = new BookingState(0, BookingStage.Available);
         if (useSnapshot)
@@ -102,14 +107,19 @@ sealed class BookingStore(NpgsqlDataSource db, string schema)
             await using var rows = await snapshot.ExecuteReaderAsync();
             if (await rows.ReadAsync()) state = new(rows.GetInt32(0), Enum.Parse<BookingStage>(rows.GetString(1)));
         }
+        var snapshotVersion = state.Version;
+        var tailEntries = 0;
         await using var tail = db.CreateCommand(
             $"SELECT version, kind FROM {schema}.events WHERE id=@id AND version>@after ORDER BY version");
         tail.Parameters.AddWithValue("id", id);
         tail.Parameters.AddWithValue("after", state.Version);
         await using var changes = await tail.ExecuteReaderAsync();
         while (await changes.ReadAsync())
+        {
             state = state.Apply(changes.GetInt32(0), Enum.Parse<BookingEvent>(changes.GetString(1)));
-        return state;
+            tailEntries++;
+        }
+        return new(state, snapshotVersion, tailEntries);
     }
 
     internal async Task SaveSnapshot(string id, BookingState state)

@@ -10,7 +10,7 @@ Read the [Event Sourcing lesson](../../../08-architecture-patterns/11-event-sour
 bash hands-on-labs/csharp/18-event-sourcing/check-local.sh
 ```
 
-The checks verify that a hold, confirmation, and cancellation produce only three events; a stale version and invalid transition do not append; only one of two confirmation attempts wins; and snapshot plus tail equals full replay.
+The checks verify that a hold, confirmation, and cancellation produce only three events; a stale version and invalid transition do not append; only one of two confirmation attempts wins; and replay actually loads snapshot 2, applies one tail event, and matches full replay.
 
 ## 2. Follow the implementation
 
