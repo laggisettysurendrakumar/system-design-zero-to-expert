@@ -10,5 +10,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 04 | [YARP reverse proxy](04-reverse-proxy/README.md) | Route two kinds of reads and verify catalog still works after inventory stops. |
 | 05 | [Distributed Redis rate limiter](05-distributed-rate-limiter/README.md) | Two processes share four permits; Redis outage yields 503. |
 | 06 | [Redis cache-aside](06-redis-caching/README.md) | A Redis hit saves a source read, expiry reloads, and an outage falls back within a limit. |
+| 07 | [Cache stampede prevention](07-cache-stampede/README.md) | Sixteen cold readers share one load instead of sixteen. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

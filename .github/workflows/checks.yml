@@ -61,3 +61,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/06-redis-caching/check-local.sh
+  csharp-cache-stampede:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run -c Release --project hands-on-labs/csharp/07-cache-stampede/StampedeLab.csproj
