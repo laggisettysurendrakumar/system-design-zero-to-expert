@@ -84,3 +84,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/10-postgres-replication/check-local.sh
+  csharp-kafka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/11-kafka-producer-consumer/check-local.sh
