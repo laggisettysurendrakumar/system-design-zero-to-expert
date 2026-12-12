@@ -15,5 +15,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 09 | [PostgreSQL transaction isolation](09-postgres-transaction-isolation/README.md) | Compare real snapshots and verify a serializable transaction aborts write skew. |
 | 10 | [PostgreSQL streaming replication](10-postgres-replication/README.md) | Observe a read-only standby, primary write during outage, and catch-up. |
 | 11 | [Kafka producer and consumer](11-kafka-producer-consumer/README.md) | Real Kafka; replay, committed progress and an independent group. |
+| 12 | [RabbitMQ processing](12-rabbitmq-processing/README.md) | Real broker confirms, acknowledgement, requeue and dead-letter routing. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

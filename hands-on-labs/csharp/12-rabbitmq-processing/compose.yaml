@@ -1,0 +1,20 @@
+services:
+  rabbit:
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: course_lab
+      RABBITMQ_DEFAULT_PASS: local_lab_password
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+  demo:
+    build: .
+    environment:
+      RABBIT_HOST: rabbit
+      RABBIT_USER: course_lab
+      RABBIT_PASSWORD: local_lab_password
+    depends_on:
+      rabbit:
+        condition: service_healthy

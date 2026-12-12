@@ -89,3 +89,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/11-kafka-producer-consumer/check-local.sh
+  csharp-rabbitmq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/12-rabbitmq-processing/check-local.sh
