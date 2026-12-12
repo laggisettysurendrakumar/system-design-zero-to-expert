@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-194 of 207 follow-up chapters upgraded, 13 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/08 Search Engine](10-classic-system-designs/08-search-engine.md).
+201 of 207 follow-up chapters upgraded, 6 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/15 Distributed Job Scheduler](10-classic-system-designs/15-distributed-job-scheduler.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -200,6 +200,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [05-notification-system](10-classic-system-designs/05-notification-system.md)
 - [x] [06-file-storage-system](10-classic-system-designs/06-file-storage-system.md)
 - [x] [07-video-streaming-system](10-classic-system-designs/07-video-streaming-system.md)
+- [x] [08-search-engine](10-classic-system-designs/08-search-engine.md)
+- [x] [09-distributed-web-crawler](10-classic-system-designs/09-distributed-web-crawler.md)
+- [x] [10-ride-hailing-system](10-classic-system-designs/10-ride-hailing-system.md)
+- [x] [11-distributed-payment-system](10-classic-system-designs/11-distributed-payment-system.md)
+- [x] [12-e-commerce-platform](10-classic-system-designs/12-e-commerce-platform.md)
+- [x] [13-ticket-booking-system](10-classic-system-designs/13-ticket-booking-system.md)
+- [x] [14-online-banking-system](10-classic-system-designs/14-online-banking-system.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -211,7 +218,7 @@ Topics 89–94 include Python experiments verified against expected output.
 
 Topics 95–100 include Python experiments verified against expected output.
 
-Topics 101–194 include Python experiments verified against expected output.
+Topics 101–201 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
