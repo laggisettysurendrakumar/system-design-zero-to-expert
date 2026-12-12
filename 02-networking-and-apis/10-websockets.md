@@ -2,6 +2,10 @@
 
 [Previous lesson](09-api-gateway.md) · [Module index](README.md)
 
+**Learning goal** · Recover a live seat map after a disconnect, suppress repeated events and identify missing updates.
+
+**Before you begin** · A snapshot is a complete view at a known position. An event records one change after that position. Review TCP delivery before considering reconnects.
+
 ## What it means
 
 A **WebSocket** is a protocol for exchanging messages in both directions over a connection that remains open. After the opening handshake, either endpoint can send a message as soon as it has something to say. The connection lasts until it closes or fails.
@@ -27,6 +31,71 @@ flowchart TD
     D --> F[Catch up after snapshot]
     F --> E
 ```
+
+## Mira’s train loses coverage during ticket sales
+
+The browser displays a snapshot of show S at position 105. The service gives each event a consecutive number within that show’s public seat stream. Other shows have separate sequences. For this exercise every subscriber sees all events in the selected stream.
+
+1. Mira’s browser applies event 106, which marks A1 held, and saves the updated map together with position 106.
+2. The connection drops. The service records 107 and 108. A new worker accepts the reconnect, checks Mira’s access to S and resumes after 106.
+3. The worker first establishes a live subscription and buffers incoming events. It reads a consistent high-water mark of 108, the latest recorded position at that instant, and replays through 108.
+4. Event 109 arrives while replay is running. The worker drains buffered entries in order, skipping anything already replayed. If history is missing, the client must replace its view with a fresh snapshot and a matching position.
+
+```mermaid
+sequenceDiagram
+    participant M as Mira
+    participant W as New worker
+    participant L as Show event log
+    M->>W: Resume S after 106
+    W->>L: Subscribe and buffer new events
+    W->>L: Read through current position 108
+    L-->>W: History 107 and 108
+    L-->>W: Live event 109 arrives
+    W-->>M: Replay 107 and 108
+    W-->>M: Deliver buffered 109
+    M->>M: Save view and position 109
+```
+
+At 20 changes per second a 90-second interruption creates 1,800 missed events. At 200 bytes per event, replay carries 360,000 bytes before framing. If a full snapshot is 80,000 bytes, it may be cheaper after 400 events. A snapshot works for reconstructing current seat colors. An audit reader that needs each transition still requires the history.
+
+A slow phone receiving 20 events per second but processing only 12 accumulates eight per second. A buffer of 240 events fills in 30 seconds. Bound memory and reconnect using a snapshot when needed. The final claim still belongs to the booking service, since another buyer can win before the browser redraws.
+
+## Try it yourself · Find a gap before applying a later event
+
+Predict the output, then save this example as `experiment.py` and run `python3 experiment.py` with Python 3.9 or later. It runs offline with the standard library.
+
+```python
+def consume(position, events):
+    applied = []
+    for number in events:
+        if number <= position:
+            continue
+        if number != position + 1:
+            return position, applied, "recover"
+        applied.append(number)
+        position = number
+    return position, applied, "live"
+
+first = consume(106, [106, 107, 109])
+print(first)
+second = consume(first[0], [107, 108, 109])
+print(second)
+assert first[1] + second[1] == [107, 108, 109]
+```
+
+<details>
+<summary>Expected output and what to change</summary>
+
+```text
+(107, [107], 'recover')
+(109, [108, 109], 'live')
+```
+
+The client stops at 107 because 108 is missing. Replaying from 107 supplies the missing event and safely repeats an old one. If a subscription filters out events, global sequence gaps can be legitimate. Use a stream-specific position or server-issued continuation token instead of assuming consecutive numbers.
+
+</details>
+
+**Practice in the [C# lab](../hands-on-labs/csharp/13-idempotent-consumer/README.md).** Inspect the consumer’s durable duplicate check. Compare it with the in-memory position above. Explain what would happen if a client saved position 109 but crashed before saving the corresponding seat map.
 
 ## A shared whiteboard after a train enters a tunnel
 
@@ -64,5 +133,31 @@ How do you detect a healthy TCP connection with an unusably slow reader?
 Monitor send backlog and oldest unsent message age. Disconnect or coalesce replaceable updates when a documented bound is reached.
 
 </details>
+
+## Design review
+
+**Can a heartbeat tell the buyer their seat is reserved?**
+
+<details>
+<summary>Worked answer</summary>
+
+A heartbeat can indicate a responsive connection. Confirmation requires a committed claim from the booking authority. Reconcile an uncertain claim using its operation ID.
+
+</details>
+
+**Thousands of phones reconnect after a gateway restart. What keeps recovery manageable?**
+
+<details>
+<summary>Worked answer</summary>
+
+Spread reconnections with randomized backoff, cap concurrent replays and compare snapshot cost with retained history. Track the age of the oldest undelivered event and the number of clients forced to resynchronize.
+
+</details>
+
+## What to remember
+
+A connection carries messages while it lasts. A recoverable live view also needs a position, retained history or a snapshot, and an explicit handover to new events.
+
+[Next lesson · Server-Sent Events](11-server-sent-events.md)
 
 [Primary reading](https://www.rfc-editor.org/rfc/rfc6455)

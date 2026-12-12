@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-15 of 207 follow-up chapters upgraded, 192 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/06 REST APIs](02-networking-and-apis/06-rest-apis.md).
+20 of 207 follow-up chapters upgraded, 187 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/11 Server-Sent Events](02-networking-and-apis/11-server-sent-events.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -21,8 +21,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [03-http-and-https](02-networking-and-apis/03-http-and-https.md)
 - [x] [04-tls-and-certificate-fundamentals](02-networking-and-apis/04-tls-and-certificate-fundamentals.md)
 - [x] [05-http-1-1-http-2-and-http-3](02-networking-and-apis/05-http-1-1-http-2-and-http-3.md)
+- [x] [06-rest-apis](02-networking-and-apis/06-rest-apis.md)
+- [x] [07-graphql](02-networking-and-apis/07-graphql.md)
+- [x] [08-grpc](02-networking-and-apis/08-grpc.md)
+- [x] [09-api-gateway](02-networking-and-apis/09-api-gateway.md)
+- [x] [10-websockets](02-networking-and-apis/10-websockets.md)
 
-Networking 01–05 include five offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
+Networking 01–10 include ten offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
 ## Repeatable checks
 
