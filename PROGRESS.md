@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-31 of 207 follow-up chapters upgraded, 176 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/01 Load Balancing](03-traffic-and-delivery/01-load-balancing.md).
+36 of 207 follow-up chapters upgraded, 171 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/06 IP Hashing](03-traffic-and-delivery/06-ip-hashing.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -37,6 +37,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [19-api-pagination](02-networking-and-apis/19-api-pagination.md)
 - [x] [20-api-security](02-networking-and-apis/20-api-security.md)
 - [x] [21-connection-pooling](02-networking-and-apis/21-connection-pooling.md)
+- [x] [01-load-balancing](03-traffic-and-delivery/01-load-balancing.md)
+- [x] [02-layer-4-vs-layer-7](03-traffic-and-delivery/02-layer-4-vs-layer-7.md)
+- [x] [03-round-robin](03-traffic-and-delivery/03-round-robin.md)
+- [x] [04-weighted-round-robin](03-traffic-and-delivery/04-weighted-round-robin.md)
+- [x] [05-least-connections](03-traffic-and-delivery/05-least-connections.md)
+
+Traffic & Delivery 01–05 include five Python simulations checked against their expected output. These model routing decisions and do not benchmark a live proxy.
 
 Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
