@@ -10,13 +10,13 @@ Start with [Transactional Outbox](../../../06-distributed-systems/24-transaction
 bash hands-on-labs/csharp/14-transactional-outbox/check-local.sh
 ```
 
-Expect: a failed database transaction leaves no booking/event; a successful one leaves an unsent row; a failure after publisher confirmation leaves that row eligible for retry; two publications carry one stable event ID; the consumer records one synthetic receipt effect. A queue read confirms there is no unexpected third message. The script removes its disposable containers and volumes on exit.
+Expect: a failed database transaction leaves no booking/event; a successful one leaves an unsent row; a failure after publisher confirmation leaves that row eligible for retry; two publications carry one stable event ID; the consumer records one synthetic receipt effect. After ACKs, the original channel closes and a new one confirms no unacknowledged message returned to the queue. The script removes its disposable containers and volumes on exit.
 
 ## 2. Follow each boundary
 
 1. [Program.cs](Program.cs) opens one PostgreSQL transaction and inserts both the booking row and outbox event. An injected exception causes both changes to roll back. There is no broker call inside the transaction.
 2. The relay reads an unsent row, closes its reader, and publishes the stored body with the same message ID. It waits for a RabbitMQ publisher confirmation, then records `sent_at`.
-3. The injected relay failure is just after confirmation. On retry, publishing the same event twice is legal because the relay cannot atomically update the broker and database together.
+3. The injected relay failure is an exception in the same process just after confirmation; it does not test process restart. On retry, publishing the same event twice is legal because the relay cannot atomically update the broker and database together.
 4. The consumer records its synthetic receipt under a unique event ID and acknowledges after the durable result. It verifies both message IDs and the booking value, so two different events cannot make the duplicate test pass accidentally.
 
 ## 3. What changes in production?

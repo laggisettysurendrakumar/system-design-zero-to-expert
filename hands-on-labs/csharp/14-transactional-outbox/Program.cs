@@ -68,8 +68,10 @@ try
     }
     Check(handled.SequenceEqual(new[] { 1, 0 }) && await Count("receipt_effects") == 1,
         "the duplicate publication must not duplicate the stored effect");
-    Check(await channel.BasicGetAsync(queue, autoAck: false, cancellationToken: token) is null,
-        "no third delivery expected");
+    await channel.CloseAsync(cancellationToken: token);
+    await using var verifier = await conn.CreateChannelAsync(cancellationToken: token);
+    Check(await verifier.BasicGetAsync(queue, autoAck: false, cancellationToken: token) is null,
+        "acknowledged publications must remain gone when the first channel closes");
 
     Console.WriteLine("Outbox verified: rollback, durable pending event, confirmed publish, and duplicate replay with one effect.");
 
