@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-145 of 207 follow-up chapters upgraded, 62 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/08 Bulkhead](08-architecture-patterns/08-bulkhead.md).
+152 of 207 follow-up chapters upgraded, 55 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/15 Clean Architecture](08-architecture-patterns/15-clean-architecture.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -151,6 +151,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [05-service-discovery](08-architecture-patterns/05-service-discovery.md)
 - [x] [06-circuit-breaker](08-architecture-patterns/06-circuit-breaker.md)
 - [x] [07-timeout](08-architecture-patterns/07-timeout.md)
+- [x] [08-bulkhead](08-architecture-patterns/08-bulkhead.md)
+- [x] [09-retry-pattern](08-architecture-patterns/09-retry-pattern.md)
+- [x] [10-cqrs](08-architecture-patterns/10-cqrs.md)
+- [x] [11-event-sourcing](08-architecture-patterns/11-event-sourcing.md)
+- [x] [12-multi-region-architecture](08-architecture-patterns/12-multi-region-architecture.md)
+- [x] [13-active-active-architecture](08-architecture-patterns/13-active-active-architecture.md)
+- [x] [14-active-passive-architecture](08-architecture-patterns/14-active-passive-architecture.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -171,6 +178,8 @@ Topics 119–128 include Python experiments verified against expected output.
 Topics 129–138 include Python experiments verified against expected output.
 
 Topics 139–145 include Python experiments verified against expected output.
+
+Topics 146–152 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
