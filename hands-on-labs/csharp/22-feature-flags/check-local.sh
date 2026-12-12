@@ -14,5 +14,6 @@ cleanup() {
 trap cleanup EXIT
 cp flags.json "$work/flags.json"
 dotnet build -c Release --nologo
+: >"$work/app.log"
 dotnet bin/Release/net10.0/FlagLab.dll "$work/flags.json" >"$work/app.log" 2>&1 & pid=$!
 python3 verify.py "$work"

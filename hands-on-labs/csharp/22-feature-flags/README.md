@@ -29,11 +29,13 @@ The app uses the JSON configuration provider with reload enabled. [verify.py](ve
 For manual use, run this from this folder, then copy the printed loopback URL and append `/quote/pilot` in a browser or curl:
 
 ```bash
-cp flags.json /tmp/course-flags.json
-dotnet run --project FlagLab.csproj -- /tmp/course-flags.json
+work=$(mktemp -d)
+cp flags.json "$work/flags.json"
+printf 'Edit the file at %s\n' "$work/flags.json"
+dotnet run --project FlagLab.csproj -- "$work/flags.json"
 ```
 
-Try the `paused` and `regular` URLs as well. In another terminal, edit a sibling temporary copy to set `enabled` to false, then rename it over the current file. Refresh the pilot after a moment. Stop the process with Ctrl+C and delete the temporary copies.
+Try the `paused` and `regular` URLs as well. In another terminal, edit a sibling temporary copy to set `enabled` to false, then rename it over the current file. Refresh the pilot after a moment. Stop the process with Ctrl+C and remove the temporary folder with `rm -r -- "$work"` in the original shell.
 
 **Practice:** Should hiding a button keep a user from calling its API? No. A feature flag can keep the new experience hidden, but authorization has to be enforced in the API too.
 
