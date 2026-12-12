@@ -1,0 +1,62 @@
+x-app: &app
+  image: course/commerce-lab:local
+  depends_on:
+    postgres: {condition: service_healthy}
+    rabbit: {condition: service_healthy}
+    redis: {condition: service_healthy}
+x-rabbit-env: &rabbit-env
+  RABBIT_HOST: rabbit
+  RABBIT_USER: commerce_lab
+  RABBIT_PASSWORD: commerce_local
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres_local_admin
+    volumes:
+      - ./database-init.sql:/docker-entrypoint-initdb.d/database-init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  rabbit:
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: commerce_lab
+      RABBITMQ_DEFAULT_PASS: commerce_local
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  orders:
+    <<: *app
+    build: .
+    environment:
+      <<: *rabbit-env
+      ROLE: orders
+      PG_CONNECTION: "Host=postgres;Database=orders_lab;Username=orders_lab;Password=orders_local;Timeout=4;Command Timeout=6;SSL Mode=Disable"
+    ports: ["127.0.0.1:${ORDERS_PORT:-5080}:8080"]
+  inventory:
+    <<: *app
+    environment:
+      <<: *rabbit-env
+      ROLE: inventory
+      PG_CONNECTION: "Host=postgres;Database=inventory_lab;Username=inventory_lab;Password=inventory_local;Timeout=4;Command Timeout=6;SSL Mode=Disable"
+      REDIS_ENDPOINT: redis:6379
+      CRASH_ON_RELEASE: "${CRASH_ON_RELEASE:-0}"
+    ports: ["127.0.0.1:${INVENTORY_PORT:-5081}:8080"]
+  payments:
+    <<: *app
+    environment:
+      <<: *rabbit-env
+      ROLE: payments
+      PG_CONNECTION: "Host=postgres;Database=payments_lab;Username=payments_lab;Password=payments_local;Timeout=4;Command Timeout=6;SSL Mode=Disable"

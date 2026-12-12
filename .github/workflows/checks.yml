@@ -175,3 +175,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash capstone-projects/csharp/02-notification-system/check-local.sh
+  csharp-capstone-commerce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash capstone-projects/csharp/03-event-driven-commerce/check-local.sh
