@@ -18,7 +18,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Transactional Outbox Pattern in C#](csharp/14-transactional-outbox/README.md).
 - [Recoverable Saga Pattern in C#](csharp/15-saga-pattern/README.md).
 - [Circuit Breaker using Polly v8](csharp/16-polly-circuit-breaker/README.md).
-- CQRS implementation.
+- [CQRS implementation in C#](csharp/17-cqrs/README.md).
 - Event Sourcing implementation.
 - OpenTelemetry distributed tracing.
 - Dockerizing microservices.
