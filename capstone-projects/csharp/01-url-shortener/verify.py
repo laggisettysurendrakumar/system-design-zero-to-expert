@@ -72,6 +72,12 @@ with TemporaryDirectory() as work:
         for bad in ("javascript:alert(1)", "/relative", "https://user:pass@example.com/", "https://example.com/" + "x"*2048):
             code, _, body = request(origin, "/links", {"destination": bad})
             assert code == 400, (bad[:50], code, body)
+        # A separate process-owned connection holds the database writer slot.
+        with closing(sqlite3.connect(db, timeout=1)) as locker:
+            locker.execute("BEGIN IMMEDIATE")
+            code, headers, body = request(origin, "/links", {"destination": destination})
+            assert code == 503 and headers["Retry-After"] == "1", (code, body)
+            locker.rollback()
         with ThreadPoolExecutor(max_workers=4) as pool:
             paths = list(pool.map(lambda _: create(origin, destination), range(4)))
         assert len(set(paths)) == 4
@@ -87,4 +93,4 @@ with TemporaryDirectory() as work:
         for path in paths:
             code, headers, _ = request(origin, path)
             assert code == 302 and headers["Location"] == destination
-    print("PASS invalid input, competing inserts and durable redirects after API restart")
+    print("PASS invalid input, temporary writer lock, concurrent inserts and durable redirects after API restart")

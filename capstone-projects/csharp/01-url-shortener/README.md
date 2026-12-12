@@ -10,11 +10,11 @@ Install .NET 10, Bash and Python 3. From the repository root:
 bash capstone-projects/csharp/01-url-shortener/check-local.sh
 ```
 
-It builds in Release, starts a loopback HTTP server against an actual SQLite file, rejects invalid destinations, creates four codes concurrently, stops the API, checks the saved rows independently, and starts a new API process on that same file. The pass line confirms that all four old links still return the original destination. The test reads the redirect response but never follows it to the destination.
+It builds in Release, starts a loopback HTTP server against an actual SQLite file, rejects invalid destinations, verifies 503 while a separate connection holds the writer lock, creates four codes concurrently, stops the API, checks the saved rows independently, and starts a new API process on that same file. The pass line confirms that all four old links still return the original destination. The test reads the redirect response but never follows it to the destination.
 
 ## 2. Trace the write path
 
-`POST /links` takes a JSON object with a `destination`. The application accepts an absolute HTTP or HTTPS URI, rejects embedded credentials and input whitespace or controls, and bounds request and URL size. It creates a 12-character code from nine random bytes. The database's primary key is the authority for uniqueness: a conflicting insert does nothing and code generation retries at most five times. A new request can produce a new code for the same URL; creation is not idempotent.
+`POST /links` takes a JSON object with a `destination`. The application accepts an absolute HTTP or HTTPS URI, rejects embedded credentials and input whitespace or controls, and bounds request and URL size. It creates a 12-character code from nine random bytes. The database's primary key is the authority for uniqueness: a conflicting insert does nothing and code generation retries at most five times. The concurrent test checks that successful writes remain distinct; it doesn't force two random candidates to collide. A new request can produce a new code for the same URL; creation is not idempotent.
 
 [Links.cs](Links.cs) opens the SQLite file in each operation and uses parameterized SQL. Each successful insert commits as one atomic SQLite statement. A busy or locked file yields a temporary 503 rather than hanging indefinitely on the database lock. The capstone doesn't simulate a power failure, nor does it demonstrate persistence across disk loss.
 
@@ -32,9 +32,10 @@ printf 'Using database %s\n' "$work/links.db"
 dotnet run --project LinkShortener.csproj -- "$work/links.db"
 ```
 
-Copy the printed `LAB_URL` into the `origin` variable in a second terminal. Run:
+In a second terminal, set `origin` to the printed `LAB_URL` (replace the example port), then run:
 
 ```bash
+origin=http://127.0.0.1:12345
 curl --noproxy '*' -i -H 'Content-Type: application/json' \
   -d '{"destination":"https://example.com/trains/42"}' "$origin/links"
 ```
