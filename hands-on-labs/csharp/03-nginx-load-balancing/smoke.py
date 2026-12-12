@@ -26,8 +26,12 @@ def assert_http_error(path, method, expected):
 
 parser = argparse.ArgumentParser()
 parser.add_argument("mode", choices=["both", "only-a"])
-expected = {"a", "b"} if parser.parse_args().mode == "both" else {"a"}
-for _ in range(30):
+mode = parser.parse_args().mode
+expected = {"a", "b"} if mode == "both" else {"a"}
+if mode == "only-a":
+    seen = {observe() for _ in range(12)}
+    assert seen == expected, f"Expected {expected} immediately after stop, observed {seen}"
+for _ in range(30 if mode == "both" else 0):
     try:
         seen = {observe() for _ in range(12)}
         if seen == expected:
@@ -36,7 +40,8 @@ for _ in range(30):
         seen = set()
     time.sleep(0.5)
 else:
-    raise AssertionError(f"Expected {expected}, observed {seen}")
+    if mode == "both":
+        raise AssertionError(f"Expected {expected}, observed {seen}")
 
 assert_http_error("/private", "GET", 404)
 assert_http_error("/backend", "POST", 403)

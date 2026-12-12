@@ -19,12 +19,23 @@ From this lab directory:
 ```sh
 docker compose build backend-a
 docker compose up -d --no-build
+```
+
+Wait until both apps are listening. Then sample the public route:
+
+```sh
 curl -sS http://127.0.0.1:5083/backend
 curl -sS http://127.0.0.1:5083/backend
+```
+
+Now stop B and check the same route:
+
+```sh
 docker compose stop backend-b
 curl -sS http://127.0.0.1:5083/backend
-docker compose down
 ```
+
+When finished, clean up with `docker compose down`.
 
 Once both apps are ready, repeated requests show both `a` and `b`. Startup order is not readiness: check `docker compose logs` and retry if you made an early request. After stopping B, successful responses identify A. Never run this demonstration against real booking traffic.
 
@@ -33,7 +44,7 @@ Once both apps are ready, repeated requests show both `a` and `b`. Startup order
 1. [Program.cs](Program.cs) returns the instance marker. Each container runs the same image defined by the [Dockerfile](Dockerfile).
 2. [Compose](compose.yaml) defines internal hostnames `backend-a` and `backend-b`, and publishes only the NGINX listener to the host.
 3. [NGINX](nginx.conf) uses default round robin for the upstream group and has bounded connection/read waits. Failure detection is passive: NGINX learns from failed attempts. The route intentionally accepts reads only.
-4. [The smoke test](smoke.py) compares actual HTTP responses before and after B stops. It does not claim an exact alternating order across arbitrary workloads or active health checks.
+4. [The smoke test](smoke.py) compares actual HTTP responses before and immediately after Compose reports B stopped, without a test-harness retry. This does not prove there was no interruption during the stop itself. It does not claim an exact alternating order across arbitrary workloads or active health checks.
 
 ## 4. Explain the tradeoff
 
