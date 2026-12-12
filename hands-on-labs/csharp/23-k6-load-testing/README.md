@@ -10,7 +10,7 @@ Install Docker and Bash. From the repository root:
 bash hands-on-labs/csharp/23-k6-load-testing/check-local.sh
 ```
 
-Expect the normal run to meet the thresholds. The second run should show failed thresholds for the deliberately broken endpoint. The wrapper checks the expected native k6 exit code, then prints `PASS baseline met thresholds; synthetic 503 caused k6 threshold failure`. A missing image or unrelated runner error is not a pass.
+Expect the normal run to meet the thresholds. The second run should show failed thresholds for the deliberately broken endpoint. The wrapper checks the expected native k6 exit code, then prints `PASS baseline met thresholds; fault run returned synthetic HTTP 503 and failed thresholds`. A missing image, unobserved synthetic 503, or unrelated runner error is not a pass. The wrapper does not identify which combination of thresholds failed.
 
 ## 2. Know which traffic is in scope
 
@@ -24,7 +24,7 @@ The script creates its own internal Docker network and starts the sample API and
 
 - `http_reqs`: require at least ten requests so an empty run can't pass.
 - `http_req_failed`: less than 1% HTTP failure, as measured by k6.
-- `http_req_duration`: p95 below one second. The p95 describes the 95th percentile across recorded request durations; it is not the maximum.
+- `http_req_duration`: p95 below one second. The p95 describes the 95th percentile across recorded request durations; it is not the maximum. It excludes connection setup and time blocked before sending.
 - `checks`: require all status and response-body checks to pass. A 200 with the wrong fare should fail this condition.
 
 A fast 503 can pass the latency threshold and still fail the experiment. The second run demonstrates exactly why correctness and latency belong together. A failed threshold produces a non-zero exit from k6, which CI can treat as a failure. Here the wrapper expects that failure only for the deliberate fault.

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 work=$(mktemp -d)
 suffix=${work##*.}
-suffix=${suffix,,}
+suffix=$(printf '%s' "$suffix" | tr '[:upper:]' '[:lower:]')
 network="course-k6-$suffix"
 api="course-k6-api-$suffix"
 image="course/k6-lab:$suffix"
@@ -50,4 +50,4 @@ if [[ "$fault_code" != 99 ]] || ! grep -q 'COURSE_OBSERVED_SYNTHETIC_503' "$work
     printf 'Expected k6 threshold failure (99) with a confirmed synthetic 503, got %s\n' "$fault_code" >&2
     exit 1
 fi
-echo "PASS baseline met thresholds; synthetic 503 caused k6 threshold failure"
+echo "PASS baseline met thresholds; fault run returned synthetic HTTP 503 and failed thresholds"
