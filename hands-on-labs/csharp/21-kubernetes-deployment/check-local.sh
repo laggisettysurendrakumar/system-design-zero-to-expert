@@ -28,9 +28,9 @@ kind load docker-image course/kubernetes-lab:v1 --name "$cluster"
 "${k[@]}" apply -f lab.yaml
 "${k[@]}" rollout status deployment/quotes --timeout=120s
 probe() {
-    "${k[@]}" get endpointslices -l kubernetes.io/service-name=quotes -o json > "$work/endpoints.json"
+    python3 verify.py endpoints "$1" "${2:-}" "kind-$cluster" "$namespace" "$work"
     "${k[@]}" port-forward --address 127.0.0.1 svc/quotes :80 > "$work/forward.log" 2>&1 & forward=$!
-    python3 verify.py "$work" "$1" "${2:-}"
+    python3 verify.py http "$1" "${2:-}" "kind-$cluster" "$namespace" "$work"
     kill "$forward"
     wait "$forward" || true
     forward=
@@ -38,7 +38,6 @@ probe() {
 probe v1
 old=$("${k[@]}" get pods -l app=quotes -o jsonpath='{.items[0].metadata.name}')
 "${k[@]}" delete pod "$old" --wait=true --timeout=60s
-"${k[@]}" wait pods -l app=quotes --for=condition=Ready --timeout=90s
 probe v1 "$old"
 "${k[@]}" set env deployment/quotes COURSE_REVISION=v2
 "${k[@]}" rollout status deployment/quotes --timeout=120s

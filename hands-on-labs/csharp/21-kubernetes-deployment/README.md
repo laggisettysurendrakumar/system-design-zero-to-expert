@@ -10,7 +10,7 @@ Install Docker, kind, a compatible kubectl, Bash and Python 3. Run from the repo
 bash hands-on-labs/csharp/21-kubernetes-deployment/check-local.sh
 ```
 
-Expect four PASS lines in order: `v1`, `v1` after a pod is replaced, `v2` after rollout, and `v1` after rollback. First run can take several minutes for images. This script creates and deletes its own kind cluster and uses a temporary kubeconfig with explicit context. It does not target an existing cluster. It uses no cloud account, internet-facing load balancer, or real data.
+Expect four PASS lines in order: `v1`, `v1` after a pod is replaced, `v2` after rollout, and `v1` after rollback. First run can take several minutes for images. GitHub Actions uses the kind and kubectl preinstalled in its Ubuntu 24.04 runner image and prints their versions. This script creates and deletes its own kind cluster and uses a temporary kubeconfig with explicit context. It does not target an existing cluster. It uses no cloud account, internet-facing load balancer, or real data.
 
 ## 2. Build and load the image
 
@@ -26,7 +26,7 @@ The Deployment and Service both refer to `app: quotes`. The app listens on 8080;
 
 ## 5. Replace, roll forward, and roll back
 
-The verifier checks that the Service has two ready pod endpoints. It deletes one pod and checks that its name is no longer an endpoint and that two ready pods are again available. Next `kubectl set env` updates the pod template to v2, which creates a new ReplicaSet using the same application image. The app reports that new label; `rollout undo` restores v1. This tests eventual recovery and configuration rollout, not uninterrupted requests or binary rollback. The script opens a new port-forward after each step because an old forward is tied to a terminating pod.
+The verifier waits for both asynchronous views to agree: two non-terminating pods of the expected revision must be Ready, and the Service's EndpointSlices must contain exactly those ready names. It then verifies an actual quote from one selected pod. It deletes one pod and checks that its name is no longer an endpoint and that two ready pods are again available. Next `kubectl set env` updates the pod template to v2, which creates a new ReplicaSet using the same application image. The app reports that new label; `rollout undo` restores v1. This tests eventual recovery and configuration rollout, not uninterrupted requests or binary rollback. The script opens a new port-forward after each step because an old forward is tied to a terminating pod.
 
 **Practice:** Change `replicas` to 3 and update the verifier's expected count before rerunning. How many endpoints should disappear when you delete one pod? One may briefly be unavailable; the eventual count should return to three as the Deployment reconciles.
 
