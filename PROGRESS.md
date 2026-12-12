@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-178 of 207 follow-up chapters upgraded, 29 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [09/20 Feature Flags](09-reliability-and-production/20-feature-flags.md).
+187 of 207 follow-up chapters upgraded, 20 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/01 URL Shortener](10-classic-system-designs/01-url-shortener.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -184,6 +184,15 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [17-blue-green-deployments](09-reliability-and-production/17-blue-green-deployments.md)
 - [x] [18-canary-deployments](09-reliability-and-production/18-canary-deployments.md)
 - [x] [19-rollbacks](09-reliability-and-production/19-rollbacks.md)
+- [x] [20-feature-flags](09-reliability-and-production/20-feature-flags.md)
+- [x] [21-security](09-reliability-and-production/21-security.md)
+- [x] [22-secrets-management](09-reliability-and-production/22-secrets-management.md)
+- [x] [23-least-privilege](09-reliability-and-production/23-least-privilege.md)
+- [x] [24-zero-trust-fundamentals](09-reliability-and-production/24-zero-trust-fundamentals.md)
+- [x] [25-incident-management](09-reliability-and-production/25-incident-management.md)
+- [x] [26-chaos-engineering](09-reliability-and-production/26-chaos-engineering.md)
+- [x] [27-infrastructure-as-code](09-reliability-and-production/27-infrastructure-as-code.md)
+- [x] [28-cloud-cost-optimization](09-reliability-and-production/28-cloud-cost-optimization.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -212,6 +221,8 @@ Topics 153–159 include Python experiments verified against expected output.
 Topics 160–168 include Python experiments verified against expected output.
 
 Topics 169–178 include Python experiments verified against expected output.
+
+Topics 179–187 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
