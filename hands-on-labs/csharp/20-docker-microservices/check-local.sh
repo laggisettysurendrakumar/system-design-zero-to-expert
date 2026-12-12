@@ -7,16 +7,12 @@ project=${project,,}
 compose=(docker compose --project-name "$project")
 trap 'rc=$?; trap - EXIT; if ((rc)); then "${compose[@]}" logs || true; fi; "${compose[@]}" down --timeout 5 --remove-orphans >/dev/null 2>&1 || true; rm -rf -- "$work"; exit "$rc"' EXIT
 
-export BOOKING_PORT
-BOOKING_PORT=$(python3 - <<'PY'
-import socket
-with socket.socket() as port:
-    port.bind(("127.0.0.1", 0))
-    print(port.getsockname()[1])
-PY
-)
+export BOOKING_PORT=0 # Ask Docker to choose and reserve an available loopback port.
 "${compose[@]}" build catalog
 "${compose[@]}" up -d --no-build
+binding=$("${compose[@]}" port booking 8080)
+[[ "$binding" =~ ^127\.0\.0\.1:([1-9][0-9]*)$ ]]
+BOOKING_PORT=${BASH_REMATCH[1]}
 booking=$("${compose[@]}" ps -q booking)
 catalog=$("${compose[@]}" ps -q catalog)
 for container in "$booking" "$catalog"; do

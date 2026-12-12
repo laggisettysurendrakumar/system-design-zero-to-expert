@@ -28,16 +28,16 @@ The test uses the host to request Booking, verifies the actual catalog response 
 
 The final runtime image runs as a non-root UID. Compose drops Linux capabilities, sets a read-only root filesystem and prevents privilege escalation. The check verifies the running user and read-only root, not a comprehensive security baseline. No service has persistent data.
 
-To inspect manually, from this folder:
+To inspect manually, from this folder with port 5080 free. Expect the three curls to return 200, 503 and 200 respectively. Unlike the automated check (where Docker picks the port), these commands use the default port:
 
 ```bash
 docker compose build catalog
 docker compose up -d --no-build
-curl --noproxy '*' -i http://127.0.0.1:5080/quotes/42
+curl --noproxy '*' --retry 6 --retry-connrefused --retry-delay 1 -i http://127.0.0.1:5080/quotes/42
 docker compose stop catalog
 curl --noproxy '*' -i http://127.0.0.1:5080/quotes/42
 docker compose start catalog
-# Retry the quote after Catalog starts.
+curl --noproxy '*' --retry 6 --retry-connrefused --retry-delay 1 -i http://127.0.0.1:5080/quotes/42
 docker compose down
 ```
 
