@@ -48,7 +48,7 @@ sealed class HoldStore(TimeProvider clock)
     {
         lock (_gate)
         {
-            var now = clock.GetUtcNow();
+            var now = clock.GetTimestamp();
             return _seats.Select(seat => new SeatAvailability(
                 seat, !_activeBySeat.TryGetValue(seat, out var hold) || !IsActive(_holds[hold], now)
             )).ToArray();
