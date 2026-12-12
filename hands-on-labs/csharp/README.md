@@ -17,5 +17,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 11 | [Kafka producer and consumer](11-kafka-producer-consumer/README.md) | Real Kafka; replay, committed progress and an independent group. |
 | 12 | [RabbitMQ processing](12-rabbitmq-processing/README.md) | Real broker confirms, acknowledgement, requeue and dead-letter routing. |
 | 13 | [Idempotent consumer](13-idempotent-consumer/README.md) | Broker redelivery with one durable PostgreSQL effect per event. |
+| 14 | [Transactional outbox](14-transactional-outbox/README.md) | Real PostgreSQL and RabbitMQ; durable intent, confirmed replay, one effect. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

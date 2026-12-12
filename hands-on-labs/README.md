@@ -15,7 +15,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Kafka producer and consumer in C#](csharp/11-kafka-producer-consumer/README.md).
 - [RabbitMQ message processing in C#](csharp/12-rabbitmq-processing/README.md).
 - [Idempotent message consumer with RabbitMQ and PostgreSQL](csharp/13-idempotent-consumer/README.md).
-- Transactional Outbox Pattern.
+- [Transactional Outbox Pattern in C#](csharp/14-transactional-outbox/README.md).
 - Saga Pattern.
 - Circuit Breaker using Polly.
 - CQRS implementation.

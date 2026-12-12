@@ -99,3 +99,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/13-idempotent-consumer/check-local.sh
+  csharp-transactional-outbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/14-transactional-outbox/check-local.sh
