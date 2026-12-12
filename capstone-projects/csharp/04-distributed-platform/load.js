@@ -2,9 +2,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export const options = {
-  vus: 2,
-  duration: '4s',
-  gracefulStop: '2s',
+  scenarios: { local_gateway: { executor: 'constant-vus', vus: 2, duration: '4s', gracefulStop: '2s' } },
   maxRedirects: 0,
   thresholds: { http_reqs: ['count>=8'], http_req_failed: ['rate==0'], checks: ['rate==1'] },
 };
