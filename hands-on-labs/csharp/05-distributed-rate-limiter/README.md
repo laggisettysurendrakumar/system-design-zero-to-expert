@@ -12,7 +12,7 @@ From the repository root:
 bash hands-on-labs/csharp/05-distributed-rate-limiter/check-local.sh
 ```
 
-Ten concurrent requests alternate between ports 5087 and 5088. Across both processes you should get exactly four HTTP 200 results and six HTTP 429 results. The script checks that a second client has its own allowance, the original client gets a fresh window after expiry, and both APIs return 503 after Redis stops. It uses a dedicated Compose project and removes it on exit.
+Ten concurrent requests alternate between ports 5087 and 5088. Across both processes you should get exactly four HTTP 200 results and six HTTP 429 results. The script checks that a second client has its own allowance, the original client gets a fresh window after expiry, and both warmed APIs return 503 after Redis stops. It uses a dedicated Compose project and removes it on exit.
 
 ## 2. See the HTTP boundary
 
@@ -23,11 +23,12 @@ docker compose build api-a
 docker compose up -d --no-build
 ```
 
-Once both apps are live, repeat these calls four times each using the **same synthetic ID**:
+Once both apps are live, send eight requests using the **same synthetic ID**. This loop helps all eight land within one window:
 
 ```sh
-curl -i -X POST http://127.0.0.1:5087/admissions/manual-demo
-curl -i -X POST http://127.0.0.1:5088/admissions/manual-demo
+for port in 5087 5088 5087 5088 5087 5088 5087 5088; do
+  curl -s -o /dev/null -w '%{http_code}\n' -X POST "http://127.0.0.1:$port/admissions/manual-demo"
+done
 ```
 
 Run them within one twelve-second window. The first four across both ports succeed; denied calls return 429 with `Retry-After`. A syntactically invalid client ID returns 400. Stop Redis with `docker compose stop redis` and try again: you should get 503 because the limiter cannot confirm admission. Clean up with `docker compose down`. Redis has no published host port.
