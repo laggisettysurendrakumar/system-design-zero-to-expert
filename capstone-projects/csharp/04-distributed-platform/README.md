@@ -28,7 +28,7 @@ The gateway and backend use the real .NET OpenTelemetry SDK. An incoming HTTP co
 
 ## 4. Deploy it from source and test it
 
-[The data services manifest](infra/services.yaml) defines Services, deployments and persistent volumes. [The application manifest](infra/apps.yaml) defines workloads, probes and service names. The harness provides generated local Secrets and the [database initializer](infra/init.sh), applies the manifests, and waits on the Kubernetes rollout status. Application pods run non-root, drop capabilities, and don't mount a service-account token. The .NET pods use a single replica per role because the outbox worker doesn't implement a distributed relay lease.
+[The data services manifest](infra/services.yaml) defines Services, deployments and persistent volumes. [The application manifest](infra/apps.yaml) defines workloads, probes and service names. The harness provides generated local Secrets and the [database initializer](infra/init.sh), applies the manifests, and waits on Kubernetes rollout status and checks a read-only request through the gateway before making a write. Pod readiness can precede the cluster's Service routing updates. Application pods run non-root, drop capabilities, and don't mount a service-account token. The .NET pods use a single replica per role because the outbox worker doesn't implement a distributed relay lease.
 
 The pipeline delivers to an ephemeral kind cluster, not to a public production environment. [The load profile](load.js) makes a short read-only test against the fixed in-cluster gateway path, with two virtual users, an issued test read token and checks for both HTTP success and the expected product. It is a smoke test, not a capacity estimate or an authorization test alone.
 

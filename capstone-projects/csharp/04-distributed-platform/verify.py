@@ -58,6 +58,9 @@ wait_for(lambda: request("/healthz")[0] == 200)
 if mode == "source":
     assert request(catalog)[0] == 401
     assert place("unauthorized", 1, reader) == 403
+    # Deployment ready does not prove the Service dataplane is routing yet.
+    wait_for(lambda: request("/api/orders/readiness-probe-absent", reader)[0] == 404)
+    wait_for(lambda: request(catalog, reader)[0] == 200)
     assert place("durable-1", 2) == 202
     confirmed("durable-1")
     assert request(catalog, reader)[1]["name"] == "Weekend train"
@@ -70,6 +73,7 @@ elif mode == "available":
     wait_for(lambda: request(catalog, reader)[0] == 200)
     print("PASS catalog recovered")
 elif mode == "witness":
+    confirmed("durable-1")
     assert place("after-cutoff", 1) == 202
     confirmed("after-cutoff")
 elif mode == "source-witness":
