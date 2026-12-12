@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-41 of 207 follow-up chapters upgraded, 166 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/11 Token Bucket](03-traffic-and-delivery/11-token-bucket.md).
+46 of 207 follow-up chapters upgraded, 161 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/16 Health Checks](03-traffic-and-delivery/16-health-checks.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -47,8 +47,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [08-forward-proxy](03-traffic-and-delivery/08-forward-proxy.md)
 - [x] [09-cdn-and-edge-computing](03-traffic-and-delivery/09-cdn-and-edge-computing.md)
 - [x] [10-rate-limiting](03-traffic-and-delivery/10-rate-limiting.md)
+- [x] [11-token-bucket](03-traffic-and-delivery/11-token-bucket.md)
+- [x] [12-leaky-bucket](03-traffic-and-delivery/12-leaky-bucket.md)
+- [x] [13-fixed-window](03-traffic-and-delivery/13-fixed-window.md)
+- [x] [14-sliding-window](03-traffic-and-delivery/14-sliding-window.md)
+- [x] [15-consistent-hashing](03-traffic-and-delivery/15-consistent-hashing.md)
 
-Traffic & Delivery 01–10 include ten Python simulations checked against their expected output. These model routing decisions and do not benchmark a live proxy.
+Traffic & Delivery 01–15 include fifteen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
 
 Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
