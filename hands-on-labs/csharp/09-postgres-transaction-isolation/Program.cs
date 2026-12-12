@@ -43,6 +43,21 @@ try
     }
 
     await Reset();
+    await using (var first = await a.BeginTransactionAsync(IsolationLevel.RepeatableRead))
+    await using (var second = await b.BeginTransactionAsync(IsolationLevel.RepeatableRead))
+    {
+        Check(await Scalar<long>(a, $"SELECT count(*) FROM {seats} WHERE available", first) == 2, "Repeatable Read: A sees two seats");
+        Check(await Scalar<long>(b, $"SELECT count(*) FROM {seats} WHERE available", second) == 2, "Repeatable Read: B sees two seats");
+        await Sql(a, $"UPDATE {seats} SET available = false WHERE id = 1", first);
+        await first.CommitAsync();
+        await Sql(b, $"UPDATE {seats} SET available = false WHERE id = 2", second);
+        await second.CommitAsync();
+    }
+    Check(await Scalar<long>(setup, $"SELECT count(*) FROM {seats} WHERE available") == 0,
+        "Repeatable Read example should demonstrate write skew");
+    Console.WriteLine("Repeatable Read write skew: both committed; zero seats remain.");
+
+    await Reset();
     await using (var first = await a.BeginTransactionAsync(IsolationLevel.Serializable))
     await using (var second = await b.BeginTransactionAsync(IsolationLevel.Serializable))
     {

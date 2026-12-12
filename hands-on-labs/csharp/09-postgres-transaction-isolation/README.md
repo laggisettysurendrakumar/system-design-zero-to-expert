@@ -12,14 +12,14 @@ From the repository root, with Docker Compose v2 and Bash:
 bash hands-on-labs/csharp/09-postgres-transaction-isolation/check-local.sh
 ```
 
-The first trace shows `ReadCommitted` changing seat 1 from True to False and the count from 2 to 3. The next trace shows `RepeatableRead` preserving the original values. The serializable exercise observes SQLSTATE `40001` and verifies one remaining seat.
+The first trace shows `ReadCommitted` changing seat 1 from True to False and the count from 2 to 3. The next trace shows `RepeatableRead` preserving the original values. In the distinct-row write exercise, Repeatable Read allows both commits and leaves zero seats. The Serializable variant observes SQLSTATE `40001` and verifies one remaining seat.
 
 ## 2. Follow the timeline
 
 1. [Program.cs](Program.cs) opens a setup connection and independent A/B connections. The fixture uses a generated disposable schema, cleaned up in a finally block. The Compose helper also removes its database volume.
 2. A's transaction reads two free seats. B changes seat 1 and inserts two more available seats, then commits. A rereads the same row and count.
 3. PostgreSQL Read Committed uses a fresh snapshot for later statements. Repeatable Read keeps A's original snapshot; it sees neither B's committed change nor the new rows during that transaction. Other engines can implement isolation levels differently.
-4. For the Serializable case, both transactions first see two free seats and independently plan to sell a different seat while preserving one free seat. Both would commit under a naive per-row safety test. PostgreSQL rejects the unsafe overlap, and the console verifies the final committed state.
+4. For the Serializable case, both transactions first see two free seats and independently plan to sell a different seat while preserving one free seat. The runnable Repeatable Read version shows both commits breaking that invariant. PostgreSQL Serializable rejects that unsafe overlap, and the console verifies the final committed state.
 5. A real client must retry the **whole** transaction when appropriate, after re-reading the rule, not retry only the final SQL statement using stale observations. Don't put irreversible external work inside a blind database retry.
 
 ## 3. Compare the guarantees
