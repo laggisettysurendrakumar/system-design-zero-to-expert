@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-46 of 207 follow-up chapters upgraded, 161 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/16 Health Checks](03-traffic-and-delivery/16-health-checks.md).
+51 of 207 follow-up chapters upgraded, 156 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/04 Key-Value Databases](04-databases-and-storage/04-key-value-databases.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -52,8 +52,15 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [13-fixed-window](03-traffic-and-delivery/13-fixed-window.md)
 - [x] [14-sliding-window](03-traffic-and-delivery/14-sliding-window.md)
 - [x] [15-consistent-hashing](03-traffic-and-delivery/15-consistent-hashing.md)
+- [x] [16-health-checks](03-traffic-and-delivery/16-health-checks.md)
+- [x] [17-global-traffic-management](03-traffic-and-delivery/17-global-traffic-management.md)
+- [x] [01-sql-vs-nosql](04-databases-and-storage/01-sql-vs-nosql.md)
+- [x] [02-relational-databases](04-databases-and-storage/02-relational-databases.md)
+- [x] [03-document-databases](04-databases-and-storage/03-document-databases.md)
 
-Traffic & Delivery 01–15 include fifteen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
+Databases & Storage 01–03 include two Python models and an in-memory SQLite transaction checked against expected output.
+
+Traffic & Delivery 01–17 include seventeen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
 
 Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
