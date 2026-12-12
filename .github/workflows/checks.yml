@@ -104,3 +104,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/14-transactional-outbox/check-local.sh
+  csharp-saga:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/15-saga-pattern/check-local.sh

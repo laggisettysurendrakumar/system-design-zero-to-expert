@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: saga_inventory
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: local_lab_password
+    volumes:
+      - "./init.sql:/docker-entrypoint-initdb.d/01-saga.sql:ro"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_user", "-d", "saga_inventory"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+  demo:
+    build: .
+    environment:
+      INVENTORY_CONNECTION: "Host=postgres;Database=saga_inventory;Username=lab_user;Password=local_lab_password;Timeout=5;Command Timeout=10;SSL Mode=Disable"
+      PAYMENT_CONNECTION: "Host=postgres;Database=saga_payment;Username=lab_user;Password=local_lab_password;Timeout=5;Command Timeout=10;SSL Mode=Disable"
+    depends_on:
+      postgres:
+        condition: service_healthy
