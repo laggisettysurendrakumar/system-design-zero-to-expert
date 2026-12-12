@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-159 of 207 follow-up chapters upgraded, 48 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [09/01 Observability](09-reliability-and-production/01-observability.md).
+168 of 207 follow-up chapters upgraded, 39 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [09/10 Failure Modes](09-reliability-and-production/10-failure-modes.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -165,6 +165,15 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [19-backend-for-frontend](08-architecture-patterns/19-backend-for-frontend.md)
 - [x] [20-sidecar-pattern](08-architecture-patterns/20-sidecar-pattern.md)
 - [x] [21-serverless-architecture](08-architecture-patterns/21-serverless-architecture.md)
+- [x] [01-observability](09-reliability-and-production/01-observability.md)
+- [x] [02-structured-logging](09-reliability-and-production/02-structured-logging.md)
+- [x] [03-metrics](09-reliability-and-production/03-metrics.md)
+- [x] [04-distributed-tracing](09-reliability-and-production/04-distributed-tracing.md)
+- [x] [05-opentelemetry](09-reliability-and-production/05-opentelemetry.md)
+- [x] [06-slis](09-reliability-and-production/06-slis.md)
+- [x] [07-slos](09-reliability-and-production/07-slos.md)
+- [x] [08-slas](09-reliability-and-production/08-slas.md)
+- [x] [09-error-budgets](09-reliability-and-production/09-error-budgets.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -189,6 +198,8 @@ Topics 139–145 include Python experiments verified against expected output.
 Topics 146–152 include Python experiments verified against expected output.
 
 Topics 153–159 include Python experiments verified against expected output.
+
+Topics 160–168 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
