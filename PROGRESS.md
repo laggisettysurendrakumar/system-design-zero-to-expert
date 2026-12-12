@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-36 of 207 follow-up chapters upgraded, 171 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/06 IP Hashing](03-traffic-and-delivery/06-ip-hashing.md).
+41 of 207 follow-up chapters upgraded, 166 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/11 Token Bucket](03-traffic-and-delivery/11-token-bucket.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -42,8 +42,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [03-round-robin](03-traffic-and-delivery/03-round-robin.md)
 - [x] [04-weighted-round-robin](03-traffic-and-delivery/04-weighted-round-robin.md)
 - [x] [05-least-connections](03-traffic-and-delivery/05-least-connections.md)
+- [x] [06-ip-hashing](03-traffic-and-delivery/06-ip-hashing.md)
+- [x] [07-reverse-proxy](03-traffic-and-delivery/07-reverse-proxy.md)
+- [x] [08-forward-proxy](03-traffic-and-delivery/08-forward-proxy.md)
+- [x] [09-cdn-and-edge-computing](03-traffic-and-delivery/09-cdn-and-edge-computing.md)
+- [x] [10-rate-limiting](03-traffic-and-delivery/10-rate-limiting.md)
 
-Traffic & Delivery 01–05 include five Python simulations checked against their expected output. These model routing decisions and do not benchmark a live proxy.
+Traffic & Delivery 01–10 include ten Python simulations checked against their expected output. These model routing decisions and do not benchmark a live proxy.
 
 Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
