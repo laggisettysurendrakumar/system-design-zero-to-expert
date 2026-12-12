@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-56 of 207 follow-up chapters upgraded, 151 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/09 B-Tree and LSM Tree fundamentals](04-databases-and-storage/09-b-tree-and-lsm-tree.md).
+61 of 207 follow-up chapters upgraded, 146 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [04/14 Partitioning](04-databases-and-storage/14-partitioning.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -62,8 +62,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [06-wide-column-databases](04-databases-and-storage/06-wide-column-databases.md)
 - [x] [07-data-modeling](04-databases-and-storage/07-data-modeling.md)
 - [x] [08-indexing](04-databases-and-storage/08-indexing.md)
+- [x] [09-b-tree-and-lsm-tree](04-databases-and-storage/09-b-tree-and-lsm-tree.md)
+- [x] [10-database-replication](04-databases-and-storage/10-database-replication.md)
+- [x] [11-leader-follower-replication](04-databases-and-storage/11-leader-follower-replication.md)
+- [x] [12-multi-leader-replication](04-databases-and-storage/12-multi-leader-replication.md)
+- [x] [13-sharding](04-databases-and-storage/13-sharding.md)
 
-Databases & Storage 01–08 include five Python models and three in-memory SQLite exercises checked against expected output.
+Databases & Storage 01–13 include ten Python models and three in-memory SQLite exercises checked against expected output.
 
 Traffic & Delivery 01–17 include seventeen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
 
