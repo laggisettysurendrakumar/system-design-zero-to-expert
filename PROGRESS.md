@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-25 of 207 follow-up chapters upgraded, 182 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/16 OpenID Connect](02-networking-and-apis/16-openid-connect.md).
+31 of 207 follow-up chapters upgraded, 176 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [03/01 Load Balancing](03-traffic-and-delivery/01-load-balancing.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -31,8 +31,14 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [13-authentication-and-authorization](02-networking-and-apis/13-authentication-and-authorization.md)
 - [x] [14-json-web-tokens](02-networking-and-apis/14-json-web-tokens.md)
 - [x] [15-oauth-2-0](02-networking-and-apis/15-oauth-2-0.md)
+- [x] [16-openid-connect](02-networking-and-apis/16-openid-connect.md)
+- [x] [17-session-based-authentication](02-networking-and-apis/17-session-based-authentication.md)
+- [x] [18-api-versioning](02-networking-and-apis/18-api-versioning.md)
+- [x] [19-api-pagination](02-networking-and-apis/19-api-pagination.md)
+- [x] [20-api-security](02-networking-and-apis/20-api-security.md)
+- [x] [21-connection-pooling](02-networking-and-apis/21-connection-pooling.md)
 
-Networking 01–15 include fifteen offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
+Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
 
 ## Repeatable checks
 
