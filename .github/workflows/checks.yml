@@ -56,3 +56,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/05-distributed-rate-limiter/check-local.sh
+  csharp-redis-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/06-redis-caching/check-local.sh

@@ -7,7 +7,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Configuring an NGINX load balancer with C# backends](csharp/03-nginx-load-balancing/README.md).
 - [Implementing a C# reverse proxy with YARP](csharp/04-reverse-proxy/README.md).
 - [Implementing a distributed rate limiter with Redis and C#](csharp/05-distributed-rate-limiter/README.md).
-- Implementing Redis caching.
+- [Implementing Redis cache-aside in C#](csharp/06-redis-caching/README.md).
 - Demonstrating cache stampede prevention.
 - Database indexing and query optimization.
 - Demonstrating transaction isolation.
