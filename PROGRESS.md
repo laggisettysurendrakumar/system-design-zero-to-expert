@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-138 of 207 follow-up chapters upgraded, 69 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/01 Monolithic Architecture](08-architecture-patterns/01-monolithic-architecture.md).
+145 of 207 follow-up chapters upgraded, 62 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/08 Bulkhead](08-architecture-patterns/08-bulkhead.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -144,6 +144,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [18-event-driven-architecture](07-messaging-and-async/18-event-driven-architecture.md)
 - [x] [19-message-schema-evolution](07-messaging-and-async/19-message-schema-evolution.md)
 - [x] [20-consumer-idempotency](07-messaging-and-async/20-consumer-idempotency.md)
+- [x] [01-monolithic-architecture](08-architecture-patterns/01-monolithic-architecture.md)
+- [x] [02-modular-monolith](08-architecture-patterns/02-modular-monolith.md)
+- [x] [03-microservices-architecture](08-architecture-patterns/03-microservices-architecture.md)
+- [x] [04-service-oriented-architecture](08-architecture-patterns/04-service-oriented-architecture.md)
+- [x] [05-service-discovery](08-architecture-patterns/05-service-discovery.md)
+- [x] [06-circuit-breaker](08-architecture-patterns/06-circuit-breaker.md)
+- [x] [07-timeout](08-architecture-patterns/07-timeout.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -162,6 +169,8 @@ Topics 110–118 include Python experiments verified against expected output.
 Topics 119–128 include Python experiments verified against expected output.
 
 Topics 129–138 include Python experiments verified against expected output.
+
+Topics 139–145 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
