@@ -11,7 +11,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Demonstrating cache stampede prevention in a C# console app](csharp/07-cache-stampede/README.md).
 - [PostgreSQL indexing and query optimization](csharp/08-postgres-indexing/README.md).
 - [Demonstrating PostgreSQL transaction isolation](csharp/09-postgres-transaction-isolation/README.md).
-- Database replication.
+- [PostgreSQL streaming replication with a C# probe](csharp/10-postgres-replication/README.md).
 - Kafka producer and consumer.
 - RabbitMQ message processing.
 - Idempotent message consumers.

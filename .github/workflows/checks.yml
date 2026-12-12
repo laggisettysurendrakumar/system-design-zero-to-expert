@@ -79,3 +79,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/09-postgres-transaction-isolation/check-local.sh
+  csharp-postgres-replication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/10-postgres-replication/check-local.sh

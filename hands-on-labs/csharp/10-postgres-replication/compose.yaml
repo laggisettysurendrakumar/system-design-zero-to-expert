@@ -1,0 +1,36 @@
+services:
+  primary:
+    image: postgres:17-alpine
+    command: ["postgres", "-c", "wal_level=replica", "-c", "wal_keep_size=32MB"]
+    environment:
+      POSTGRES_DB: replication_lab
+      POSTGRES_USER: lab_owner
+      POSTGRES_PASSWORD: temporary_lab_password
+    volumes:
+      - "./init-primary.sh:/docker-entrypoint-initdb.d/10-lab.sh:ro"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_owner", "-d", "replication_lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+  standby:
+    image: postgres:17-alpine
+    user: postgres
+    entrypoint: ["/bin/sh", "/lab/standby.sh"]
+    environment:
+      PGDATA: /tmp/course-standby-data
+    volumes:
+      - "./standby.sh:/lab/standby.sh:ro"
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_owner", "-d", "replication_lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+  demo:
+    build: .
+    environment:
+      PRIMARY_CONNECTION: "Host=primary;Database=replication_lab;Username=lab_owner;Password=temporary_lab_password;Timeout=3;Command Timeout=5;SSL Mode=Disable"
+      STANDBY_CONNECTION: "Host=standby;Database=replication_lab;Username=lab_owner;Password=temporary_lab_password;Timeout=3;Command Timeout=5;SSL Mode=Disable"
