@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-72 of 207 follow-up chapters upgraded, 135 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/01 Why caching is required](05-caching/01-why-caching-is-required.md).
+82 of 207 follow-up chapters upgraded, 125 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/11 Cache Eviction](05-caching/11-cache-eviction.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -78,8 +78,20 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [22-database-connection-pooling](04-databases-and-storage/22-database-connection-pooling.md)
 - [x] [23-query-optimization](04-databases-and-storage/23-query-optimization.md)
 - [x] [24-backup-and-recovery](04-databases-and-storage/24-backup-and-recovery.md)
+- [x] [01-why-caching-is-required](05-caching/01-why-caching-is-required.md)
+- [x] [02-client-side-caching](05-caching/02-client-side-caching.md)
+- [x] [03-cdn-caching](05-caching/03-cdn-caching.md)
+- [x] [04-application-caching](05-caching/04-application-caching.md)
+- [x] [05-database-caching](05-caching/05-database-caching.md)
+- [x] [06-cache-aside](05-caching/06-cache-aside.md)
+- [x] [07-read-through](05-caching/07-read-through.md)
+- [x] [08-write-through](05-caching/08-write-through.md)
+- [x] [09-write-around](05-caching/09-write-around.md)
+- [x] [10-write-back](05-caching/10-write-back.md)
 
 Topics 67–72 include Python experiments verified against expected output.
+
+Topics 73–82 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
