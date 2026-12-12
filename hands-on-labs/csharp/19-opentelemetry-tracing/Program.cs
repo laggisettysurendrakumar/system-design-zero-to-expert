@@ -67,6 +67,7 @@ sealed class JsonLineExporter(string service) : BaseExporter<Activity>
                 trace = span.TraceId.ToHexString(),
                 id = span.SpanId.ToHexString(),
                 parent = span.ParentSpanId.ToHexString(),
+                duration_ms = span.Duration.TotalMilliseconds,
                 status = span.Status.ToString()
             }));
         }

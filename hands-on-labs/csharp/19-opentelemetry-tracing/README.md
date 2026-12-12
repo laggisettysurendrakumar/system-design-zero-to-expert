@@ -35,7 +35,7 @@ front Server
         -> inventory Server
 ```
 
-Span lines are written when spans finish. Sort by relationships, not log line order. A failed dependency span isn't evidence that inventory received the request; the stopped inventory process cannot emit a server span. The business span marks that failure explicitly.
+Compare each span’s `duration_ms`, but don’t add them together: parent spans already include time spent waiting for their children. Span lines are written when spans finish. Sort by relationships, not log line order. A failed dependency span isn't evidence that inventory received the request; the stopped inventory process cannot emit a server span. The business span marks that failure explicitly. Stopping inventory tests connection failure, not the two-second slow-response deadline. You can add a deliberately slow inventory handler as a separate exercise.
 
 ## Try it yourself
 
@@ -54,6 +54,6 @@ Find the same trace ID in both terminals and match the inventory span's parent t
 
 ## Where this stops
 
-This lab does not include metrics, log correlation, a Collector, durable telemetry, an authenticated trace backend or a production sampling policy. The synchronous exporter is deliberately small; production systems typically batch OTLP output, choose retention and sampling budgets, and validate redaction for the actual attributes and headers their instrumentations collect. This exporter allows only IDs, span kind, a fixed name and status. Trace IDs are correlation values, not credentials, but can still be sensitive when joined with other data.
+This lab does not include metrics, log correlation, a Collector, durable telemetry, an authenticated trace backend or a production sampling policy. The synchronous exporter is deliberately small; production systems typically batch OTLP output, choose retention and sampling budgets, and validate redaction for the actual attributes and headers their instrumentations collect. This exporter allows only IDs, span kind, a fixed name, duration and status. Trace IDs are correlation values, not credentials, but can still be sensitive when joined with other data.
 
 See the [OpenTelemetry .NET ASP.NET Core guide](https://opentelemetry.io/docs/languages/dotnet/traces/getting-started-aspnetcore/) and [exporter overview](https://opentelemetry.io/docs/languages/dotnet/exporters/).

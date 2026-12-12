@@ -45,6 +45,7 @@ def check(trace, success):
     if len(spans) < expected:
         return False
     assert len(spans) == len({span["id"] for span in spans}) == expected, spans
+    assert all(span["duration_ms"] >= 0 for span in spans), spans
     (root,) = by_kind(spans, "front", "Server")
     (internal,) = by_kind(spans, "front", "Internal")
     (client,) = by_kind(spans, "front", "Client")
