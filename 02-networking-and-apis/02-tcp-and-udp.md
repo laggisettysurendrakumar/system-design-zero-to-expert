@@ -2,6 +2,10 @@
 
 [Previous reading](../02-networking-and-apis/01-dns-and-name-resolution.md) · [Module](README.md)
 
+**Learning goal** · Predict what happens when data is lost or split and explain which evidence proves a booking completed.
+
+**Before you begin** · Recall how a name becomes an address. A packet is a unit of data carried by the network.
+
 ## What it means
 
 **TCP** (Transmission Control Protocol) and **UDP** (User Datagram Protocol) are two ways to carry data between programs. TCP delivers an ordered stream of bytes over a connection or reports that the connection failed. UDP sends individual messages, called *datagrams*. It preserves their boundaries but leaves handling loss, duplication and reordering to the application or a protocol above it.
@@ -24,11 +28,72 @@ If a client writes two messages on TCP, a single read can return part of one or 
 
 A transport acknowledgement tells you about receipt at the transport layer. A crash can still occur before a database commit. Reconcile uncertain booking outcomes using a stable request identifier.
 
+## Where did the end of the message go?
+
+Mira’s booking client sends two small messages over an established TCP connection. For this exercise each message starts with one byte containing the payload length. HOLD has four bytes and A1 has two. Together they occupy 1 + 4 + 1 + 2 = 8 bytes. The receiver can read them in many groupings.
+
+| Read | Bytes received, shown symbolically | What the application can deliver |
+| --- | --- | --- |
+| 1 | Length 4, H, O | Nothing yet. Two payload bytes are missing. |
+| 2 | L, D, length 2, A | HOLD. Save the start of the next message. |
+| 3 | 1 | A1. Both messages are complete. |
+
+The sender may have written each message once. The receiver still has to reconstruct their boundaries. A *frame* is one such application-defined unit. HTTP libraries normally do this framing for you.
+
 ```mermaid
-flowchart LR
-    A["Client bytes"] --> B["Transport delivery"]
-    B --> C["Application parser"]
+sequenceDiagram
+    participant C as Client
+    participant T as Receiving TCP
+    participant B as Booking process
+    C->>T: Bytes 1 to 3
+    C--xT: Bytes 4 to 5 lost
+    C->>T: Bytes 6 to 8
+    Note over T: Later bytes wait behind the gap
+    C->>T: Retransmit bytes 4 to 5
+    T->>B: Remaining ordered bytes
+    Note over B: Database write still pending
 ```
+
+Imagine the missing bytes arrive 80 ms after the later ones. The later bytes wait even though they already reached the machine. This is called *head-of-line blocking*. For a complete booking command, waiting is essential. A seat-map cursor position that a newer sample completely replaces can tolerate a different policy.
+
+**Failure after delivery.** The receiving machine can acknowledge bytes and then lose the application process before a database write. Conversely, a committed hold can outlive a broken connection. Give the operation a stable identifier and recover its stored outcome before submitting a new claim. Retrying a payment solely because a socket closed can cause a second charge.
+
+## Try it yourself · Parse a stream in different-sized reads
+
+Predict the output, then save this example as `experiment.py` and run `python3 experiment.py` with Python 3.9 or later. It runs offline and uses only the standard library.
+
+```python
+def decode(chunks):
+    pending = bytearray()
+    messages = []
+    for chunk in chunks:
+        pending.extend(chunk)
+        while pending and len(pending) >= 1 + pending[0]:
+            end = 1 + pending[0]
+            messages.append(bytes(pending[1:end]))
+            del pending[:end]
+    if pending:
+        raise ValueError("incomplete frame")
+    return messages
+
+wire = bytes([4]) + b"HOLD" + bytes([2]) + b"A1"
+for cut in range(len(wire) + 1):
+    assert decode([wire[:cut], wire[cut:]]) == [b"HOLD", b"A1"]
+print(decode([wire[:3], wire[3:7], wire[7:]]))
+```
+
+<details>
+<summary>Expected output and what to change</summary>
+
+```text
+[b'HOLD', b'A1']
+```
+
+The loop tests every two-chunk split, including an empty first or last chunk. Run decode on a list containing only wire[:-1]. The missing final byte produces an incomplete-frame error. This parser models application reads after ordered delivery. It never sends network traffic.
+
+</details>
+
+**Practice in the [C# lab](../hands-on-labs/csharp/01-rest-api/README.md).** Identify the HTTP response for a replay of the same hold. Explain why the application needs that behavior even with reliable transport.
 
 ## Send a voice sample and a bank statement
 
@@ -66,5 +131,31 @@ Why can two requests on one TCP connection stall together?
 A missing byte range delays delivery of later bytes in the same stream even when they belong to a different application request.
 
 </details>
+
+## Design review
+
+**A teammate proposes counting received TCP acknowledgements as confirmed orders. Which event is missing?**
+
+<details>
+<summary>Worked answer</summary>
+
+A durable application decision. Trace the order identifier from the incoming request to the committed record and the response. Transport acknowledgement alone cannot establish the result.
+
+</details>
+
+**Would moving a bank statement download onto UDP remove the need to wait for lost data?**
+
+<details>
+<summary>Worked answer</summary>
+
+Every byte still matters. The protocol above UDP would need to handle loss, ordering and congestion. QUIC is one example of a transport that provides reliable streams over UDP.
+
+</details>
+
+## What to remember
+
+Define what a complete message looks like, whether later data can replace earlier data and how the caller discovers the business outcome after a disconnect.
+
+[Next lesson · HTTP and HTTPS](03-http-and-https.md)
 
 [Further reading · TCP](https://www.rfc-editor.org/rfc/rfc9293)

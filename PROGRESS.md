@@ -2,6 +2,28 @@
 
 All **208 roadmap entries** across ten modules have first-edition material, including 20 end-to-end case studies. The [curriculum](ROADMAP.md) links to every topic. Each case states scope and assumptions, follows the request through its data path, and works through a failure plus a practice question. Company-inspired cases are hypothetical.
 
+## Reference chapter upgrades
+
+15 of 207 follow-up chapters upgraded, 192 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [02/06 REST APIs](02-networking-and-apis/06-rest-apis.md).
+
+- [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
+- [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
+- [x] [04-cap-theorem](01-foundations/04-cap-theorem.md)
+- [x] [05-pacelc-and-architectural-trade-offs](01-foundations/05-pacelc-and-architectural-trade-offs.md)
+- [x] [06-back-of-the-envelope-estimation](01-foundations/06-back-of-the-envelope-estimation.md)
+- [x] [07-functional-and-non-functional-requirements](01-foundations/07-functional-and-non-functional-requirements.md)
+- [x] [08-capacity-planning](01-foundations/08-capacity-planning.md)
+- [x] [09-availability-calculations](01-foundations/09-availability-calculations.md)
+- [x] [10-single-points-of-failure](01-foundations/10-single-points-of-failure.md)
+- [x] [11-stateful-and-stateless-systems](01-foundations/11-stateful-and-stateless-systems.md)
+- [x] [01-dns-and-name-resolution](02-networking-and-apis/01-dns-and-name-resolution.md)
+- [x] [02-tcp-and-udp](02-networking-and-apis/02-tcp-and-udp.md)
+- [x] [03-http-and-https](02-networking-and-apis/03-http-and-https.md)
+- [x] [04-tls-and-certificate-fundamentals](02-networking-and-apis/04-tls-and-certificate-fundamentals.md)
+- [x] [05-http-1-1-http-2-and-http-3](02-networking-and-apis/05-http-1-1-http-2-and-http-3.md)
+
+Networking 01–05 include five offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
+
 ## Repeatable checks
 
 Run `python3 checks.py` for internal links, Markdown heading and fence checks, and four capacity cases. Run `python3 hands-on-labs/pagination/demo.py` to verify the pagination exercise. GitHub Actions runs both commands. They are structural and exercise checks, not an independent technical review, a Mermaid rendering check, or proof that the hypothetical systems have been deployed.
