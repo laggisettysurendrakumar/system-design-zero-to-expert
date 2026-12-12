@@ -181,3 +181,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash capstone-projects/csharp/03-event-driven-commerce/check-local.sh
+  csharp-capstone-platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - run: kind version && kubectl version --client
+      - run: bash capstone-projects/csharp/04-distributed-platform/check-local.sh

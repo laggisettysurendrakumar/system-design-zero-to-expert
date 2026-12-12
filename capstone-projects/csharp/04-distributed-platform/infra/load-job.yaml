@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: gateway-load}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 45
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: k6
+          image: grafana/k6:2.0.0
+          imagePullPolicy: Never
+          args: ["run", "/lab/load.js"]
+          env:
+            - name: K6_TOKEN
+              valueFrom:
+                secretKeyRef: {name: k6-auth, key: token}
+          volumeMounts: [{name: script, mountPath: /lab, readOnly: true}]
+      volumes:
+        - name: script
+          configMap: {name: k6-script}
