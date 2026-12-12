@@ -2,6 +2,8 @@
 
 [Previous reading](../01-foundations/01-scalability-availability-and-reliability.md) · [Module](README.md)
 
+**Learning goal** · Predict when one more worker will help and when a shared database will limit every worker.
+
 ## What it means
 
 **Scaling** means changing the resources available to handle work. **Vertical scaling** means giving one machine more capacity, such as more memory or a faster processor. **Horizontal scaling** means running more copies of a service and dividing the work among them. A running copy is called an *instance*.
@@ -25,9 +27,13 @@ Measure processor use, queue depth, storage wait and database pool wait under a 
 Scale up for a working set that fits comfortably on a larger machine or when splitting state would complicate recovery. Scale out for independent work and rolling maintenance. Include startup time and cache warmup. An instance that accepts traffic before its dependencies are ready can reduce capacity during an emergency.
 
 ```mermaid
-flowchart LR
-    A["Router"] --> B["Independent workers"]
-    B --> C["Shared write limit"]
+flowchart TD
+    R[400 attempts per second] --> A[Worker A]
+    R --> B[Worker B]
+    R --> C[Worker C]
+    A --> D[Database 360 writes per second]
+    B --> D
+    C --> D
 ```
 
 ## A thumbnail service with one very large photo
@@ -44,6 +50,47 @@ Now change one assumption. A single panorama requires 6 GB of memory and each ma
 Record peak memory per job, queue age by job size and time spent reading images. A separate large-memory worker might handle the outlier cheaply. If storage reads dominate all jobs, buying cores misses the limiting resource.
 
 </details>
+
+## Find the point where adding workers stops helping
+
+The cinema expects 400 hold attempts per second. Start with a deliberately simple model. Each worker can process 150 attempts per second. Every attempt needs a write and the database handles 360 writes per second. To finish, an attempt must pass through both stages. The smaller capacity sets the upper bound.
+
+| Workers | Worker capacity/s | Upper bound on completions/s | Unfinished work added each second at 400/s |
+| ---: | ---: | ---: | ---: |
+| 1 | 150 | 150 | 250 |
+| 2 | 300 | 300 | 100 |
+| 3 | 450 | 360 | 40 |
+| 4 | 600 | 360 | 40 |
+
+The third worker helps by 60 completions per second. The fourth buys room for a worker failure, but the shared write limit still prevents the service from keeping up. With no rejections and enough queue space, 40 unfinished attempts per second become 2,400 in a minute. A real system may reach its latency limit even sooner.
+
+**Change one assumption.** If only half the requests write and reads have spare capacity, the write stage could support 720 total requests per second at that mix. The three workers now constrain throughput. Check the operation mix before spending money on a database upgrade.
+
+## Try it yourself
+
+Save the code as `exercise.py` and run `python3 exercise.py` with Python 3 and its standard library. Predict the printed result before running it.
+
+```python
+def ceiling(workers, write_fraction):
+    return min(workers * 150, 360 / write_fraction)
+
+assert [ceiling(n, 1) for n in range(1, 5)] == [150, 300, 360, 360]
+assert ceiling(3, 0.5) == 450
+print(ceiling(4, 1))
+```
+
+<details>
+<summary>Expected result and experiment</summary>
+
+```text
+360.0
+```
+
+The expression divides the write budget by writes per request. It assumes a positive fraction, stable costs and perfectly balanced workers. Reduce the worker count by one during a simulated outage and compare both mixes.
+
+</details>
+
+**Connect it to the [implementation lab](../hands-on-labs/csharp/03-nginx-load-balancing/README.md).** Trace which worker receives each request. Equal distribution of request counts can still hide unequal work.
 
 ## Check your reasoning
 
@@ -66,5 +113,27 @@ Why can adding workers slow the database?
 Each worker may open a new pool of connections. More waiting transactions can hold locks longer and trigger retries. Cap total concurrency and measure completed work.
 
 </details>
+
+## Design review
+
+**If a larger server doubles memory, should it finish twice as many requests?**
+
+<details>
+<summary>Worked answer</summary>
+
+Only when memory pressure actually limits the original workload. Measure paging and time spent waiting for storage, then repeat the same arrival pattern. A lock on one seat can keep both configurations equally slow.
+
+</details>
+
+**How could adding a worker make a rollout less reliable?**
+
+<details>
+<summary>Worked answer</summary>
+
+Each new worker may open a full connection pool before the old worker stops. Budget connections for the temporary overlap, limit startup concurrency and watch acquisition time during deployment.
+
+</details>
+
+[Continue to Latency and throughput](03-latency-and-throughput.md)
 
 [Further reading · Load balancing in the datacenter](https://sre.google/sre-book/load-balancing-datacenter/)

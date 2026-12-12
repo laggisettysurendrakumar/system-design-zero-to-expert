@@ -2,6 +2,8 @@
 
 [Previous reading](../01-foundations/03-latency-and-throughput.md) · [Module](README.md)
 
+**Learning goal** · Recognize a network partition, explain its consequences for reads and choose which promises to keep during an outage.
+
 ## What it means
 
 The **CAP theorem** describes a limit on systems that keep copies of data on different machines. A copy is a *replica*. The three letters describe precise promises or conditions.
@@ -62,6 +64,47 @@ No. A clock can date information that arrived. It cannot tell B that milk was ad
 
 </details>
 
+## Work through a three-replica failure
+
+The cinema keeps three copies of its booking record. East can reach Central. West can only reach local users. Assume an established leader in East and a protocol requiring two replicas to commit a write. West saw A1 free before the split.
+
+| Time | East and Central | West |
+| --- | --- | --- |
+| 10:00 | All copies agree that A1 is free | A1 free |
+| 10:01 | Link to West fails | Local service still runs |
+| 10:02 | Both acknowledge Mira’s booking | No message arrives |
+| 10:03 | Mira opens another screen | Her request reaches West |
+
+A leader that still has the authority to commit can complete the sale on the majority side. West cannot prove that its local view is current. For a seat preview it can label that view as potentially stale. For a guaranteed ownership check it must obtain authoritative evidence or withhold the result.
+
+**Why two votes?** Every pair chosen from three members shares at least one member with every other pair. This overlap is useful to a consensus protocol. It needs rules for elections, ordering and recovery too. Simply asking two servers for an answer does not establish a safe leader.
+
+## Try it yourself
+
+Save the code as `exercise.py` and run `python3 exercise.py` with Python 3 and its standard library. Predict the printed result before running it.
+
+```python
+from itertools import combinations
+
+pairs = list(combinations(["East", "Central", "West"], 2))
+assert all(set(a) & set(b) for a in pairs for b in pairs)
+reachable = {"East", "Central"}
+print([pair for pair in pairs if set(pair) <= reachable])
+```
+
+<details>
+<summary>Expected result and experiment</summary>
+
+```text
+[('East', 'Central')]
+```
+
+Change reachable to just West. No pair remains. The program tests membership and overlap only. It models neither message ordering nor the validity of an elected leader.
+
+</details>
+
+**Connect it to the [implementation lab](../hands-on-labs/csharp/10-postgres-replication/README.md).** Compare a primary with its follower. Explain which observations show lag and what additional evidence would be needed to claim a network partition.
+
 ## Check your reasoning
 
 A designer proposes merging reservations by latest timestamp when the link heals. Which promise is at risk?
@@ -83,5 +126,27 @@ Can preallocating 50 tickets to each region avoid coordination?
 For interchangeable tickets the sum can stay within 100 if allocations are durable and never double-spent. A region may exhaust its share while the other has spare tickets. Named seats need distinct ownership.
 
 </details>
+
+## Design review
+
+**Does a five-second timeout satisfy CAP availability?**
+
+<details>
+<summary>Worked answer</summary>
+
+A timeout bounds the user’s wait, but the requested operation still lacks a valid result. CAP availability concerns eventual completion even during an indefinite partition.
+
+</details>
+
+**What should happen when West reconnects?**
+
+<details>
+<summary>Worked answer</summary>
+
+Catch up from committed history and verify the applied position before routing freshness-sensitive traffic back. Never reissue a previously uncertain purchase without first resolving its operation ID.
+
+</details>
+
+[Continue to PACELC and architectural trade-offs](05-pacelc-and-architectural-trade-offs.md)
 
 [Further reading · Daniel Abadi on PACELC](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf)

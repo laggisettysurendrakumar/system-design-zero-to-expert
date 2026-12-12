@@ -2,6 +2,8 @@
 
 [Previous reading](../01-foundations/06-back-of-the-envelope-estimation.md) · [Module](README.md)
 
+**Learning goal** · Turn a product sentence into observable behavior, a measurable target and a rule for handling an ambiguous outcome.
+
 ## What it means
 
 A **requirement** is a statement of what a system must deliver or respect. A **functional requirement** defines what action is possible, who can take it and what result follows. A **non-functional requirement** describes a quality or constraint on that behavior, such as response time under load, how much data loss is acceptable or how long records must be kept.
@@ -25,9 +27,11 @@ Define a service objective for valid requests in the launch region. For example,
 An application timer alone cannot enforce expiry if a worker restarts. Store expiry durably and check it during the atomic claim. Decide what happens if payment completes just after expiry before implementing a callback.
 
 ```mermaid
-flowchart LR
-    A["Buyer intent"] --> B["Hold contract"]
-    B --> C["Acceptance tests"]
+stateDiagram-v2
+    [*] --> Held
+    Held --> Cancelled: Owner cancels before expiry
+    Held --> Confirmed: Payment succeeds before expiry
+    Held --> Expired: Deadline reached
 ```
 
 ## Turn a vague file-upload request into acceptance tests
@@ -44,6 +48,50 @@ Run three tests. Submit a small valid PDF and retrieve it by ID. Submit a 6 MB f
 Define the start and end events, traffic mix, file sizes, network boundary and handling of failed attempts. A server timer that starts after the body arrives excludes the employee’s upload time.
 
 </details>
+
+## Write a test that two teams interpret the same way
+
+“Let buyers cancel quickly” leaves the hardest details undecided. Ask when a cancellation takes effect, who may request it and which clock decides the deadline. Suppose the product owner permits the owner to cancel a held seat strictly before expiry. Confirmation and cancellation must compete for one state change.
+
+| Starting state | Action | Expected result |
+| --- | --- | --- |
+| Held, one second remaining | Owner cancels | Release the seat and record cancellation |
+| Held, exactly at expiry | Owner cancels | Report expired |
+| Already confirmed | Owner cancels a hold | Reject the transition and direct the buyer to the refund policy |
+| Already cancelled | Owner repeats cancellation | Return the previous cancellation outcome |
+
+For the quality target, start the clock when the gateway receives the request and stop when the complete response leaves it. Include timeouts. At 100 eligible requests per second for ten minutes, a 99% timely-result target permits 600 late or missing responses out of 60,000. Measure authorization and state correctness independently. A timing allowance never authorizes a wrong cancellation.
+
+If payment confirmation and cancellation arrive together, an atomic check of the stored state must select a winner. Rechecking the screen before clicking cannot enforce that rule.
+
+## Try it yourself
+
+Save the code as `exercise.py` and run `python3 exercise.py` with Python 3 and its standard library. Predict the printed result before running it.
+
+```python
+def cancel(state, now, expiry):
+    if state != "held":
+        return state
+    return "cancelled" if now < expiry else "expired"
+
+assert cancel("held", 299, 300) == "cancelled"
+assert cancel("held", 300, 300) == "expired"
+assert cancel("confirmed", 299, 300) == "confirmed"
+print(cancel("cancelled", 301, 300))
+```
+
+<details>
+<summary>Expected result and experiment</summary>
+
+```text
+cancelled
+```
+
+Change the strict comparison to include the boundary and watch the expiry test fail. This function checks policy for an already authorized owner. A database transaction must enforce the rule against concurrent writers.
+
+</details>
+
+**Connect it to the [implementation lab](../hands-on-labs/csharp/01-rest-api/README.md).** Locate the five-minute hold lifetime and its expiry check. Write a boundary test for an instant just before expiry and one exactly at expiry.
 
 ## Check your reasoning
 
@@ -66,5 +114,27 @@ Which requirement can we relax under load?
 Defer recommendations or reduce image quality. Preserving unique ownership protects a business invariant. Agree with product owners on what a degraded success looks like.
 
 </details>
+
+## Design review
+
+**Which requirement is missing from “allow cancellation within five minutes”?**
+
+<details>
+<summary>Worked answer</summary>
+
+Define when the interval starts, which clock is authoritative, whether the boundary is inclusive and whether a confirmed ticket can be cancelled under the same rule.
+
+</details>
+
+**What if the database commits but the client sees a timeout?**
+
+<details>
+<summary>Worked answer</summary>
+
+Record a durable result keyed to the operation. A retry should retrieve the prior outcome. Count the original timeout against the latency objective even if recovery succeeds.
+
+</details>
+
+[Continue to Capacity planning](08-capacity-planning.md)
 
 [Further reading · Service level objectives](https://sre.google/sre-book/service-level-objectives/)
