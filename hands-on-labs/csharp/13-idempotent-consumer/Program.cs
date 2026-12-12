@@ -53,13 +53,20 @@ try
     Check(await Points(account) == 30, "failed transaction affected balance");
     Check(await Apply(aborted) && await Points(account) == 37, "retry must succeed after marker rollback");
 
+    var afterEffect = new Award("event-d", account, 11);
+    var afterEffectFailed = false;
+    try { await Apply(afterEffect, failBeforeCommit: true); }
+    catch (SyntheticFailure) { afterEffectFailed = true; }
+    Check(afterEffectFailed && await Points(account) == 37, "uncommitted balance update must roll back");
+    Check(await Apply(afterEffect) && await Points(account) == 48, "both pending effects must be recoverable by retry");
+
     try
     {
         await Apply(firstAward with { Points = 999 });
         throw new InvalidOperationException("Reused ID with conflicting content was accepted.");
     }
     catch (ConflictingEvent) { Console.WriteLine("Mismatched payload rejected."); }
-    Check(await Points(account) == 37, "mismatched event changed points");
+    Check(await Points(account) == 48, "mismatched event changed points");
     Console.WriteLine("Verified redelivery, competing attempts, rollback/retry, and identity conflicts.");
 
     async Task<(Award Award, ulong Tag, bool Redelivered)> Receive()
@@ -80,7 +87,7 @@ try
 }
 finally { await Sql($"DROP SCHEMA {schema} CASCADE"); }
 
-async Task<bool> Apply(Award award, bool failAfterClaim = false)
+async Task<bool> Apply(Award award, bool failAfterClaim = false, bool failBeforeCommit = false)
 {
     await using var conn = await db.OpenConnectionAsync(token);
     await using var tx = await conn.BeginTransactionAsync(IsolationLevel.ReadCommitted, token);
@@ -115,6 +122,7 @@ async Task<bool> Apply(Award award, bool failAfterClaim = false)
     effect.Parameters.AddWithValue("account", award.Account);
     effect.Parameters.AddWithValue("points", award.Points);
     await effect.ExecuteNonQueryAsync(token);
+    if (failBeforeCommit) throw new SyntheticFailure();
     await tx.CommitAsync(token);
     return true;
 }

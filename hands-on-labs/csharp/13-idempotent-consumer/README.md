@@ -16,7 +16,7 @@ The console verifies actual broker redelivery, one durable effect for two overla
 2. In a PostgreSQL transaction, it attempts to insert the event ID in a table with a unique primary key. A competing insertion cannot get a second claim to the same ID. A duplicate compares the committed payload fields.
 3. If the event is new, update the balance and commit the marker with the business effect. The injected failure occurs after the marker but before the effect; transaction disposal rolls it back, and the subsequent retry can apply it.
 4. Acknowledge the broker only after the transaction has completed. The test explicitly requeues after commit to recreate the business state left by an ack loss. It demonstrates broker redelivery, not crash recovery of the broker.
-5. The final balance is 37: 10 for the first event, 20 for the second, and 7 for the recovered event. Delivery duplicates do not count as new awards.
+5. The final balance is 48: 10 and 20 for the first two events, then 7 and 11 for the recovered events. Delivery duplicates do not count as new awards.
 
 ## 3. Know the boundary
 
