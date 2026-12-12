@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-201 of 207 follow-up chapters upgraded, 6 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [10/15 Distributed Job Scheduler](10-classic-system-designs/15-distributed-job-scheduler.md).
+**207 of 207 follow-up chapters upgraded, 0 remaining.** Together with the [reference chapter](01-foundations/01-scalability-availability-and-reliability.md), the course contains 208 numbered lessons. Start with the [course guide](README.md) or choose a [case study](10-classic-system-designs/README.md). The checklist records publication, not your personal study progress.
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -207,24 +207,16 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [12-e-commerce-platform](10-classic-system-designs/12-e-commerce-platform.md)
 - [x] [13-ticket-booking-system](10-classic-system-designs/13-ticket-booking-system.md)
 - [x] [14-online-banking-system](10-classic-system-designs/14-online-banking-system.md)
+- [x] [15-distributed-job-scheduler](10-classic-system-designs/15-distributed-job-scheduler.md)
+- [x] [16-api-gateway](10-classic-system-designs/16-api-gateway.md)
+- [x] [17-centralized-logging-platform](10-classic-system-designs/17-centralized-logging-platform.md)
+- [x] [18-distributed-cache](10-classic-system-designs/18-distributed-cache.md)
+- [x] [19-feature-flag-management](10-classic-system-designs/19-feature-flag-management.md)
+- [x] [20-rag-application](10-classic-system-designs/20-rag-application.md)
 
-Topics 67–72 include Python experiments verified against expected output.
+## Verification scope
 
-Topics 73–82 include Python experiments verified against expected output.
-
-Topics 83–88 include Python experiments verified against expected output.
-
-Topics 89–94 include Python experiments verified against expected output.
-
-Topics 95–100 include Python experiments verified against expected output.
-
-Topics 101–201 include Python experiments verified against expected output.
-
-Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
-
-Traffic & Delivery 01–17 include seventeen Python simulations checked against their expected output. These model routing, caching and admission decisions and do not benchmark a live proxy.
-
-Networking 01–21 include 21 offline experiments checked against their expected output. Timing and traffic figures are illustrative. Protocol interoperability and rendered diagrams require separate review.
+All 208 numbered lessons include a Python experiment with expected output, a Mermaid diagram and expandable answers. The 20 case studies include high-level and low-level designs, illustrative cost estimates and scaling stages. The experiments model specific decisions. They do not establish production capacity, service guarantees or live provider prices.
 
 ## Repeatable checks
 

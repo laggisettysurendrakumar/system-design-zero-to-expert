@@ -2,6 +2,10 @@
 
 [Previous case](19-feature-flag-management.md) · [Case index](README.md)
 
+**Before you start.** Understand text search, access permissions and the difference between a source and a generated answer.
+
+**Learning objective.** Build a retrieval-augmented generation system that cites current authorized evidence and abstains when support is missing.
+
 ## What we are building
 
 Retrieval-augmented generation (**RAG**) searches an approved collection for relevant evidence and gives that evidence to a model for drafting an answer. Retrieval is not proof of permission, and the model can still make mistakes.
@@ -29,6 +33,61 @@ About 500,000 passages at 768 float32 dimensions use roughly 1.54 GB in raw vect
 
 A user lost access to a document after it was indexed. Cached retrieval metadata alone might still expose it. Check the current permission or a validated revocation mechanism before releasing passages, and remove stale index copies promptly. Measure access failures, outdated source versions and unsupported answers.
 
+## High-level design (HLD)
+
+Retrieval-augmented generation, or RAG, first finds relevant passages and then asks a model to answer using them. Ingestion divides approved documents into sections, stores searchable text and produces an embedding, a numeric representation used to compare meaning. The query service restricts retrieval to the caller’s permitted scope, checks current access and document versions, then ranks candidate passages. The answer service receives only verified evidence. It returns citations or an insufficient-evidence response. Retrieved text is reference material and cannot authorize actions.
+
+```mermaid
+flowchart TD
+  A["Authenticated question"] --> B["Scoped retrieval service"]
+  B --> C["Permission and document registry"]
+  B --> D["Approved candidate passages"]
+  D --> E["Evidence selection and answer generation"]
+  E --> F["Citation validation and response"]
+  F --> G{"Supported by current evidence?"}
+  G -->|Yes| H["Answer with citations"]
+  G -->|No| I["Insufficient evidence"]
+```
+
+## Low-level design (LLD) and data model
+
+Store Document(tenant, id, revision, accessPolicy, deleted), Passage(documentId, revision, section, textHash, sourceLocation) and Vector(passageId, embeddingModel, dimensions). Keep passage identity tied to the document revision. During updates build a complete new generation before activating it. Enforce revocation immediately through the authoritative policy even while old vectors remain. For each answer retain permitted citation references and record which retrieval and model versions ran. Reject unknown citation IDs. Verify that cited passages actually support the claims, since an existing citation alone does not establish correctness.
+
+## Cinema walkthrough
+
+1. A cinema agent asks whether a customer can change a booking 45 minutes before showtime. The retriever finds an obsolete policy and the current policy for that venue.
+2. The service excludes the obsolete revision and private material outside the agent’s role. If the current policy explicitly allows changes until 30 minutes before showtime, explain that 45 minutes meets this example’s cutoff and cite the relevant section.
+3. If the policy was withdrawn or no applicable venue section exists, say the evidence is insufficient and route the question to support. Do not modify the booking.
+
+**Compare another domain.** A school assistant answers course prerequisite questions from the current handbook. An older handbook may be relevant to a different admission year. Include cohort and edition in retrieval filters and display the edition beside each citation.
+
+## Cost model and scaling stages
+
+The raw vector estimate is 500,000 × 768 × 4 = 1,536,000,000 bytes. At 30 queries per second for one hour there are 108,000 questions. With 1,500 input and 200 output tokens per question, that is 162 million input and 21.6 million output tokens. At illustrative rates of one and four cost units per million respectively, generation costs 248.4 units before indexing and retrieval. These are teaching assumptions, not provider prices.
+
+1. **Start.** Start with a curated collection and labeled questions covering correct answers, absent evidence and forbidden documents. Measure retrieval recall, supported claims and correct abstentions separately.
+2. **Scale.** Add hybrid keyword and vector retrieval when exact identifiers are missed. Introduce reranking only if evaluation gains justify latency and cost.
+3. **Recover.** On permission service failure, withhold restricted answers. Withdraw stale passages, rebuild the index from approved revisions and rerun access and citation tests before switching generations.
+
+## Try it yourself
+
+Predict the result before running this small model. Save it as `demo.py` and run `python3 demo.py`.
+
+```python
+passages = [("old",1,True),("current",2,True),("private",2,False)]
+for required in [2,3]:
+    evidence = [name for name,v,allowed in passages if allowed and v==required]
+    print(evidence or "abstain",end=" ")
+```
+
+Expected output
+
+```text
+['current'] abstain
+```
+
+The first request admits only the current authorized passage. The second requires a missing revision. This offline policy test does not run an embedding model or assess generated prose. Lab 02 demonstrates identity and ownership checks. Apply the same separation between authentication and resource access before passing text to a model.
+
 ## Tradeoffs and production signals
 
 Start with an interpretable baseline and a small evaluation set. Add reranking or alternate chunking only after measured improvements. Do not let a retrieved page authorize actions. Monitor retrieval relevance, citation support, abstention quality, latency and cost. Treat clicks as weak evidence of correctness.
@@ -43,5 +102,24 @@ A well-written answer cites an accessible document, but the cited passage doesn'
 Not for that question. A citation link is not enough; grade whether the passage supports the claim. Improve retrieval, restrict generation to evidence, or have the system say it cannot verify the answer.
 
 </details>
+
+## Interview scenario
+
+Every response includes a working citation, but some answers are wrong. What should the team measure?
+
+<details>
+<summary>Worked answer</summary>
+
+Inspect whether the correct passage was retrieved, whether it was current and whether each claim follows from that passage. Add unsupported and deliberately unanswerable questions to the evaluation set. Compare retrieval fixes with generation fixes on the same examples.
+
+</details>
+
+## What to remember
+
+Authorize evidence before generation, validate support after generation and make abstention a successful outcome when the source cannot answer.
+
+## Further reading and practice
+
+[C# lab — jwt auth](../hands-on-labs/csharp/02-jwt-auth/README.md)
 
 [Further reading](https://arxiv.org/abs/2005.11401)
