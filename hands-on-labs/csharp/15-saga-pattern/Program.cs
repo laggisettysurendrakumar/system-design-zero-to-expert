@@ -33,9 +33,20 @@ try
         saga = new DemoSaga(inventory, payment, schema);
         Check(await saga.Run("recover-release", false) == "compensated" && await saga.Remaining() == 1, "resuming must not release twice");
 
-        Check(await saga.Run("last-unit", true) == "confirmed" && await saga.Remaining() == 0, "consume last unit");
+        await MustInterrupt(saga.Run("last-unit", true, "after-payment"));
+        Check(await saga.State("last-unit") == "held" && await saga.Remaining() == 0 &&
+            await saga.HasPayment("last-unit"), "the payment decision committed before the checkpoint");
+        saga = new DemoSaga(inventory, payment, schema);
+        Check(await saga.Run("last-unit", true) == "confirmed" && await saga.Remaining() == 0,
+            "resume using the recorded approval without taking stock again");
+        try
+        {
+            await saga.Run("last-unit", false);
+            throw new InvalidOperationException("Changed request should have been rejected.");
+        }
+        catch (ConflictingOrder) { Console.WriteLine("Existing order identity rejected changed input."); }
         Check(await saga.Run("sold-out", true) == "sold-out" && !await saga.HasPayment("sold-out"), "do not call payment without stock");
-        Console.WriteLine("Saga verified: confirmation, compensation, two restart boundaries, idempotent stock and sold-out handling.");
+        Console.WriteLine("Saga verified: confirmation, compensation, three coordinator-recovery boundaries, idempotent stock and sold-out handling.");
     }
     finally { await LabSql.Exec(payment, $"DROP SCHEMA {schema} CASCADE"); }
 }
@@ -62,7 +73,7 @@ sealed class DemoSaga(NpgsqlDataSource inventory, NpgsqlDataSource payment, stri
             $"INSERT INTO {schema}.orders VALUES (@id, 'pending', @pay) ON CONFLICT DO NOTHING",
             ("id", id), ("pay", shouldPay));
         if (await LabSql.Read<bool>(inventory, $"SELECT should_pay FROM {schema}.orders WHERE id=@id", ("id", id)) != shouldPay)
-            throw new InvalidOperationException("Existing order identity was reused for a different input.");
+            throw new ConflictingOrder();
 
         var state = await State(id);
         if (state == "pending")
@@ -82,6 +93,7 @@ sealed class DemoSaga(NpgsqlDataSource inventory, NpgsqlDataSource payment, stri
             $"INSERT INTO {schema}.decisions VALUES (@id, @pay) ON CONFLICT DO NOTHING",
             ("id", id), ("pay", shouldPay));
         var approved = await LabSql.Read<bool>(payment, $"SELECT approved FROM {schema}.decisions WHERE id=@id", ("id", id));
+        Interrupt(stopAfter, "after-payment");
         if (approved)
         {
             await Set(id, "confirmed");
@@ -163,3 +175,4 @@ static class LabSql
 }
 
 sealed class SyntheticInterruption : Exception { }
+sealed class ConflictingOrder : Exception { }

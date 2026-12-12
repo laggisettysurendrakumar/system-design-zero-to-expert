@@ -10,7 +10,7 @@ Start with the [Saga Pattern lesson](../../../06-distributed-systems/13-saga-pat
 bash hands-on-labs/csharp/15-saga-pattern/check-local.sh
 ```
 
-The console asserts approval, compensation after a decline, repeated attempts, interruption immediately after a reserve or release commits, and sold-out behavior that avoids payment. The disposable fixture is cleaned up after the run.
+The console asserts approval, compensation after a decline, repeated attempts, interruption after a reserve, payment decision or release commits, and sold-out behavior that avoids payment. The disposable fixture is cleaned up after the run.
 
 ## 2. Follow the workflow and its evidence
 
@@ -18,7 +18,7 @@ The console asserts approval, compensation after a decline, repeated attempts, i
 2. The inventory transaction inserts an idempotent hold and checks the stock decrement. When stock is not available, rollback removes the provisional hold.
 3. The orchestrator checkpoints the hold, reads the separately committed payment fixture, and confirms only after approval. There is no transaction spanning both databases.
 4. A decline changes an unreleased hold and restores its unit in one atomic inventory statement. Repeating that release has no extra effect.
-5. An interruption can occur before the workflow writes its next state. The test creates a new coordinator object with no in-memory workflow state; it recovers using persisted data and the same step identities.
+5. An interruption can occur before the workflow writes its next state. The test creates a new coordinator object in the same process, not an OS process restart. With no in-memory workflow state, it recovers using persisted data and the same step identities.
 
 ## 3. Bound the claim
 

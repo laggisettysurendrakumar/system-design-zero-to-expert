@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-project="sd-course-outbox-check-$$"
+project="sd-course-saga-check-$$"
 compose() { docker compose -p "$project" "$@"; }
 cleanup() {
   rc=$?
