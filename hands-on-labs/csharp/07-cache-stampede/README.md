@@ -24,7 +24,7 @@ A failed assertion exits nonzero. No Redis, other containers or external service
 
 ## 2. Follow the implementation
 
-1. [Program.cs](Program.cs) uses a completion gate to hold all origin calls open. It does not assume a particular scheduling speed; all sixteen calls enter before the gate is released.
+1. [Program.cs](Program.cs) uses a completion gate to hold all origin calls open. A separate start gate releases sixteen tasks to contend for the empty cache. They all register their pending calls before the origin is allowed to return, within a bounded test deadline.
 2. On a cold read, [SingleFlightCache.cs](SingleFlightCache.cs) puts a lazy task into a per-key dictionary. Competing callers share the stored task. A different key gets an independent task.
 3. The loader rechecks the cache in case a previous fill completed after the first lookup. It sets the cache only after a successful source response.
 4. Waiting callers can time out or cancel independently. The shared loader has its own cancellation budget. Its source must honor cancellation for this bound to hold, as the fixture does.

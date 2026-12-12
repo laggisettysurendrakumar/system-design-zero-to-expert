@@ -33,8 +33,7 @@ internal sealed class SingleFlightCache(Func<string, CancellationToken, Task<str
         finally
         {
             // Compare identity as well as key so this completion cannot remove a different flight.
-            ((ICollection<KeyValuePair<string, Lazy<Task<string>>>>)_flights)
-                .Remove(new KeyValuePair<string, Lazy<Task<string>>>(key, self));
+            _flights.TryRemove(new KeyValuePair<string, Lazy<Task<string>>>(key, self));
         }
     }
 }

@@ -10,8 +10,21 @@ Console.WriteLine($"No coalescing: {count} callers -> {uncoordinated.Reads} orig
 
 var source = new ControlledCatalog();
 var cache = new SingleFlightCache(source.Read);
-var shared = Enumerable.Range(0, count).Select(_ => cache.Get("event")).ToArray();
-Check(source.Reads == 1, "same-key misses should share one origin read");
+using var registered = new SemaphoreSlim(0, count);
+var start = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+var shared = Enumerable.Range(0, count).Select(_ => Task.Run(async () =>
+{
+    await start.Task;
+    var pending = cache.Get("event");
+    registered.Release();
+    return await pending;
+})).ToArray();
+start.SetResult(true);
+using (var registrationDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(3)))
+{
+    for (var i = 0; i < count; i++) await registered.WaitAsync(registrationDeadline.Token);
+}
+Check(source.Reads == 1, "concurrently started same-key misses should share one origin read");
 source.Gate.SetResult(true);
 var replies = await Task.WhenAll(shared);
 Check(replies.All(x => x == "event-catalog"), "all callers should get the same value");
