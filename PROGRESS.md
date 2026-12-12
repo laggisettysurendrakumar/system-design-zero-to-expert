@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-109 of 207 follow-up chapters upgraded, 98 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/16 Retries](06-distributed-systems/16-retries.md).
+118 of 207 follow-up chapters upgraded, 89 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [07/01 Synchronous vs Asynchronous Communication](07-messaging-and-async/01-synchronous-vs-asynchronous.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -115,6 +115,15 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [13-saga-pattern](06-distributed-systems/13-saga-pattern.md)
 - [x] [14-choreography-vs-orchestration](06-distributed-systems/14-choreography-vs-orchestration.md)
 - [x] [15-idempotency](06-distributed-systems/15-idempotency.md)
+- [x] [16-retries](06-distributed-systems/16-retries.md)
+- [x] [17-exponential-backoff-and-jitter](06-distributed-systems/17-exponential-backoff-and-jitter.md)
+- [x] [18-deduplication](06-distributed-systems/18-deduplication.md)
+- [x] [19-distributed-locks](06-distributed-systems/19-distributed-locks.md)
+- [x] [20-split-brain-problems](06-distributed-systems/20-split-brain-problems.md)
+- [x] [21-clock-skew](06-distributed-systems/21-clock-skew.md)
+- [x] [22-logical-clocks](06-distributed-systems/22-logical-clocks.md)
+- [x] [23-network-partitions](06-distributed-systems/23-network-partitions.md)
+- [x] [24-transactional-outbox](06-distributed-systems/24-transactional-outbox.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -127,6 +136,8 @@ Topics 89–94 include Python experiments verified against expected output.
 Topics 95–100 include Python experiments verified against expected output.
 
 Topics 101–109 include Python experiments verified against expected output.
+
+Topics 110–118 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
