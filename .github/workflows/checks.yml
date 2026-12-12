@@ -155,3 +155,9 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: bash hands-on-labs/csharp/22-feature-flags/check-local.sh
+  csharp-k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/23-k6-load-testing/check-local.sh

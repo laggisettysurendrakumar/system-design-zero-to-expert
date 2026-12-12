@@ -24,4 +24,4 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Dockerizing microservices](csharp/20-docker-microservices/README.md).
 - [Kubernetes deployment](csharp/21-kubernetes-deployment/README.md).
 - [Feature flag management](csharp/22-feature-flags/README.md).
-- Load testing using k6.
+- [Load testing using k6](csharp/23-k6-load-testing/README.md).
