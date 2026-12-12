@@ -8,4 +8,4 @@ Run `python3 checks.py` for internal links, Markdown heading and fence checks, a
 
 ## Planned extensions and review
 
-Two runnable supplemental exercises are available. The first twelve of 23 runnable [C# labs](hands-on-labs/csharp/README.md) are published. See the [review handoff](IMPLEMENTATION-REVIEW.md). The other 11 labs, [four C# capstone implementations](capstone-projects/csharp/README.md), cloud comparisons and at least 168 further interview answers remain separate planned work. Module 02 already has a scenario assessment and 17 interview answers. Independent technical and learner review remains open.
+Two runnable supplemental exercises are available. The first thirteen of 23 runnable [C# labs](hands-on-labs/csharp/README.md) are published. See the [review handoff](IMPLEMENTATION-REVIEW.md). The other 10 labs, [four C# capstone implementations](capstone-projects/csharp/README.md), cloud comparisons and at least 168 further interview answers remain separate planned work. Module 02 already has a scenario assessment and 17 interview answers. Independent technical and learner review remains open.

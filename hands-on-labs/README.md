@@ -14,7 +14,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [PostgreSQL streaming replication with a C# probe](csharp/10-postgres-replication/README.md).
 - [Kafka producer and consumer in C#](csharp/11-kafka-producer-consumer/README.md).
 - [RabbitMQ message processing in C#](csharp/12-rabbitmq-processing/README.md).
-- Idempotent message consumers.
+- [Idempotent message consumer with RabbitMQ and PostgreSQL](csharp/13-idempotent-consumer/README.md).
 - Transactional Outbox Pattern.
 - Saga Pattern.
 - Circuit Breaker using Polly.

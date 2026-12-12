@@ -94,3 +94,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/12-rabbitmq-processing/check-local.sh
+  csharp-idempotent-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/13-idempotent-consumer/check-local.sh
