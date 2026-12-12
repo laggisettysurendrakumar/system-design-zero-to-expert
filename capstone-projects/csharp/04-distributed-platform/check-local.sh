@@ -95,9 +95,10 @@ write_pg() {
   "${k[@]}" -n "$ns" exec deploy/postgres -- psql -qAt -v ON_ERROR_STOP=1 -U postgres -d "$database" -c "$query"
 }
 wait_absent() {
-  local selector=$1 attempt
+  local selector=$1 attempt pods
   for ((attempt=0; attempt<60; attempt++)); do
-    [[ -z $("${k[@]}" -n source get pods -l "$selector" -o name) ]] && return 0
+    pods=$("${k[@]}" -n source get pods -l "$selector" -o name) || return 1
+    [[ -z "$pods" ]] && return 0
     sleep 1
   done
   return 1
@@ -193,4 +194,7 @@ rto=$(($(date +%s)-disaster))
 rpo=$(($disaster-$cutoff))
 printf 'Observed lab recovery: RTO=%ss (objective <=300s); backup cutoff age=%ss (objective <=150s).\n' "$rto" "$rpo"
 [[ "$rto" -le 300 && "$rpo" -le 150 ]]
-echo "PASS isolated restore: original order and stock recovered; post-cutoff witness absent"
+setup_gateway source
+probe source-witness
+[[ $(write_pg source inventory_lab "SELECT available FROM stock WHERE sku='train'") == 7 ]]
+echo "PASS isolated restore: original order and stock recovered; post-cutoff witness absent only from recovery"

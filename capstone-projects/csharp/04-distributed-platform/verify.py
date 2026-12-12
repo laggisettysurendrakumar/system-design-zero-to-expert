@@ -72,6 +72,8 @@ elif mode == "available":
 elif mode == "witness":
     assert place("after-cutoff", 1) == 202
     confirmed("after-cutoff")
+elif mode == "source-witness":
+    confirmed("after-cutoff")
 elif mode == "restored":
     confirmed("durable-1")
     assert request("/api/orders/after-cutoff", reader)[0] == 404
