@@ -10,7 +10,7 @@ Install Docker with Compose v2, Bash and Python 3. From the repository root:
 bash capstone-projects/csharp/03-event-driven-commerce/check-local.sh
 ```
 
-The script starts disposable dependencies and three independently running ASP.NET Core service processes from one .NET image. It uses loopback-only host ports, a unique Compose project and test data. No payment provider, email, external website or real account is contacted. Expect one PASS for rejected and approved order states, then one for actual delivery replay and the trace.
+The script starts disposable dependencies and three independently running ASP.NET Core service processes from one .NET image. It uses loopback-only host ports, a unique Compose project and image tag, and test data. No payment provider, email, external website or real account is contacted. Expect one PASS for rejected and approved order states, then one for actual delivery replay and the trace.
 
 ## 2. Walk through the chain
 

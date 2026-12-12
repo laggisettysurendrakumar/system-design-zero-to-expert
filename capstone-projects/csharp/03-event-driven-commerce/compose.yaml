@@ -1,5 +1,5 @@
 x-app: &app
-  image: course/commerce-lab:local
+  image: ${COMMERCE_IMAGE:-course/commerce-lab:local}
   depends_on:
     postgres: {condition: service_healthy}
     rabbit: {condition: service_healthy}
