@@ -1,0 +1,25 @@
+x-app: &app
+  image: course/container-lab:local
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [private]
+
+services:
+  catalog:
+    <<: *app
+    build: .
+    environment:
+      ROLE: catalog
+  booking:
+    <<: *app
+    environment:
+      ROLE: booking
+      CATALOG_URL: http://catalog:8080
+    ports:
+      - "127.0.0.1:${BOOKING_PORT:-5080}:8080"
+    depends_on:
+      - catalog
+
+networks:
+  private: {}

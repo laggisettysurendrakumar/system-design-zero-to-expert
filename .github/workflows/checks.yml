@@ -135,3 +135,8 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: bash hands-on-labs/csharp/19-opentelemetry-tracing/check-local.sh
+  csharp-docker-microservices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/20-docker-microservices/check-local.sh
