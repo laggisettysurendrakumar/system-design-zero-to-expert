@@ -52,26 +52,33 @@ static async Task Insert(NpgsqlConnection c, string id)
     await cmd.ExecuteNonQueryAsync();
 }
 
-static async Task<bool> Exists(NpgsqlConnection c, string id)
+static async Task<bool> Exists(NpgsqlConnection c, string id, CancellationToken cancellationToken = default)
 {
     await using var cmd = new NpgsqlCommand("SELECT EXISTS (SELECT 1 FROM public.markers WHERE id = @id)", c);
     cmd.Parameters.AddWithValue("id", id);
-    return (bool)(await cmd.ExecuteScalarAsync() ?? throw new InvalidOperationException("No marker lookup."));
+    return (bool)(await cmd.ExecuteScalarAsync(cancellationToken) ?? throw new InvalidOperationException("No marker lookup."));
 }
 
 static async Task AwaitMarker(NpgsqlConnection standby, string id)
 {
     var elapsed = Stopwatch.StartNew();
-    while (elapsed.Elapsed < TimeSpan.FromSeconds(15))
+    using var budget = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+    try
     {
-        if (await Exists(standby, id))
+        while (true)
         {
-            Console.WriteLine($"Standby observed {id} after {elapsed.ElapsedMilliseconds} ms of polling.");
-            return;
+            if (await Exists(standby, id, budget.Token))
+            {
+                Console.WriteLine($"Standby observed {id} after {elapsed.ElapsedMilliseconds} ms of polling.");
+                return;
+            }
+            await Task.Delay(100, budget.Token);
         }
-        await Task.Delay(100);
     }
-    throw new TimeoutException($"Standby did not observe {id} in the lab's polling budget.");
+    catch (OperationCanceledException error) when (budget.IsCancellationRequested)
+    {
+        throw new TimeoutException($"Standby did not observe {id} in the lab's polling budget.", error);
+    }
 }
 
 static void Check(bool condition, string explanation)
