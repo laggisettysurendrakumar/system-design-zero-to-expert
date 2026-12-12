@@ -38,3 +38,8 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: bash hands-on-labs/csharp/02-jwt-auth/check-local.sh
+  csharp-nginx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/03-nginx-load-balancing/check-local.sh
