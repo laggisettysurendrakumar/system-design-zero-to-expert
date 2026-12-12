@@ -10,7 +10,7 @@ Read the [indexing lesson](../../../04-databases-and-storage/08-indexing.md). Us
 bash hands-on-labs/csharp/08-postgres-indexing/check-local.sh
 ```
 
-Expect a baseline plan that includes `Seq Scan` and a second plan using `lab_bookings_customer_recent_idx`. Both must return the same 20 rows in the same order. Execution times are printed for observation, not used as a performance threshold. The Compose project is torn down on exit. The database is never published on a host port.
+Expect a baseline plan that includes `Seq Scan` and a second plan using `lab_bookings_customer_recent_idx`. Both must return the same 20 rows in the same order. Plan-root local buffer hits/reads and execution times are printed for observation, not used as a performance threshold. The Compose project is torn down on exit. The database is never published on a host port.
 
 ## 2. Explain the fixture and query
 

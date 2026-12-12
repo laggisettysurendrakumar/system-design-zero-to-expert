@@ -36,7 +36,8 @@ var after = await ReadRows();
 var indexed = await ReadPlan();
 Print("After", indexed);
 
-Assert(before.Count == 20 && before[0].Id == 199043, "fixture must return the expected recent rows");
+var expected = Enumerable.Range(0, 20).Select(n => 199043L - n * 1000L);
+Assert(before.Select(row => row.Id).SequenceEqual(expected), "fixture must return all twenty expected IDs in order");
 Assert(before.SequenceEqual(after), "indexing must preserve identities, timestamps, and order");
 Assert(indexed.Nodes.Any(n => n.Kind.Contains("Index", StringComparison.Ordinal)
     && n.Index == "lab_bookings_customer_recent_idx"), "planner should use our composite index");
@@ -67,8 +68,12 @@ async Task<Plan> ReadPlan()
     using var doc = JsonDocument.Parse(reader.GetString(0));
     var envelope = doc.RootElement[0];
     var root = envelope.GetProperty("Plan");
-    return new Plan(Collect(root).ToArray(), envelope.GetProperty("Execution Time").GetDouble());
+    return new Plan(Collect(root).ToArray(), envelope.GetProperty("Execution Time").GetDouble(),
+        LocalBlocks(root, "Local Hit Blocks"), LocalBlocks(root, "Local Read Blocks"));
 }
+
+static long LocalBlocks(JsonElement root, string name) =>
+    root.TryGetProperty(name, out var value) ? value.GetInt64() : 0;
 
 static IEnumerable<PlanNode> Collect(JsonElement node)
 {
@@ -85,6 +90,7 @@ static void Print(string label, Plan plan)
     Console.WriteLine($"{label}: {string.Join(" -> ", plan.Nodes.Select(n => n.Index is null ? n.Kind : $"{n.Kind} ({n.Index})"))}");
     foreach (var n in plan.Nodes.Where(n => n.RowsRemoved.HasValue))
         Console.WriteLine($"  {n.Kind} removed {n.RowsRemoved} rows by filter");
+    Console.WriteLine($"  Plan-root local buffers: {plan.LocalHits} hits, {plan.LocalReads} reads.");
     Console.WriteLine($"  Observed execution: {plan.Milliseconds:F3} ms (not an assertion)");
 }
 
@@ -94,4 +100,4 @@ static void Assert(bool check, string message)
 }
 
 sealed record PlanNode(string Kind, string? Index, long? RowsRemoved);
-sealed record Plan(PlanNode[] Nodes, double Milliseconds);
+sealed record Plan(PlanNode[] Nodes, double Milliseconds, long LocalHits, long LocalReads);
