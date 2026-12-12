@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using RabbitMQ.Client;
 using StackExchange.Redis;
@@ -24,9 +25,9 @@ if (args is ["inspect", var key] && ValidId(key))
     return 0;
 }
 
-if (args is not (["worker"] or ["worker-drain", _] or ["counts"] or ["publish", _, _]))
+if (args is not (["worker"] or ["worker-drain", _] or ["counts"] or ["peek-dead"] or ["publish", _, _]))
 {
-    Console.Error.WriteLine("publish <id> <welcome|reminder>; inspect <id>; counts; worker; worker-drain <max>");
+    Console.Error.WriteLine("publish <id> <welcome|reminder>; inspect <id>; counts; peek-dead; worker; worker-drain <max>");
     return 2;
 }
 var factory = new ConnectionFactory
@@ -70,6 +71,18 @@ try
         return 0;
     }
 
+    if (args is ["peek-dead"])
+    {
+        var item = await channel.BasicGetAsync(dead, autoAck: false, cancellationToken: token);
+        if (item is null) { Console.WriteLine("EMPTY"); return 0; }
+        var rejected = JsonSerializer.Deserialize<Notice>(item.Body.Span);
+        object? header = null;
+        item.BasicProperties.Headers?.TryGetValue("x-first-death-reason", out header);
+        var reason = header is byte[] bytes ? Encoding.UTF8.GetString(bytes) : header?.ToString();
+        await channel.BasicNackAsync(item.DeliveryTag, multiple: false, requeue: true, cancellationToken: token);
+        Console.WriteLine(JsonSerializer.Serialize(new { Notice = rejected, Reason = reason }));
+        return 0;
+    }
     var max = int.MaxValue;
     if (args[0] == "worker-drain")
     {

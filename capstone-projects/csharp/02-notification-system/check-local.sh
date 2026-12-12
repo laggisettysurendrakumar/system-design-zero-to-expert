@@ -43,6 +43,7 @@ for ((i=0; i<12; i++)); do
   sleep 0.2
 done
 [[ "$seen" == 'COUNTS 0 1' ]]
+run peek-dead >"$work/dead.json"
 run inspect notice-a >"$work/after.json"
 run inspect notice-b >"$work/second.json"
 python3 - "$work" <<'PY'
@@ -53,6 +54,7 @@ root = Path(sys.argv[1])
 before, after, second = [json.loads((root / name).read_text()) for name in ("before.json", "after.json", "second.json")]
 assert before == after and after["Notice"] == {"Id": "notice-a", "Template": "welcome"}
 assert second["Notice"] == {"Id": "notice-b", "Template": "reminder"}
+assert json.loads((root / "dead.json").read_text()) == {"Notice": {"Id": "notice-a", "Template": "reminder"}, "Reason": "rejected"}
 assert after["DeliveryId"] and second["DeliveryId"] and after["DeliveryId"] != second["DeliveryId"]
 print("PASS stopped-worker backlog, crash/redelivery, one unchanged inbox receipt, conflict isolated")
 PY

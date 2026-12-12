@@ -26,7 +26,7 @@ This ordering matters: acknowledging before the Redis write can lose a notificat
 
 ## 4. Run the outage drill
 
-The harness begins with both dependencies healthy and no worker. It publishes four envelopes, confirms the backlog, and inspects an empty inbox. One worker then writes the first receipt and intentionally exits with code 73 before acknowledgement. A fresh worker sees a broker-marked redelivery and drains pending deliveries. The test compares the first receipt before and after restart, verifies a second receipt, and checks the conflicting message went to the dead-letter queue. The test stops a worker, not the broker or Redis.
+The harness begins with both dependencies healthy and no worker. It publishes four envelopes, confirms the backlog, and inspects an empty inbox. One worker then writes the first receipt and intentionally exits with code 73 before acknowledgement. A fresh worker sees a broker-marked redelivery and drains pending deliveries. The test compares the first receipt before and after restart, verifies a second receipt, and peeks at the dead-letter queue to verify the exact conflicting payload and broker rejection reason. The test stops a worker, not the broker or Redis.
 
 ## 5. Try the learner commands
 
@@ -46,7 +46,7 @@ Expect `QUEUED practice-1`, `PENDING`, `DELIVERED practice-1`, then a JSON recei
 
 ## What is still missing for real notifications?
 
-The lab uses local credentials, a single broker, single Redis instance, a simple bounded CLI drain, and polling for classroom clarity. Production would use consumer prefetch and backpressure, authentication/TLS, higher availability, storage/retention policy, monitoring and controlled retries. Redis is configured for AOF and no eviction, but no test here proves Redis durability after host/disk loss. If a provider sends email and supports an idempotency key, propagate the stable ID and reconcile uncertain calls. If it does not, a Redis receipt alone cannot rule out a duplicate provider send.
+The lab uses local credentials, a single broker, single Redis instance, a simple bounded CLI drain, and polling for classroom clarity. Production would use consumer prefetch and backpressure, authentication/TLS, higher availability, storage/retention policy, monitoring and controlled retries. The local classic DLX republish is not lossless across broker failures; the test only verifies dead-letter routing with a healthy single broker. Redis is configured for AOF and no eviction, but no test here proves Redis durability after host/disk loss. If a provider sends email and supports an idempotency key, propagate the stable ID and reconcile uncertain calls. If it does not, a Redis receipt alone cannot rule out a duplicate provider send.
 
 **Practice:** Why is the inbox key not deleted after ACK? Because an earlier publisher retry can deliver the same logical notification again even after the first envelope is acknowledged. Keep a receipt for at least the retry/replay horizon that the system promises.
 
