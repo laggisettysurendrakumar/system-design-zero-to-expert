@@ -32,19 +32,19 @@ using (var producer = new ProducerBuilder<string, string>(new ProducerConfig
     }
 }
 
-var first = Take(group, commit: false);
-var replayed = Take(group, commit: true);
+var first = Take(group, "BookingConfirmed", commit: false);
+var replayed = Take(group, "BookingConfirmed", commit: true);
 Check(Same(first, replayed) && first.Kind == "BookingConfirmed", "uncommitted record should be repeated");
 
-var second = Take(group, commit: true);
+var second = Take(group, "ReceiptRequested", commit: true);
 Check(second.Kind == "ReceiptRequested" && second.Key == first.Key && second.Partition == first.Partition &&
     second.Offset == first.Offset + 1, "committed group should continue to the next record in the partition");
 
-var independent = Take($"course-analytics-{runId}", commit: false);
+var independent = Take($"course-analytics-{runId}", "BookingConfirmed", commit: false);
 Check(Same(independent, first), "a different group has its own offset");
 Console.WriteLine("Kafka checks passed: publish, uncommitted replay, committed progress, independent group.");
 
-Seen Take(string groupId, bool commit)
+Seen Take(string groupId, string expectedKind, bool commit)
 {
     using var consumer = new ConsumerBuilder<string, string>(new ConsumerConfig
     {
@@ -53,7 +53,8 @@ Seen Take(string groupId, bool commit)
         AutoOffsetReset = AutoOffsetReset.Earliest,
         EnableAutoCommit = false,
         EnableAutoOffsetStore = false,
-        AllowAutoCreateTopics = false
+        AllowAutoCreateTopics = false,
+        SocketTimeoutMs = 8_000
     }).Build();
     using var budget = new CancellationTokenSource(TimeSpan.FromSeconds(15));
     consumer.Subscribe(topic);
@@ -62,7 +63,8 @@ Seen Take(string groupId, bool commit)
         var record = consumer.Consume(budget.Token);
         var data = JsonSerializer.Deserialize<BookingEvent>(record.Message.Value)
             ?? throw new InvalidOperationException("Missing demo event.");
-        Check(record.Message.Key == data.BookingId, "validated event key before committing");
+        Check(record.Message.Key == data.BookingId && data.BookingId == "B-101" && data.Kind == expectedKind,
+            "validate the exact expected key and event kind before committing");
         // This lab validates and prints; a real consumer first persists its idempotent business effect.
         if (commit) consumer.Commit(record);
         Console.WriteLine($"Consumed {data.Kind}: partition {record.Partition.Value}, offset {record.Offset.Value}, commit={commit}");
