@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-82 of 207 follow-up chapters upgraded, 125 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/11 Cache Eviction](05-caching/11-cache-eviction.md).
+88 of 207 follow-up chapters upgraded, 119 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [05/17 Distributed Caching](05-caching/17-distributed-caching.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -88,10 +88,18 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [08-write-through](05-caching/08-write-through.md)
 - [x] [09-write-around](05-caching/09-write-around.md)
 - [x] [10-write-back](05-caching/10-write-back.md)
+- [x] [11-cache-eviction](05-caching/11-cache-eviction.md)
+- [x] [12-lru-lfu-and-fifo](05-caching/12-lru-lfu-and-fifo.md)
+- [x] [13-time-to-live](05-caching/13-time-to-live.md)
+- [x] [14-cache-invalidation](05-caching/14-cache-invalidation.md)
+- [x] [15-redis](05-caching/15-redis.md)
+- [x] [16-memcached](05-caching/16-memcached.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
 Topics 73–82 include Python experiments verified against expected output.
+
+Topics 83–88 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
