@@ -10,7 +10,7 @@ Read the [CQRS lesson](../../../08-architecture-patterns/10-cqrs.md). Use Docker
 bash hands-on-labs/csharp/17-cqrs/check-local.sh
 ```
 
-The console verifies that the seat command reaches version 1 while the query still shows 0; both stale and already-held commands fail; the projection catches up once; and duplicate or older versions cannot replace it.
+The console verifies that the seat command reaches version 1 while the query still shows 0; both stale and already-held commands fail; the projection catches up once; and duplicate or older versions cannot replace it. An injected failure after another seat update leaves no change event and still allows a retry at the original write version.
 
 ## 2. Follow the implementation
 

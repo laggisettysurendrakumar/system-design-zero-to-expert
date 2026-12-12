@@ -11,8 +11,8 @@ try
         CREATE TABLE {s}.changes (seat_id text NOT NULL, version integer NOT NULL,
             available boolean NOT NULL, PRIMARY KEY (seat_id, version));
         CREATE TABLE {s}.seat_map (seat_id text PRIMARY KEY, available boolean NOT NULL, version integer NOT NULL);
-        INSERT INTO {s}.seats VALUES ('A1', true, 0);
-        INSERT INTO {s}.seat_map VALUES ('A1', true, 0);
+        INSERT INTO {s}.seats VALUES ('A1', true, 0), ('A2', true, 0);
+        INSERT INTO {s}.seat_map VALUES ('A1', true, 0), ('A2', true, 0);
         """);
 
     var commands = new BookingCommands(db, s);
@@ -33,7 +33,14 @@ try
     Check(!await projection.Apply(changes[0]), "duplicate version must not update projection");
     Check(!await projection.Apply(new SeatCard("A1", true, 0)), "old data must not win");
     Check(await queries.Get("A1") == new SeatCard("A1", false, 1), "projected view caught up");
-    Console.WriteLine("CQRS checks passed: independent models, synthetic lag, guarded write, and versioned projection.");
+    var interrupted = false;
+    try { await commands.Hold("A2", expectedVersion: 0, interruptAfterUpdate: true); }
+    catch (SyntheticRollback) { interrupted = true; }
+    Check(interrupted && (await projection.ReadChanges()).Count == 1,
+        "interrupted authoritative update must not create a change");
+    Check(await commands.Hold("A2", expectedVersion: 0) == 1,
+        "the original version must still be writable after rollback");
+    Console.WriteLine("CQRS checks passed: independent models, synthetic lag, guarded write, rollback, and versioned projection.");
 }
 finally { await Execute($"DROP SCHEMA {s} CASCADE"); }
 
@@ -52,7 +59,7 @@ sealed record SeatCard(string Id, bool Available, int Version);
 
 sealed class BookingCommands(NpgsqlDataSource db, string schema)
 {
-    internal async Task<int?> Hold(string seat, int expectedVersion)
+    internal async Task<int?> Hold(string seat, int expectedVersion, bool interruptAfterUpdate = false)
     {
         await using var conn = await db.OpenConnectionAsync();
         await using var tx = await conn.BeginTransactionAsync();
@@ -64,6 +71,8 @@ sealed class BookingCommands(NpgsqlDataSource db, string schema)
         change.Parameters.AddWithValue("seat", seat);
         change.Parameters.AddWithValue("expected", expectedVersion);
         if (await change.ExecuteScalarAsync() is not int version) return null;
+
+        if (interruptAfterUpdate) throw new SyntheticRollback();
 
         await using var eventCmd = new NpgsqlCommand(
             $"INSERT INTO {schema}.changes VALUES (@seat, @version, false)", conn, tx);
@@ -110,3 +119,5 @@ sealed class Projection(NpgsqlDataSource db, string schema)
         return await cmd.ExecuteNonQueryAsync() == 1;
     }
 }
+
+sealed class SyntheticRollback : Exception { }
