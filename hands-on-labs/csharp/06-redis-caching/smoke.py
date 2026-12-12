@@ -17,6 +17,13 @@ def get(path):
         return response.status, json.load(response)
 
 
+if sys.argv[1] == "invalid":
+    code, result = get("/catalog/evt-11")
+    assert (code, result["servedFrom"], result["item"]["title"]) == (200, "source", "Example matinee")
+    assert get("/catalog/evt-11")[1]["servedFrom"] == "cache"
+    print("Incomplete cached JSON reloaded from origin and replaced.")
+    raise SystemExit(0)
+
 if sys.argv[1] == "down":
     assert get("/healthz")[0] == 200
     code, result = get("/catalog/evt-11")

@@ -10,7 +10,7 @@ Install Docker Compose v2, Bash and Python 3. From the repo root:
 bash hands-on-labs/csharp/06-redis-caching/check-local.sh
 ```
 
-The script builds the app, runs a real Redis container, and verifies miss, hit, five-second expiry, missing-record behavior and an origin fallback after Redis stops. The HTTP port is 5089, published on loopback only. The temporary Compose project is removed when the test exits.
+The script builds the app, runs a real Redis container, and verifies miss, hit, five-second expiry, missing-record behavior, repair of an incomplete cached value, and an origin fallback after an already-running Redis stops. The HTTP port is 5089, published on loopback only. The temporary Compose project is removed when the test exits.
 
 ## 2. Inspect two identical requests
 
@@ -26,9 +26,9 @@ The first response says `source`, the second `cache`, and the origin read count 
 ## 3. Follow the code
 
 1. [Program.cs](Program.cs) builds a bounded public key from the event ID and a versioned namespace. It reads a single, shared Redis connection.
-2. On a hit it returns the JSON value; unreadable data is treated as a miss. On a miss the application reads the synthetic origin. It fills Redis with a TTL only for a known event.
+2. On a hit it returns the JSON value; unreadable or incomplete data is treated as a miss. On a miss the application reads the synthetic origin. It fills Redis with a TTL only for a known event.
 3. The demo returns the path it served and its process-local origin read count. These fields are test diagnostics, not a suggested production response contract.
-4. If Redis is unavailable, the API can still consult the origin, but permits at most four simultaneous origin calls in this process. Beyond that it returns 503 rather than moving unlimited demand to the source. This is not a global limit across replicas.
+4. If Redis is unavailable, the API can still consult the origin, but permits at most four simultaneous origin calls in this process. Beyond that it returns 503 rather than moving unlimited demand to the source. This is not a global limit across replicas. The smoke test verifies one fallback after startup; it does not directly exercise saturation of all four slots or a cold start without Redis.
 5. [The black-box check](smoke.py) verifies the behavior through HTTP; [Compose](compose.yaml) keeps Redis on the private container network.
 
 ## 4. Know what this does not solve

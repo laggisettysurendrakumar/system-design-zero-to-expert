@@ -32,7 +32,8 @@ app.MapGet("/catalog/{id}", async Task<IResult> (string id, CancellationToken ca
         if (cached.HasValue)
         {
             var item = JsonSerializer.Deserialize<CatalogItem>(cached.ToString());
-            if (item is not null && item.Id == id)
+            if (item is not null && item.Id == id &&
+                !string.IsNullOrWhiteSpace(item.Title) && !string.IsNullOrWhiteSpace(item.Venue))
                 return Results.Ok(new CatalogResponse("cache", item, source.ReadCount));
         }
     }
