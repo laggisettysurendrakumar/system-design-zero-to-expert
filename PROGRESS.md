@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-128 of 207 follow-up chapters upgraded, 79 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [07/11 Azure Service Bus](07-messaging-and-async/11-azure-service-bus.md).
+138 of 207 follow-up chapters upgraded, 69 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/01 Monolithic Architecture](08-architecture-patterns/01-monolithic-architecture.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -134,6 +134,16 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [08-kafka-topics-partitions-brokers-and-groups](07-messaging-and-async/08-kafka-topics-partitions-brokers-and-groups.md)
 - [x] [09-event-streams](07-messaging-and-async/09-event-streams.md)
 - [x] [10-rabbitmq](07-messaging-and-async/10-rabbitmq.md)
+- [x] [11-azure-service-bus](07-messaging-and-async/11-azure-service-bus.md)
+- [x] [12-azure-event-hubs](07-messaging-and-async/12-azure-event-hubs.md)
+- [x] [13-backpressure](07-messaging-and-async/13-backpressure.md)
+- [x] [14-dead-letter-queues](07-messaging-and-async/14-dead-letter-queues.md)
+- [x] [15-message-ordering](07-messaging-and-async/15-message-ordering.md)
+- [x] [16-event-replay](07-messaging-and-async/16-event-replay.md)
+- [x] [17-poison-messages](07-messaging-and-async/17-poison-messages.md)
+- [x] [18-event-driven-architecture](07-messaging-and-async/18-event-driven-architecture.md)
+- [x] [19-message-schema-evolution](07-messaging-and-async/19-message-schema-evolution.md)
+- [x] [20-consumer-idempotency](07-messaging-and-async/20-consumer-idempotency.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -150,6 +160,8 @@ Topics 101–109 include Python experiments verified against expected output.
 Topics 110–118 include Python experiments verified against expected output.
 
 Topics 119–128 include Python experiments verified against expected output.
+
+Topics 129–138 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
