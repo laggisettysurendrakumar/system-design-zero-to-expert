@@ -16,9 +16,9 @@ Expect PASS lines for gateway authorization, a cross-service trace, outage isola
 
 ## 2. Start at the only public-facing boundary in the exercise
 
-[Program.cs](Program.cs) maps a deliberately short list of API routes. The gateway verifies a signed, time-bounded JWT, including issuer and audience. The test mints short-lived synthetic tokens through a local CLI in the running container. An anonymous request gets 401; a read token trying to create an order gets 403. A write token can submit a synthetic order and then a read token can observe its status. The gateway never sends the bearer token to the data services.
+[Program.cs](Program.cs) maps a deliberately short list of API routes. The gateway verifies a signed, time-bounded JWT, including issuer and audience. The test mints short-lived synthetic tokens through a local CLI in the running container. An anonymous request gets 401; a read token trying to create an order gets 403. A write token can submit a synthetic order and then a read token can observe its status. The implementation constructs fresh upstream requests without the bearer token. The live authorization smoke checks 401 and 403; it does not separately exercise expiry, wrong issuer/audience, or the 429 threshold.
 
-Routes use preconfigured service names, no arbitrary destination or redirects, bounded upstream waits, and a global per-gateway rate limit. It does not retry order writes automatically. When Inventory is scaled to zero, catalog reads fail with 503 while the Orders read still works; after Inventory returns, the catalog works again. Availability is a per-operation property, not a single green health flag.
+Routes use preconfigured service names, no arbitrary destination or redirects, bounded upstream waits, and a shared per-instance rate limit for authorized API calls (not ingress protection for anonymous traffic). It does not retry order writes automatically. When Inventory is scaled to zero, catalog reads fail with 503 while the Orders read still works; after Inventory returns, the catalog works again. Availability is a per-operation property, not a single green health flag.
 
 ## 3. Follow one request through the platform
 
@@ -34,10 +34,10 @@ The pipeline delivers to an ephemeral kind cluster, not to a public production e
 
 ## 5. Understand the restore gate
 
-1. Create and confirm a source order for two seats. Check outboxes and RabbitMQ queues are drained. Quiesce the three backend services so separate database backups share an application-consistent cutoff in this isolated experiment.
+1. Create and confirm a source order for two seats. Stop the gateway, check outboxes and RabbitMQ queues drain, stop all three backend services, wait for their actual pods to disappear and recheck the drain so separate database backups share an application-consistent cutoff in this isolated experiment.
 2. Take three real PostgreSQL backups using `pg_dump -Fc`. Resume the source, then create a second order to prove the original system has data newer than the backup. The first order is `durable-1`; the deliberately post-cutoff witness is `after-cutoff`.
 3. Build the recovery namespace with fresh broker, cache, credentials and empty target databases. Restore the database files using `pg_restore` before the backend services start. Point the verify step to the recovered gateway; do not modify the source.
-4. Assert the first order is confirmed and its payment record and stock movement agree. The post-cutoff order is intentionally absent. Neither RabbitMQ nor Redis is restored from backup: the queue was drained and the cache is reconstructible.
+4. Assert the first order is confirmed, and compare exact order, stock, hold and payment rows against the source cutoff. The post-cutoff order is intentionally absent. Neither RabbitMQ nor Redis is restored from backup: the queue was drained and the cache is reconstructible.
 
 **RTO objective:** 300 seconds from declaring the simulated outage to passing recovered-service and data checks. **Backup cutoff age objective:** at most 150 seconds before outage declaration; the post-cutoff witness illustrates potential data loss. These are real measurements for a tiny, controlled lab, not service-level promises or proof of zero loss under live writes. The credentials are rotated for the restored namespace rather than taken from the database backup.
 

@@ -74,7 +74,7 @@ apply_apps() {
 }
 setup_gateway() {
   local ns=$1 attempt port
-  if [[ -n "$pfpid" ]]; then kill "$pfpid"; wait "$pfpid" || true; fi
+  if [[ -n "$pfpid" ]]; then kill "$pfpid" 2>/dev/null || true; wait "$pfpid" || true; fi
   "${k[@]}" -n "$ns" port-forward --address 127.0.0.1 svc/gateway :8080 >"$work/forward.log" 2>&1 & pfpid=$!
   port=
   for ((attempt=0; attempt<40; attempt++)); do
@@ -94,28 +94,53 @@ write_pg() {
   local ns=$1 database=$2 query=$3
   "${k[@]}" -n "$ns" exec deploy/postgres -- psql -qAt -v ON_ERROR_STOP=1 -U postgres -d "$database" -c "$query"
 }
+wait_absent() {
+  local selector=$1 attempt
+  for ((attempt=0; attempt<60; attempt++)); do
+    [[ -z $("${k[@]}" -n source get pods -l "$selector" -o name) ]] && return 0
+    sleep 1
+  done
+  return 1
+}
+drained() {
+  local db queue_stats pending=0
+  queue_stats=$("${k[@]}" -n source exec deploy/rabbit -- rabbitmqctl -q list_queues name messages_ready messages_unacknowledged) || return 1
+  for db in orders_lab inventory_lab payments_lab; do
+    local count
+    count=$(write_pg source "$db" 'SELECT count(*) FROM outbox WHERE NOT sent') || return 1
+    pending=$((pending+count))
+  done
+  [[ "$pending" == 0 ]] &&
+    awk '$1 ~ /^course\.commerce\./ {n++; bad += $2+$3} END {exit !(n==3 && bad==0)}' <<<"$queue_stats"
+}
 quiesce() {
-  local attempt db queue_stats pending
+  local attempt
+  # Do not admit new writes while establishing the backup cutoff.
+  "${k[@]}" -n source scale deploy/gateway --replicas=0
+  wait_absent "app=gateway"
   for ((attempt=0; attempt<30; attempt++)); do
-    queue_stats=$("${k[@]}" -n source exec deploy/rabbit -- rabbitmqctl -q list_queues name messages_ready messages_unacknowledged)
-    pending=0
-    for db in orders_lab inventory_lab payments_lab; do
-      pending=$((pending + $(write_pg source "$db" 'SELECT count(*) FROM outbox WHERE NOT sent')))
-    done
-    if [[ "$pending" == 0 ]] && awk '$1 ~ /^course\.commerce\./ {n++; bad += $2+$3} END {exit !(n==3 && bad==0)}' <<<"$queue_stats"; then break; fi
+    if drained; then break; fi
     sleep 0.5
   done
   [[ "$attempt" -lt 30 ]]
   "${k[@]}" -n source scale deploy/orders deploy/inventory deploy/payments --replicas=0
-  for role in orders inventory payments; do
-    "${k[@]}" -n source rollout status "deploy/$role" --timeout=60s
-  done
+  wait_absent "app in (orders,inventory,payments)"
+  drained
 }
 resume() {
   "${k[@]}" -n source scale deploy/orders deploy/inventory deploy/payments --replicas=1
   for role in orders inventory payments; do
     "${k[@]}" -n source rollout status "deploy/$role" --timeout=90s
   done
+  "${k[@]}" -n source scale deploy/gateway --replicas=1
+  "${k[@]}" -n source rollout status deploy/gateway --timeout=90s
+}
+snapshot() {
+  local ns=$1
+  write_pg "$ns" orders_lab "SELECT id, quantity, decline, status FROM orders ORDER BY id" &&
+    write_pg "$ns" inventory_lab "SELECT id, quantity, state FROM holds ORDER BY id" &&
+    write_pg "$ns" inventory_lab "SELECT sku, available FROM stock ORDER BY sku" &&
+    write_pg "$ns" payments_lab "SELECT id, declined FROM payments ORDER BY id"
 }
 
 bootstrap source
@@ -141,6 +166,7 @@ probe available
 
 quiesce
 cutoff=$(date +%s)
+snapshot source >"$work/cutoff.tsv"
 for db in orders_lab inventory_lab payments_lab; do
   "${k[@]}" -n source exec deploy/postgres -- pg_dump -U postgres -Fc "$db" >"$work/$db.dump"
   [[ -s "$work/$db.dump" ]]
@@ -158,6 +184,8 @@ done
 apply_apps recovered
 setup_gateway recovered
 probe restored
+snapshot recovered >"$work/restored.tsv"
+diff -u "$work/cutoff.tsv" "$work/restored.tsv"
 [[ $(write_pg recovered inventory_lab "SELECT available FROM stock WHERE sku='train'") == 8 ]]
 [[ $(write_pg recovered payments_lab "SELECT declined FROM payments WHERE id='durable-1'") == f ]]
 [[ $(write_pg recovered payments_lab "SELECT count(*) FROM payments WHERE id='after-cutoff'") == 0 ]]
