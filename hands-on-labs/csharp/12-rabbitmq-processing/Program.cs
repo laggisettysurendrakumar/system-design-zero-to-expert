@@ -30,20 +30,22 @@ await publishing.QueueDeclareAsync(work, durable: true, exclusive: false, autoDe
     }, cancellationToken: token);
 
 await Publish("receipt-001", JsonSerializer.Serialize(new ReceiptJob("B-101")));
-var first = await Next(work);
+var first = await Next(worker, work);
 Check(first.BasicProperties.MessageId == "receipt-001" && !first.Redelivered, "first delivery should be new");
 await worker.BasicNackAsync(first.DeliveryTag, multiple: false, requeue: true, cancellationToken: token);
 
-var again = await Next(work);
+var again = await Next(worker, work);
 var decoded = JsonSerializer.Deserialize<ReceiptJob>(again.Body.Span);
 Check(again.Redelivered && again.BasicProperties.MessageId == "receipt-001" &&
     decoded?.BookingId == "B-101", "broker should redeliver the same job");
 await worker.BasicAckAsync(again.DeliveryTag, multiple: false, cancellationToken: token);
-Check(await worker.BasicGetAsync(work, autoAck: false, cancellationToken: token) is null,
-    "acknowledged work queue should be empty");
+await worker.CloseAsync(cancellationToken: token);
+await using var verifier = await connection.CreateChannelAsync(cancellationToken: token);
+Check(await verifier.BasicGetAsync(work, autoAck: false, cancellationToken: token) is null,
+    "an acknowledged delivery must stay gone when the original channel closes");
 
 await Publish("receipt-bad", "not-json-demo");
-var malformed = await Next(work);
+var malformed = await Next(verifier, work);
 try
 {
     JsonSerializer.Deserialize<ReceiptJob>(malformed.Body.Span);
@@ -51,13 +53,13 @@ try
 }
 catch (JsonException)
 {
-    await worker.BasicNackAsync(malformed.DeliveryTag, multiple: false, requeue: false, cancellationToken: token);
+    await verifier.BasicNackAsync(malformed.DeliveryTag, multiple: false, requeue: false, cancellationToken: token);
 }
 
-var deadMessage = await Next(dead);
+var deadMessage = await Next(verifier, dead);
 Check(deadMessage.BasicProperties.MessageId == "receipt-bad", "permanent failure should reach DLQ");
 Check(Encoding.UTF8.GetString(deadMessage.Body.Span) == "not-json-demo", "DLQ should preserve fixture body");
-await worker.BasicAckAsync(deadMessage.DeliveryTag, multiple: false, cancellationToken: token);
+await verifier.BasicAckAsync(deadMessage.DeliveryTag, multiple: false, cancellationToken: token);
 Console.WriteLine("RabbitMQ checks passed: publisher confirmation, explicit requeue, manual ack, and dead-letter.");
 
 async Task Publish(string id, string body)
@@ -67,11 +69,11 @@ async Task Publish(string id, string body)
         Encoding.UTF8.GetBytes(body), token);
 }
 
-async Task<BasicGetResult> Next(string queue)
+async Task<BasicGetResult> Next(IChannel channel, string queue)
 {
     while (true)
     {
-        var delivery = await worker.BasicGetAsync(queue, autoAck: false, cancellationToken: token);
+        var delivery = await channel.BasicGetAsync(queue, autoAck: false, cancellationToken: token);
         if (delivery is not null) return delivery;
         await Task.Delay(100, token);
     }

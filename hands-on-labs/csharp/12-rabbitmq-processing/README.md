@@ -10,7 +10,7 @@ Read the [RabbitMQ lesson](../../../07-messaging-and-async/10-rabbitmq.md). Use 
 bash hands-on-labs/csharp/12-rabbitmq-processing/check-local.sh
 ```
 
-The console verifies four outcomes: the broker accepts a valid publish; the consumer explicitly requeues it and sees the same message ID with redelivery marked; it acknowledges the subsequent successful handling; a malformed fixture is rejected without requeue and appears in a dead-letter queue (DLQ). A bounded test budget prevents indefinite waiting.
+The console verifies four outcomes: the broker accepts a valid publish; the consumer explicitly requeues it and sees the same message ID with redelivery marked; it acknowledges the subsequent successful handling and checks that it is still gone after closing the delivery channel; a malformed fixture is rejected without requeue and appears in a dead-letter queue (DLQ). A bounded test budget prevents indefinite waiting.
 
 ## 2. Trace each boundary
 
@@ -22,7 +22,7 @@ The console verifies four outcomes: the broker accepts a valid publish; the cons
 
 ## 3. Explain the limits
 
-This single-node stack does not prove broker failover or recovery after data loss. The successful receipt processing is synthetic validation, not a durable external effect. A real worker should persist its idempotent effect before acknowledging and have an operational process for dead-letter inspection and safe replay. A long-lived production consumer often uses push delivery and a bounded prefetch; this lab uses polling so the redelivery order is completely reproducible.
+This single-node stack does not prove broker failover or recovery after data loss. The default classic-queue dead-letter path is not lossless under failure; this test shows routing into an available DLQ. The successful receipt processing is synthetic validation, not a durable external effect. A real worker should persist its idempotent effect before acknowledging and have an operational process for dead-letter inspection and safe replay. A long-lived production consumer often uses push delivery and a bounded prefetch; this lab uses polling so the redelivery order is completely reproducible.
 
 **Practice:** Why would an immediate ACK before sending a real receipt be unsafe? A crash after ACK could lose the work. A crash after sending but before ACK can repeat delivery, which calls for an idempotent outcome and reconciliation.
 
