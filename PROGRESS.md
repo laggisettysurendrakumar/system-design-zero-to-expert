@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-100 of 207 follow-up chapters upgraded, 107 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/07 Leader Election](06-distributed-systems/07-leader-election.md).
+109 of 207 follow-up chapters upgraded, 98 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [06/16 Retries](06-distributed-systems/16-retries.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -106,6 +106,15 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [04-causal-consistency](06-distributed-systems/04-causal-consistency.md)
 - [x] [05-read-your-writes](06-distributed-systems/05-read-your-writes.md)
 - [x] [06-quorum](06-distributed-systems/06-quorum.md)
+- [x] [07-leader-election](06-distributed-systems/07-leader-election.md)
+- [x] [08-consensus](06-distributed-systems/08-consensus.md)
+- [x] [09-raft](06-distributed-systems/09-raft.md)
+- [x] [10-paxos-intuition](06-distributed-systems/10-paxos-intuition.md)
+- [x] [11-distributed-transactions](06-distributed-systems/11-distributed-transactions.md)
+- [x] [12-two-phase-commit](06-distributed-systems/12-two-phase-commit.md)
+- [x] [13-saga-pattern](06-distributed-systems/13-saga-pattern.md)
+- [x] [14-choreography-vs-orchestration](06-distributed-systems/14-choreography-vs-orchestration.md)
+- [x] [15-idempotency](06-distributed-systems/15-idempotency.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -116,6 +125,8 @@ Topics 83–88 include Python experiments verified against expected output.
 Topics 89–94 include Python experiments verified against expected output.
 
 Topics 95–100 include Python experiments verified against expected output.
+
+Topics 101–109 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 

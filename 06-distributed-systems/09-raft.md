@@ -2,6 +2,10 @@
 
 [Previous lesson](08-consensus.md) · [Module index](README.md) · [Next lesson](10-paxos-intuition.md)
 
+**Before you start.** Read a pair of numbers in priority order.
+
+**Learning objective.** Evaluate Raft voting freshness and identify why a long log may lose.
+
 ## What it means
 
 **Raft** is a consensus protocol for keeping a replicated log in agreement despite some server crashes. It separates leader election, log replication, and safety rules. Its participants use numbered terms and a single leader per term under the protocol.
@@ -25,6 +29,40 @@ Picture one coordinator circulating numbered ledger entries. A new coordinator m
 
 In a five-node Raft cluster, losing two nodes can leave three available for progress under suitable communication. Losing three leaves no majority, so new entries cannot be committed by those two alone. Data may be durably stored on some nodes even when those nodes cannot currently make progress.
 
+## Decision walkthrough — Consider vote
+
+A cinema follower ends at term 6, index 90. Candidate A ends at term 5, index 100. Those ten extra positions do not compensate for the older last term. Candidate B ends at term 6, index 92 and passes the freshness test. This comparison uses the term of the last log entry, distinct from the term of the election. A voter must also check election term and its recorded vote. Persist voting state before replying so a restart cannot grant a second vote.
+
+```mermaid
+flowchart TD
+  A["Consider vote"] --> B{"New election and eligible fresh log?"}
+  B -->|Yes| C["Persist vote before granting"]
+  B -->|No| D["Inspect prior vote"]
+  D --> E{"Same valid request already granted?"}
+  E -->|Yes| C
+  E -->|No| F["Decline vote"]
+```
+
+**A second domain.** A replicated job scheduler must preserve confirmed assignments when leadership changes. A new leader reconciles conflicting uncommitted suffixes before relying on followers for new commitments. Keep external job IDs stable across retries.
+
+## Try it yourself
+
+Predict the result before running this small model. Save it as `demo.py` and run `python3 demo.py`.
+
+```python
+local = (6,90)
+candidates = [(5,100),(6,89),(6,92),(7,80)]
+print([last >= local for last in candidates])
+```
+
+Expected output
+
+```text
+[False, False, True, True]
+```
+
+Python compares tuple fields from left to right. These are freshness results only. Lab 10 shows a standby log catching up. It does not run a Raft election.
+
 ## Design tradeoffs and production signals
 
 Use a mature implementation. Tune timeouts based on observed delays, and assess durability, persistent storage and reconfiguration. Linearizable reads require a verified read mechanism beyond reading any follower's local store. Track durable log progress, apply lag, failed elections and commit latency.
@@ -39,5 +77,24 @@ A follower has appended the latest reservation entry. Can it immediately tell a 
 Not solely from appending it. The entry may not be committed or applied, and application can reject a conflicting claim. Read replies also require their own freshness mechanism.
 
 </details>
+
+## Interview scenario
+
+Can a leader directly commit an older-term entry just because it now appears on three of five nodes?
+
+<details>
+<summary>Worked answer</summary>
+
+Raft’s leader advances commitment by counting replicas for an entry in its current term. Once that entry commits, the preceding log prefix commits with it. Counting an older entry alone can be unsafe.
+
+</details>
+
+## What to remember
+
+Compare last entry term before index and distinguish election eligibility from commitment.
+
+## Further reading and practice
+
+[C# lab — postgres replication](../hands-on-labs/csharp/10-postgres-replication/README.md)
 
 [Primary reading](https://raft.github.io/raft.pdf)

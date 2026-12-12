@@ -2,6 +2,10 @@
 
 [Previous lesson](11-distributed-transactions.md) · [Module index](README.md) · [Next lesson](13-saga-pattern.md)
 
+**Before you start.** Distinguish preparing a change from committing it.
+
+**Learning objective.** Choose the safe action for a participant that has voted yes but lacks a final decision.
+
 ## What it means
 
 **Two-phase commit (2PC)** coordinates one commit or abort decision across participating resources. In **prepare**, the coordinator asks whether each participant can commit. A yes vote means the participant records enough state to finish later. In the decision phase, the coordinator records and tells participants the outcome.
@@ -25,6 +29,40 @@ Two venue offices prepare related bookings before a coordinator says “complete
 
 Both resources prepared. The coordinator records commit and sends it to A, then crashes before B sees it. B may remain in doubt and hold resources. On recovery, the coordinator reads the durable decision and tells B to commit. B guessing abort would break atomicity.
 
+## Decision walkthrough — Recover prepared participant
+
+Two cinema databases manage seats and vouchers. Both prepare. The voucher database can no longer unilaterally spend that voucher elsewhere. If the coordinator stops after recording commit, a waiting participant must recover the recorded decision. A missing reply cannot distinguish that situation from an undecided transaction. At 20 new prepared transactions per second, a 30-second interruption could leave 600 waiting if intake continues. Bound new work and inspect the oldest prepared transaction first.
+
+```mermaid
+flowchart TD
+  A["Recover prepared participant"] --> B{"Durable final decision known?"}
+  B -->|Yes| C["Apply recorded outcome"]
+  B -->|No| D["Contact decision authority"]
+  D --> E{"Verified decision recovered?"}
+  E -->|Yes| C
+  E -->|No| F["Remain prepared and alert"]
+```
+
+**A second domain.** Two inventory ledgers transfer stock between depots. A prepared debit cannot guess abort while a credit might already have committed. A shared recovery procedure must identify both records by one transaction ID.
+
+## Try it yourself
+
+Predict the result before running this small model. Save it as `demo.py` and run `python3 demo.py`.
+
+```python
+def recover(decision):
+    return decision if decision in ("commit","abort") else "wait"
+print([recover(x) for x in [None,"commit","abort"]])
+```
+
+Expected output
+
+```text
+['wait', 'commit', 'abort']
+```
+
+The function models an already prepared participant. Before voting yes it could refuse the operation. Lab 15 shows a contrasting saga whose local actions have already committed when compensation begins.
+
 ## Design tradeoffs and production signals
 
 Use only with compatible resources, a durable coordinator and operational recovery procedures. Keep work short, monitor prepared transaction age and locks, and test failures during both phases. Two-phase commit is not two-phase locking, and it is not by itself a replacement for consensus-based coordination or durable coordinator state.
@@ -39,5 +77,24 @@ A prepared participant times out while waiting for the coordinator. Why can't it
 The coordinator might already have decided commit and informed others. The participant needs to recover the durable decision under the protocol, or it can disagree with participants that already committed.
 
 </details>
+
+## Interview scenario
+
+A participant votes no. Can the coordinator commit after every other vote is yes?
+
+<details>
+<summary>Worked answer</summary>
+
+No. Atomic commitment requires all participants to prepare successfully. Record abort and deliver that decision to prepared participants, retrying notifications after recovery.
+
+</details>
+
+## What to remember
+
+A yes vote is a promise to obey the eventual decision. Plan for waiting resources as well as successful commits.
+
+## Further reading and practice
+
+[C# lab — saga pattern](../hands-on-labs/csharp/15-saga-pattern/README.md)
 
 [Primary reading](https://www.postgresql.org/docs/current/sql-prepare-transaction.html)
