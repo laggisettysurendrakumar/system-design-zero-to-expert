@@ -1,0 +1,41 @@
+services:
+  rabbit:
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: course_notifications
+      RABBITMQ_DEFAULT_PASS: course_only_password
+    volumes: [rabbit-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always", "--maxmemory-policy", "noeviction"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  toolbox:
+    build: .
+    environment:
+      RABBIT_HOST: rabbit
+      RABBIT_USER: course_notifications
+      RABBIT_PASSWORD: course_only_password
+      REDIS_ENDPOINT: redis:6379
+    command: ["worker"]
+    depends_on:
+      rabbit:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+networks:
+  default:
+    internal: true
+volumes:
+  rabbit-data:
+  redis-data:

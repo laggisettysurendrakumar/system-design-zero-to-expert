@@ -3,6 +3,6 @@
 These are larger ASP.NET Core projects to attempt after the [C# labs](../../hands-on-labs/csharp/README.md). The [briefs and review gates](../README.md) define their expected behavior. Implementations will be linked here as each becomes runnable, with setup, tests, architecture decisions and recovery exercises.
 
 1. [URL shortener with SQLite](01-url-shortener/README.md). Restart the API and verify existing redirects.
-2. Notification system with Redis, a broker and background workers (planned).
+2. [Recoverable notification system](02-notification-system/README.md). Restart the worker after a real broker redelivery.
 3. Event-driven e-commerce platform (planned).
 4. Production-oriented distributed platform (planned).
