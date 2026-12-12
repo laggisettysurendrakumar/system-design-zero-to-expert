@@ -43,3 +43,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/03-nginx-load-balancing/check-local.sh
+  csharp-reverse-proxy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: bash hands-on-labs/csharp/04-reverse-proxy/check-local.sh

@@ -7,5 +7,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 01 | [Booking REST API](01-rest-api/README.md) | A repeated request returns the same hold; only one concurrent caller wins a seat. |
 | 02 | [JWT authentication web app](02-jwt-auth/README.md) | A valid token still requires scope and booking ownership. |
 | 03 | [NGINX load balancing](03-nginx-load-balancing/README.md) | One proxy distributes reads and serves them after one instance stops. |
+| 04 | [YARP reverse proxy](04-reverse-proxy/README.md) | Route two kinds of reads and verify catalog still works after inventory stops. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).
