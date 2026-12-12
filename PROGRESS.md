@@ -4,7 +4,7 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 
 ## Reference chapter upgrades
 
-152 of 207 follow-up chapters upgraded, 55 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [08/15 Clean Architecture](08-architecture-patterns/15-clean-architecture.md).
+159 of 207 follow-up chapters upgraded, 48 remaining. The [reference chapter](01-foundations/01-scalability-availability-and-reliability.md) is excluded from this count. Continue with [09/01 Observability](09-reliability-and-production/01-observability.md).
 
 - [x] [02-vertical-and-horizontal-scaling](01-foundations/02-vertical-and-horizontal-scaling.md)
 - [x] [03-latency-and-throughput](01-foundations/03-latency-and-throughput.md)
@@ -158,6 +158,13 @@ All **208 roadmap entries** across ten modules have first-edition material, incl
 - [x] [12-multi-region-architecture](08-architecture-patterns/12-multi-region-architecture.md)
 - [x] [13-active-active-architecture](08-architecture-patterns/13-active-active-architecture.md)
 - [x] [14-active-passive-architecture](08-architecture-patterns/14-active-passive-architecture.md)
+- [x] [15-clean-architecture](08-architecture-patterns/15-clean-architecture.md)
+- [x] [16-hexagonal-architecture](08-architecture-patterns/16-hexagonal-architecture.md)
+- [x] [17-domain-driven-design](08-architecture-patterns/17-domain-driven-design.md)
+- [x] [18-strangler-fig](08-architecture-patterns/18-strangler-fig.md)
+- [x] [19-backend-for-frontend](08-architecture-patterns/19-backend-for-frontend.md)
+- [x] [20-sidecar-pattern](08-architecture-patterns/20-sidecar-pattern.md)
+- [x] [21-serverless-architecture](08-architecture-patterns/21-serverless-architecture.md)
 
 Topics 67–72 include Python experiments verified against expected output.
 
@@ -180,6 +187,8 @@ Topics 129–138 include Python experiments verified against expected output.
 Topics 139–145 include Python experiments verified against expected output.
 
 Topics 146–152 include Python experiments verified against expected output.
+
+Topics 153–159 include Python experiments verified against expected output.
 
 Databases & Storage 01–18 include thirteen Python models and five SQLite exercises checked against expected output.
 
