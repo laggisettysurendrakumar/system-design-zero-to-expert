@@ -21,6 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           lab=hands-on-labs/csharp/01-rest-api
+          dotnet run --project "$lab/tests/HoldStoreChecks.csproj" -c Release
           dotnet build "$lab/BookingApi.csproj" -c Release
           dotnet "$lab/bin/Release/net10.0/BookingApi.dll" --urls http://127.0.0.1:5081 > /tmp/booking-lab.log 2>&1 &
           pid=$!
