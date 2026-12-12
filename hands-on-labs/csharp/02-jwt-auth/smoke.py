@@ -35,9 +35,11 @@ alice = os.environ["LAB_JWT_ALICE"]
 bob = os.environ["LAB_JWT_BOB"]
 unscoped = os.environ["LAB_JWT_UNSCOPED"]
 assert request("/bookings/alice-demo")[0] == 401
+assert request("/bookings/alice-demo", os.environ["LAB_JWT_WRONG_AUDIENCE"])[0] == 401
+assert request("/bookings/alice-demo", os.environ["LAB_JWT_EXPIRED"])[0] == 401
 assert request("/bookings/alice-demo", unscoped)[0] == 403
 assert request("/bookings/alice-demo", alice) == (200, {"id": "alice-demo", "seat": "A1"})
 assert request("/bookings/bob-demo", bob) == (200, {"id": "bob-demo", "seat": "B2"})
 assert request("/bookings/alice-demo", bob)[0] == 404
 assert request("/bookings/unknown", bob)[0] == 404
-print("JWT Lab: unauthenticated, missing scope, authorized, cross-account and unknown-resource cases passed")
+print("JWT Lab: missing/expired/wrong audience, missing scope, authorized, cross-account and unknown-resource cases passed")

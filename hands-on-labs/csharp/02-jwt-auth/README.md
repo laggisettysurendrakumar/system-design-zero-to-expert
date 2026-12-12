@@ -14,22 +14,27 @@ From the repository root:
 bash hands-on-labs/csharp/02-jwt-auth/check-local.sh
 ```
 
-The script creates three short-lived development-only tokens with the official SDK, starts the built web app, runs [the HTTP checks](smoke.py) and stops the app. Expected outcomes: 401 without a token, 403 with a valid token lacking scope, 200 for the owner, and 404 for a different owner's booking or an unknown booking. These are authorization contract tests, not a security certification.
+The script creates three short-lived development-only tokens with the official SDK, starts the built web app, runs [the HTTP checks](smoke.py) and stops the app. Expected outcomes: 401 without a token or with a wrong audience or expired token, 403 with a valid token lacking scope, 200 for the owner, and 404 for a different owner's booking or an unknown booking. These are authorization contract tests, not a security certification.
 
 ## 3. Run the app and make a manual request
 
-Open two terminals in `hands-on-labs/csharp/02-jwt-auth`. In the first, create a synthetic token before starting the app. Set `ASPNETCORE_ENVIRONMENT=Development` and start the app in the second terminal after token creation:
+Open two terminals in `hands-on-labs/csharp/02-jwt-auth`. First create a synthetic token in terminal A:
 
 ```sh
 ALICE=$(dotnet user-jwts create --name alice --audience booking-lab-local --claim lab_account=alice --scope bookings.read --valid-for 10m --output token)
-curl -i -H "Authorization: Bearer $ALICE" http://localhost:5082/bookings/alice-demo
 ```
+
+Next start the app in terminal B:
 
 ```sh
 ASPNETCORE_ENVIRONMENT=Development dotnet run --no-launch-profile
 ```
 
-Use the curl example after the listening URL is shown. In PowerShell, replace the first line with `$ALICE = dotnet user-jwts create --name alice --audience booking-lab-local --claim lab_account=alice --scope bookings.read --valid-for 10m --output token`, use `curl.exe`, and set the server environment with `$env:ASPNETCORE_ENVIRONMENT = "Development"` before the dotnet command. Keep tokens in the shell only; don't paste them into chat, logs or commits.
+When the listening URL appears, return to terminal A and make the request:
+
+```sh
+curl -i -H "Authorization: Bearer $ALICE" http://localhost:5082/bookings/alice-demo
+``` In PowerShell, replace the first line with `$ALICE = dotnet user-jwts create --name alice --audience booking-lab-local --claim lab_account=alice --scope bookings.read --valid-for 10m --output token`, use `curl.exe`, and set the server environment with `$env:ASPNETCORE_ENVIRONMENT = "Development"` before the dotnet command. Keep tokens in the shell only; don't paste them into chat, logs or commits.
 
 ## 4. Follow the code
 

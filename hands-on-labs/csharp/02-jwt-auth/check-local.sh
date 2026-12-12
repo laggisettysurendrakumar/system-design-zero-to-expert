@@ -10,7 +10,11 @@ make_token() {
 LAB_JWT_ALICE="$(make_token alice --scope bookings.read)"
 LAB_JWT_BOB="$(make_token bob --scope bookings.read)"
 LAB_JWT_UNSCOPED="$(make_token alice)"
-export LAB_JWT_ALICE LAB_JWT_BOB LAB_JWT_UNSCOPED
+LAB_JWT_WRONG_AUDIENCE="$(dotnet user-jwts create --name alice --audience another-local-api --claim lab_account=alice --scope bookings.read --valid-for 10m --output token)"
+LAB_JWT_EXPIRED="$(dotnet user-jwts create --name alice --audience booking-lab-local --claim lab_account=alice --scope bookings.read --valid-for 1s --output token)"
+export LAB_JWT_ALICE LAB_JWT_BOB LAB_JWT_UNSCOPED LAB_JWT_WRONG_AUDIENCE LAB_JWT_EXPIRED
+# Give the one-second token time to expire even when the build is already warm.
+sleep 2
 dotnet build JwtBookingApi.csproj -c Release
 log="$(mktemp)"
 dotnet bin/Release/net10.0/JwtBookingApi.dll > "$log" 2>&1 &
