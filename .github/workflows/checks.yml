@@ -127,3 +127,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/18-event-sourcing/check-local.sh
+  csharp-opentelemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: bash hands-on-labs/csharp/19-opentelemetry-tracing/check-local.sh

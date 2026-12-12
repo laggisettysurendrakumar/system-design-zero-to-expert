@@ -20,7 +20,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Circuit Breaker using Polly v8](csharp/16-polly-circuit-breaker/README.md).
 - [CQRS implementation in C#](csharp/17-cqrs/README.md).
 - [Event Sourcing in C#](csharp/18-event-sourcing/README.md).
-- OpenTelemetry distributed tracing.
+- [OpenTelemetry distributed tracing](csharp/19-opentelemetry-tracing/README.md).
 - Dockerizing microservices.
 - Kubernetes deployment.
 - Feature flag management.
