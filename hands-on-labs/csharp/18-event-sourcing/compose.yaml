@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: event_sourcing_lab
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_only_password
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_user", "-d", "event_sourcing_lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  demo:
+    build: .
+    environment:
+      PG_LAB_CONNECTION: "Host=postgres;Database=event_sourcing_lab;Username=lab_user;Password=lab_only_password;Timeout=5;Command Timeout=30;SSL Mode=Disable"
+    depends_on:
+      postgres:
+        condition: service_healthy

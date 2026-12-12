@@ -19,7 +19,7 @@ Start with the [capacity lab](capacity/README.md). Then run the [two-page bookin
 - [Recoverable Saga Pattern in C#](csharp/15-saga-pattern/README.md).
 - [Circuit Breaker using Polly v8](csharp/16-polly-circuit-breaker/README.md).
 - [CQRS implementation in C#](csharp/17-cqrs/README.md).
-- Event Sourcing implementation.
+- [Event Sourcing in C#](csharp/18-event-sourcing/README.md).
 - OpenTelemetry distributed tracing.
 - Dockerizing microservices.
 - Kubernetes deployment.

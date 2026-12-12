@@ -21,5 +21,6 @@ Work through the examples in order. Each released lab has a dedicated guide, run
 | 15 | [Booking Saga pattern](15-saga-pattern/README.md) | Two stores, compensation, and recovery at independently committed boundaries. |
 | 16 | [Polly circuit breaker](16-polly-circuit-breaker/README.md) | Open, short-circuit, half-open and recover using an injected clock. |
 | 17 | [CQRS](17-cqrs/README.md) | Show a committed hold before the read model catches up. |
+| 18 | [Event sourcing](18-event-sourcing/README.md) | Guard competing appends and compare full replay with snapshot plus tail. |
 
 See the [implementation roadmap](../README.md) and [C# capstones](../../capstone-projects/csharp/README.md).

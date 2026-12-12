@@ -122,3 +122,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash hands-on-labs/csharp/17-cqrs/check-local.sh
+  csharp-event-sourcing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash hands-on-labs/csharp/18-event-sourcing/check-local.sh
